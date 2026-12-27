@@ -97,8 +97,8 @@
   background-size: 7px 7px;
 }
 
-/* Less padding, so a chapter name still fits at 320px with extra large text and a wide font. */
-.study #chapter {
+/* Less padding, so a name still fits at 320px with extra large text and a wide font. */
+.study :is(#chapter, #topic) {
   padding-right: 36px;
   padding-left: 0.6rem;
 }
@@ -116,6 +116,16 @@
 
 .study .pickers label[for="how"] {
   flex-basis: 10.5rem;
+}
+
+/* The chapter picker sits above its card, where it has more room. */
+.study #read > .pickers {
+  margin-bottom: 0.75rem;
+}
+
+/* A row of its own on a phone, or its names are cut off. */
+.study .pickers label[for="topic"] {
+  flex-basis: 16rem;
 }
 
 .study label.tick {

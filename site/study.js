@@ -261,8 +261,8 @@
         return `<div class="scene" data-scene="${at}"><p class="when">${esc(s.when)}</p><h3 tabindex="-1">${esc(s.title)}</h3>${text}${quiz}</div>`;
       })
       .join('');
-    $('read').innerHTML =
-      `<div class="card top"><label for="chapter">Chapter<select id="chapter">${options}</select></label><h2 class="q" tabindex="-1">${esc(c.title)}</h2><p class="soft">${esc(c.when)}. Highlighted words are answers to test questions.</p>${knownBox('known-read')}</div>
+    $('read').innerHTML = `<div class="pickers"><label for="chapter">Chapter<select id="chapter">${options}</select></label></div>
+<div class="card top"><h2 class="q" tabindex="-1">${esc(c.title)}</h2><p class="soft">${esc(c.when)}. Highlighted words are answers to test questions.</p>${knownBox('known-read')}</div>
 <div class="story">${scenes}<div class="row after"><button class="main grow" data-do="practise">Practise this chapter</button>${next ? `<button class="grow" data-do="next">Next: ${esc(next.title)}</button>` : ''}</div></div>${state.back ? '<div class="back"><button class="main" data-do="back">Back to the question</button></div>' : ''}`;
   }
 
@@ -270,7 +270,11 @@
     const pool = inTopic(),
       known = pool.filter((i) => state.marks[i.q] === 'yes').length;
     const i = byQuestion.get(state.card);
-    const options = topics.map((t) => `<option${t.topic === state.topic ? ' selected' : ''}>${esc(t.topic)}</option>`).join('');
+    // The picker shows the chapter's short name; a longer one is cut off on a phone.
+    const short = (topic) => story.find((c) => c.topic === topic).short;
+    const options = topics
+      .map((t) => `<option value="${esc(t.topic)}"${t.topic === state.topic ? ' selected' : ''}>${esc(short(t.topic))}</option>`)
+      .join('');
     const choose = state.how === 'choice',
       done = choose && i && asked('learn', i).chose != null;
     const buttons = !i
