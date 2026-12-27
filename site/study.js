@@ -212,7 +212,7 @@
     const c = story[state.chapter],
       next = story[state.chapter + 1];
     const options = story
-      .map((s, k) => `<option value="${k}"${k === state.chapter ? ' selected' : ''}>${k + 1}. ${esc(s.title)}</option>`)
+      .map((s, k) => `<option value="${k}"${k === state.chapter ? ' selected' : ''}>${k + 1}. ${esc(s.short)}</option>`)
       .join('');
     const scenes = c.scenes
       .map((s, at) => {

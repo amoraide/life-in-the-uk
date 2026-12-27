@@ -44,7 +44,7 @@ class Repo:
         for number, topic in enumerate(topics):
             facts = " ".join("{w|%s}" % build.question_id(i["q"]) for i in topic["items"])
             self.write(f"content/story/{number:02}.txt",
-                       f"# C\ntopic: {topic['topic']}\nwhen: now\n## 1 | S\n{facts}\n")
+                       f"# C\nshort: C\ntopic: {topic['topic']}\nwhen: now\n## 1 | S\n{facts}\n")
             for item in topic["items"]:
                 options += [f"? {build.question_id(item['q'])} {item['q']}", "= Ann Lee",
                             *(f"- {o}" for o in WRONG)]
@@ -123,9 +123,9 @@ class BuildTest(unittest.TestCase):
         self.repo.fill("# T\nQ1 | A\nQ2 | A\nQ3 | A\n# U\nQ4 | A\n")
         # T's chapter sorts second, and U's chapter mentions Q1 before T's own does.
         self.repo.write("content/story/00.txt",
-                        "# U\ntopic: U\nwhen: now\n## 1 | S\n{x|%s} {y|%s}\n" % (ids[3], ids[0]))
+                        "# U\nshort: U\ntopic: U\nwhen: now\n## 1 | S\n{x|%s} {y|%s}\n" % (ids[3], ids[0]))
         self.repo.write("content/story/01.txt",
-                        "# T\ntopic: T\nwhen: now\n## 1 | S\n{b|%s}\n## 2 | S\n- {a|%s}\n- {b|%s}\n"
+                        "# T\nshort: T\ntopic: T\nwhen: now\n## 1 | S\n{b|%s}\n## 2 | S\n- {a|%s}\n- {b|%s}\n"
                         "## 3 | S\n1. {c|%s} {a|%s}\n" % (ids[1], ids[0], ids[1], ids[2], ids[0]))
         self.assertEqual(self.repo.run().returncode, 0)
         items = [i for t in json.loads(self.repo.payload())["topics"] for i in t["items"]]
@@ -241,7 +241,7 @@ class StoryTest(unittest.TestCase):
         out = self.repo.run("ids", "T").stdout.splitlines()
         self.ids = [line.split(" | ")[0] for line in out]
 
-    def check(self, body, head="# C\ntopic: T\nwhen: now\n"):
+    def check(self, body, head="# C\nshort: C\ntopic: T\nwhen: now\n"):
         chapter = self.dir / "c.txt"
         chapter.write_text(head + body, encoding="utf-8")
         return self.repo.run("check", str(chapter))
@@ -263,7 +263,8 @@ class StoryTest(unittest.TestCase):
                      self.good() + "## 1 | Empty\n"):
             with self.subTest(body=body):
                 self.assertEqual(self.check(body).returncode, 1)
-        self.assertEqual(self.check(self.good(), head="# C\ntopic: Other\nwhen: now\n").returncode, 1)
+        self.assertEqual(self.check(self.good(), head="# C\nshort: C\ntopic: Other\nwhen: now\n").returncode, 1)
+        self.assertIn("no short", self.check(self.good(), head="# C\ntopic: T\nwhen: now\n").stderr)
 
     def test_lists_and_diagrams(self):
         folder = self.dir / "diagrams"
@@ -283,7 +284,7 @@ class StoryTest(unittest.TestCase):
         self.assertEqual(self.check(self.good() + "diagram: ../c | x\n").returncode, 1)
 
     def test_story_reaches_the_page_escaped(self):
-        self.repo.write("content/story/00.txt", "# C</script>\ntopic: T\nwhen: now\n" + self.good())
+        self.repo.write("content/story/00.txt", "# C</script>\nshort: C\ntopic: T\nwhen: now\n" + self.good())
         self.assertEqual(self.repo.run().returncode, 0)
         payload = self.repo.payload()
         self.assertNotIn("<", payload)
