@@ -53,12 +53,38 @@
     )
   )
     state.back = null;
+  // Saved progress (saved-progress.js) is started before the first draw. Until then nothing is sent.
+  let saved = null;
   const save = () => {
     try {
       localStorage.setItem(storeName, JSON.stringify(state));
     } catch {
       $('blocked').hidden = false;
     }
+    saved?.changed();
+  };
+  // The marks on this page as counts by question text (0 to 4 started, 5 known), and back again.
+  const counts = () => {
+    const out = {};
+    for (const i of all) {
+      if (state.marks[i.q] === 'yes') out[i.q] = NEEDED;
+      else if (state.marks[i.q] === 'no') out[i.q] = Math.min(NEEDED - 1, Math.max(0, Math.floor(+state.hits[i.q]) || 0));
+    }
+    return out;
+  };
+  const showCounts = (c) => {
+    for (const i of all) {
+      const n = c[i.q];
+      if (n == null) {
+        delete state.marks[i.q];
+        delete state.hits[i.q];
+      } else {
+        state.marks[i.q] = n >= NEEDED ? 'yes' : 'no';
+        state.hits[i.q] = n;
+      }
+    }
+    state.last = null;
+    draw();
   };
   const shown = { learn: false, round: false };
 
@@ -485,7 +511,18 @@ ${
   $('show').value = ['all', 'left', 'no', 'new', 'yes'].includes(state.show) ? state.show : 'all';
   if (!byQuestion.has(state.card) || !wanted(byQuestion.get(state.card))) pick();
   if (state.last && !byQuestion.has(state.last.q)) state.last = null;
+  saved = globalThis.createSavedProgress({
+    items: all.map((i) => ({ id: i.id, q: i.q })),
+    readMarks: counts,
+    showMarks: showCounts,
+    root: $('saved'),
+  });
+  saved.start();
   draw();
+  // Another tab changed the saved marks or the account: reload, so this tab cannot write back old values.
+  addEventListener('storage', (e) => {
+    if (e.key === storeName || e.key === globalThis.SAVED_PROGRESS_KEY) location.reload();
+  });
 
   // A progress link carries the marks to another browser. It holds, for each question seen, its id and how many right
   // answers it has (5 is known). The part of an address after # is never sent to a server.
@@ -531,12 +568,28 @@ ${
     $('incoming').hidden = true;
   }
   $('incoming-no').addEventListener('click', closeLink);
+  let beforeLink = null;
   $('incoming-add').addEventListener('click', () => {
+    beforeLink = saved.checkpoint();
     for (const [q, count] of incoming) {
       if (!state.marks[q] || count > hits(q)) setMark(q, count === NEEDED ? 'yes' : 'no', count);
     }
     state.last = null;
     closeLink();
+    draw();
+    // Held for a minute before anything is sent, so this can be undone.
+    saved.hold();
+    $('added').hidden = false;
+    setTimeout(() => {
+      $('added').hidden = true;
+      beforeLink = null;
+    }, 60000);
+    $('added-undo').focus();
+  });
+  $('added-undo').addEventListener('click', () => {
+    if (beforeLink) saved.restore(beforeLink);
+    beforeLink = null;
+    $('added').hidden = true;
     draw();
     $('progress').focus();
   });
@@ -576,6 +629,7 @@ ${
     }
     try {
       localStorage.removeItem(storeName);
+      localStorage.removeItem(globalThis.SAVED_PROGRESS_KEY);
     } catch {}
     location.reload();
   });

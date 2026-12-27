@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
 import { after } from 'node:test';
 import { chromium, webkit } from 'playwright';
+import { SCORE, SIGN_IN } from './fake-service.mjs';
 
 const BASE = '/life-in-the-uk/';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
@@ -30,7 +31,7 @@ const server = createServer((request, response) => {
   let name = path;
   if (path.startsWith(BASE)) {
     name = path.slice(BASE.length) || 'index.html';
-    if (['index.html', 'study.css', 'study.js', 'data.js'].includes(name)) {
+    if (['index.html', 'study.css', 'study.js', 'saved-progress.js', 'data.js'].includes(name)) {
       body = readFileSync(new URL(`../site/${name}`, import.meta.url));
     }
   }
@@ -51,13 +52,16 @@ after(async () => {
 });
 
 /** A new visitor's page, on a phone unless `options` says otherwise. */
-export async function open(options = {}, { address = url, prepare } = {}) {
+export async function open(options = {}, { address = url, prepare, fake } = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, ...options });
   // Nobody is signed in. Nothing else outside this server may be asked for.
   await context.route(
     (to) => !to.href.startsWith(new URL('/', url).href),
     (route) => {
       const to = route.request().url();
+      if (fake && (to.startsWith(SIGN_IN + '/') || to.startsWith(SCORE + '/') || to === SIGN_IN || to === SCORE)) {
+        return fake.handle(route, new URL(url).origin);
+      }
       if (to === 'https://auth.amoraide.dev/me') {
         const headers = { 'access-control-allow-origin': new URL(url).origin, 'access-control-allow-credentials': 'true' };
         return route.fulfill({ status: 200, headers, json: { signedIn: false } });
@@ -69,7 +73,11 @@ export async function open(options = {}, { address = url, prepare } = {}) {
   if (prepare) await prepare(context);
   const page = await context.newPage();
   page.on('pageerror', (error) => errors.push(error.message));
-  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+  // The fake service refuses on purpose (409, 401, 413, 429, 503); the browser logs each one as a failed resource.
+  page.on('console', (message) => {
+    const text = message.text();
+    if (message.type() === 'error' && !(fake && /Failed to load resource.*status of (401|409|413|429|503)/.test(text))) errors.push(text);
+  });
   await page.goto(address);
   return page;
 }

@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://auth.amoraide.dev; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://auth.amoraide.dev https://score.amoraide.dev; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Life in the UK study</title>
@@ -19,6 +19,7 @@
   <script src="/account.js" defer></script>
   <link rel="stylesheet" href="study.css">
   <script src="data.js" defer></script>
+  <script src="saved-progress.js" defer></script>
   <script src="study.js" defer></script>
 </head>
 <body>
@@ -57,6 +58,10 @@
       <p id="incoming-text" tabindex="-1"></p>
       <div class="row"><button type="button" class="main" id="incoming-add">Add it</button><button type="button" id="incoming-no">No, leave it</button></div>
     </div>
+    <div class="card" id="added" hidden>
+      <p id="added-text" role="status">Progress from the link is added to this browser. It is not sent to your account for a minute.</p>
+      <div class="row"><button type="button" id="added-undo">Undo adding it</button></div>
+    </div>
     <p id="progress" tabindex="-1"></p>
     <nav class="ways" aria-label="Ways to study">
       <button type="button" id="tab-read" data-view="read">Read</button>
@@ -82,7 +87,8 @@
     <section>
       <h2>Your progress</h2>
       <p id="blocked" hidden><b>This browser is not letting the page save anything, so your progress lasts only until you close it.</b></p>
-      <p>Your marks, your current round and where you were are saved in this browser only, so you can carry on next time. The page never sends them anywhere. Delete my progress removes them. Safari can delete them if you stay away for a week. A progress link is a backup, and takes your marks to another phone or computer; anyone you give it to can see them.</p>
+      <p>Your marks, your current round and where you were are saved in this browser, so you can carry on next time. Nothing is sent anywhere unless you keep progress with your account, below. Then only the marks for each question go to your account, and nothing else. Delete my progress removes what is on this browser. Safari can delete it if you stay away for a week. A progress link is a backup, and takes your marks to another phone or computer; anyone you give it to can see them.</p>
+      <div id="saved" class="saved"></div>
       <div class="row"><button type="button" id="make-link">Copy a progress link</button><button type="button" id="reset">Delete my progress</button></div>
       <div id="link-box" hidden>
         <label for="link">Your progress link<input id="link" type="text" readonly></label>

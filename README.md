@@ -1,13 +1,16 @@
 # life-in-the-uk
 
 An unofficial study page for the Life in the UK Test, at https://amoraide.dev/life-in-the-uk/. It has a story to read,
-multiple choice, flashcards and 24-question rounds. It is a static page: progress stays in the visitor's browser.
+multiple choice, flashcards and 24-question rounds. It is a static page. Progress stays in the visitor's browser. A signed-in visitor can choose to keep it with their account
+too; until they press that button, nothing is sent to the score service.
 
 ## Folders
 
 - `content`: the questions, the story that explains them, and the options for multiple choice.
 - `tools`: `build.py` checks the content and writes `site/data.js`. `guessability.py` looks for options that give the answer away.
-- `site`: what gets published. `data.js` is generated, so change `content` and build again.
+- `site`: what gets published. `data.js` is generated, so change `content` and build again. `saved-progress.js` is the
+  optional saved progress: it talks to sign-in (`/me`, `/ticket`) and the score service (`/study/marks`) only after a
+  signed-in visitor presses "Keep progress with your account". Its design is in `~/docs/life-in-the-uk/optional-sync-plan.md`.
 - `test`: tests of the build, and of the page in a real browser.
 
 The bar, colors and settings come from the main site while the page loads (`/design-system.css`, `/theme.js`,
