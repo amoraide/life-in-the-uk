@@ -1,0 +1,523 @@
+? cbb28b What did the Act of Union of 1707 do?
+= United England and Scotland as the Kingdom of Great Britain
+- United England and Wales as the Kingdom of England
+- United Great Britain and Ireland as the United Kingdom
+- Gave Wales its own separate Parliament in Cardiff
+- Gave Scotland its own separate Parliament in Edinburgh
+- Made James VI of Scotland the King of England as well
+- Restored the monarchy after the rule of Oliver Cromwell
+- Declared that the monarch must share power with Parliament
+- Gave Ireland its own separate Parliament in Dublin
+
+? 66eb47 What did Scotland keep after the Act of Union?
+= Its own legal and education systems and Presbyterian Church
+- Its own Parliament and army and the Roman Catholic Church
+- Its own monarch and legal system and Episcopal Church
+- Its own Parliament and tax system and Presbyterian Church
+- Its own army and navy and its education system
+- Its own monarch and Parliament and Presbyterian Church
+- Its own foreign policy and army and legal system
+- Its own Parliament and education system and Catholic Church
+- Its own monarch and army and Anglican Church
+
+? c7e64f Who was the first Prime Minister?
+= Sir Robert Walpole
+= Robert Walpole
+- William Pitt the Elder
+- William Pitt the Younger
+- Lord North
+- Henry Pelham
+- Sir Robert Peel
+- The Duke of Newcastle
+- George Grenville
+- Charles James Fox
+
+? 37bbf8 Where did George I come from?
+= Germany
+- The Netherlands
+- France
+- Denmark
+- Scotland
+- Spain
+- Sweden
+- Austria
+- Russia
+
+? 08bb83 Who led the 1745 rising in Scotland?
+= Charles Edward Stuart
+= Bonnie Prince Charlie
+- James Francis Edward Stuart
+- James Scott, Duke of Monmouth
+- Robert the Bruce
+- William Wallace
+- Rob Roy MacGregor
+- The Marquis of Montrose
+- King James II of England
+- Viscount Dundee (Bonnie Dundee)
+
+? 3d3b64 What happened at Culloden in 1746?
+= George II's army defeated Bonnie Prince Charlie
+- Bonnie Prince Charlie's army defeated George II's forces
+- William III's army defeated James II and his supporters
+- Oliver Cromwell's army defeated Charles II and the Scots
+- The Scottish clans defeated an invading English army
+- Queen Anne's army defeated the French and the Scots
+- Robert the Bruce's army defeated the King of England
+- Bonnie Prince Charlie signed a peace treaty with George II
+- King James II's army defeated the Duke of Monmouth
+
+? 53d9dd What were the Highland Clearances?
+= Landlords destroyed small crofts to make way for sheep and cattle, and many people left
+- Landlords cut down Highland forests to grow wheat, and many people moved to Ireland
+- The army destroyed castles after a rising, and clan chiefs were sent to Australia
+- Factory owners bought up crofts to build cotton mills, and many people moved in
+- The army cut down Highland forests after a rising, to stop rebels hiding there
+- The army destroyed whole villages to build new forts, and soldiers settled there
+- A failed potato crop emptied the Highlands, and about a million people died
+- Landlords flooded valleys to power steam engines, and many people became miners
+
+? 3367bb Who was Robert Burns?
+= A Scottish poet, known as The Bard, who wrote Auld Lang Syne
+- A Scottish novelist, known for history, who wrote Ivanhoe
+- A Welsh poet, known for his radio play, who wrote Under Milk Wood
+- A Scottish author, known for adventures, who wrote Treasure Island
+- An English author, known for adventures, who wrote Robinson Crusoe
+- A Scottish thinker, known for economics, who wrote about wealth
+- An English poet, known for nature, who wrote about daffodils
+- An Irish author, known for satire, who wrote Gulliver's Travels
+- An Irish author, known for plays, who wrote about high society
+
+? 316762 What was the Enlightenment?
+= The 18th-century growth of new ideas about politics, philosophy and science
+- The 16th-century movement to break away from the authority of the Pope
+- The 19th-century spread of factories, steam power and the railways
+- The 17th-century struggle between the King and Parliament over power
+- The 15th-century revival of learning that began with the printing press
+- The 19th-century campaign to give working men the right to vote
+- The 18th-century changes in farming that moved people off the land
+- The 20th-century spread of new electric lighting to homes and streets
+
+? 1ed72e What was Adam Smith known for?
+= His ideas about economics
+- His ideas about evolution
+- His work on steam power
+- His poetry in the Scots language
+- His work on the laws of gravity
+- His history of the Roman Empire
+- His design of bridges and canals
+- His voyages of exploration
+- His work on vaccination
+
+? 38928a What was David Hume known for?
+= His ideas about human nature
+- His ideas about the laws of gravity
+- His work on steam power
+- His poetry in the Scots language
+- His theory of evolution
+- His work on antiseptic surgery
+- His design of bridges and canals
+- His voyages of exploration
+- His discovery of electricity
+
+? a27da8 What did James Watt work on?
+= Steam power
+- Electric power
+- The telephone
+- The petrol engine
+- Steel making
+- Spinning mills
+- Iron bridges
+- Water wheels
+- Gas lighting
+
+? 2070e4 What was the Industrial Revolution?
+= The rapid development of industry in the 18th and 19th centuries
+- The rapid development of farming in the 16th and 17th centuries
+- The rapid growth of overseas trade in the 15th and 16th centuries
+- The uprising of factory workers against owners in the 19th century
+- The rapid development of computers in the late 20th century
+- The overthrow of the King by Parliament in the 17th century
+- The rapid development of industry in the 16th and 17th centuries
+- The government takeover of major industries in the 20th century
+
+? 4f3f1c Who developed horse-driven spinning mills, later run by steam?
+= Richard Arkwright
+- James Watt
+- Henry Bessemer
+- George Stephenson
+- Abraham Darby
+- Josiah Wedgwood
+- Thomas Telford
+- Edmund Cartwright
+- Michael Faraday
+
+? 2a5836 What did the Bessemer process allow?
+= The mass production of steel
+- The mass production of glass
+- The mass production of cement
+- The mass production of cotton cloth
+- The generation of electricity
+- The refining of crude oil
+- The mining of much deeper coal
+- The mass production of aluminium
+- The smelting of iron with coke
+
+? fe9460 Who was Sake Dean Mahomet?
+= He opened Britain's first curry house and introduced shampooing
+- He opened Britain's first coffee house and introduced tea drinking
+- He opened Britain's first spice market and introduced cotton printing
+- He was Britain's first Indian MP and campaigned against slavery
+- He was Queen Victoria's Indian servant and taught her Urdu
+- He opened Britain's first hotel for sailors and introduced yoga
+- He was a trader who founded the East India Company in London
+- He opened Britain's first sweet shop and introduced chocolate
+
+? f8d89d Which captain mapped the coast of Australia?
+= Captain James Cook
+= James Cook
+- Captain Robert Falcon Scott
+- Sir Francis Drake
+- Sir Walter Raleigh
+- Sir Martin Frobisher
+- Captain Henry Morgan
+- Sir Ernest Shackleton
+- Admiral Horatio Nelson
+- John Cabot
+
+? 3665bb What did the East India Company do?
+= Began by trading, then gained control of large parts of India
+- Began by trading, then gained control of large parts of China
+- Ran the slave trade between West Africa and the Caribbean
+- Set up the first colonies on the east coast of North America
+- Sent convicts to Australia and governed the settlements there
+- Traded in furs, then gained control of large parts of Canada
+- Sent settlers to Australia and ran the sheep farms there
+- Sent settlers to North America and ran the tobacco farms there
+
+? e0974a Who were the first to oppose the slave trade as a group in Britain?
+= The Quakers
+= Quakers
+- The Methodists
+- The Puritans
+- The Chartists
+- The Suffragettes
+- The Huguenots
+- The Baptists
+- The Fenians
+- The Levellers
+
+? fdeafa Who led the campaign in Parliament against slavery?
+= William Wilberforce
+- Sir Robert Peel
+- William Gladstone
+- Benjamin Disraeli
+- Lord Shaftesbury
+- John Bright
+- Richard Cobden
+- Sir Robert Walpole
+- Lord North
+
+? bf076d When was slave trading made illegal, and when was slavery abolished in the British Empire?
+= 1807 and 1833
+- 1776 and 1801
+- 1807 and 1848
+- 1792 and 1815
+- 1815 and 1846
+- 1848 and 1865
+- 1787 and 1801
+- 1832 and 1846
+- 1801 and 1829
+
+? 0ad6cd When did the American colonies declare independence?
+= 1776
+- 1763
+- 1770
+- 1773
+- 1789
+- 1793
+- 1801
+- 1812
+- 1759
+
+? 8aa1a5 Who won the Battle of Trafalgar in 1805?
+= Britain, under Admiral Nelson
+- France, under Emperor Napoleon
+- Britain, under the Duke of Wellington
+- France and Spain, under Emperor Napoleon
+- Britain, under Sir Francis Drake
+- Britain, under the Duke of Marlborough
+- France, under Admiral Villeneuve
+- Britain, under Captain James Cook
+
+? c9d1e5 What was Nelson's ship?
+= HMS Victory
+- HMS Warrior
+- HMS Belfast
+- The Mary Rose
+- The Golden Hind
+- HMS Endeavour
+- HMS Beagle
+- HMS Temeraire
+- HMS Dreadnought
+
+? 73e8e1 Who defeated Napoleon at Waterloo in 1815?
+= The Duke of Wellington
+- Admiral Horatio Nelson
+- The Duke of Marlborough
+- The Duke of Cumberland
+- Lord Kitchener
+- Lord Raglan
+- Sir John Moore
+- Oliver Cromwell
+- Field Marshal Haig
+
+? c2d6ba What did the Act of Union of 1800 do?
+= Joined Ireland with Great Britain to form the United Kingdom
+- Joined Scotland with England to form the Kingdom of Great Britain
+- Gave Wales its own Assembly in Cardiff under devolution
+- Divided Ireland, with Northern Ireland staying in the United Kingdom
+- Gave Ireland its own Parliament in Dublin under Home Rule
+- Made Ireland an independent republic outside the United Kingdom
+- Gave Catholics in Ireland and Britain the right to sit as MPs
+- Gave Scotland its own Parliament in Edinburgh under devolution
+
+? cebd65 Which crosses make up the Union Flag?
+= St George, St Andrew and St Patrick
+- St George, St Andrew and St David
+- St George, St David and St Patrick
+- St David, St Andrew and St Patrick
+- St David, St Columba and St Alban
+- St George, St Columba and St Patrick
+- St David, St Edward and St Columba
+- St David, St Piran and St Alban
+- St Alban, St David and St Andrew
+
+? f93f99 Why is there no Welsh dragon on the Union Flag?
+= Wales was already united with England when the first flag was made
+- Wales did not become part of the United Kingdom until after 1801
+- Wales was an independent country when the first flag was made
+- The Welsh Assembly chose to keep the dragon for its own flag only
+- Queen Victoria had the dragon removed to make the design clearer
+- Parliament had the dragon removed to make room for St Patrick's cross
+- King James I had the dragon removed to keep the design simple
+- Only countries with their own parliament could appear on the flag
+
+? 8dbbf8 When was Queen Victoria's reign?
+= 1837 to 1901
+- 1820 to 1870
+- 1837 to 1910
+- 1841 to 1905
+- 1827 to 1892
+- 1850 to 1914
+- 1819 to 1888
+- 1815 to 1880
+- 1832 to 1896
+
+? 0b4e0a How large was the British Empire in Victoria's reign?
+= The largest yet seen, with about 400 million people
+- The largest yet seen, with about 100 million people
+- The largest yet seen, with about 900 million people
+- The second largest yet seen, with about 50 million people
+- The largest yet seen, with about 2,000 million people
+- The second largest yet seen, with about 150 million people
+- The largest yet seen, with about 40 million people
+- The second largest yet seen, with about 700 million people
+
+? 057a3b What did the 1847 law change about work?
+= It limited women and children to 10 hours a day
+- It limited women and children to 8 hours a day
+- It limited women and children to 14 hours a day
+- It limited all adult men to 10 hours a day
+- It banned all women from working in factories
+- It banned all children under 16 from working
+- It gave all workers a week of paid holiday
+- It gave women the same pay as men in factories
+- It set a national minimum wage for all workers
+
+? 1b52b1 What did the repeal of the Corn Laws in 1846 allow?
+= The import of cheap grain
+- The import of cheap cotton
+- The export of British wool
+- The fencing off of public woodland
+- The fencing off of common land
+- The import of cheap slave-grown sugar only
+- The setting of higher grain prices
+- The free movement of farm workers
+- The formation of trade unions
+
+? a7a2a8 Who pioneered railway engines?
+= George and Robert Stephenson
+- Marc and Isambard Brunel
+- James Watt and Matthew Boulton
+- Richard Arkwright and Jedediah Strutt
+- Thomas Telford and John McAdam
+- Abraham Darby and John Wilkinson
+- Michael Faraday and Humphry Davy
+- Henry Bessemer and Joseph Paxton
+- Charles and Erasmus Darwin
+
+? 0e4466 What did Isambard Kingdom Brunel build?
+= The Great Western Railway, tunnels, bridges and ships
+- The first steam engines, cotton mills and main roads
+- The Crystal Palace, great glasshouses and public parks
+- The Forth Railway Bridge, lighthouses and harbours
+- The London sewers, the Embankment and pumping stations
+- The Menai Suspension Bridge, main roads and aqueducts
+- The Liverpool to Manchester Railway and the Rocket engine
+- The Houses of Parliament, St Pancras and churches
+
+? 9e9be3 What was the Great Exhibition of 1851?
+= A show of goods from around the world in the Crystal Palace
+- A show of paintings by British artists at the National Gallery
+- A show of captured weapons from around the world at the Tower
+- A festival held to celebrate Britain's recovery after a war
+- A show of farm animals and machinery held each year in Windsor
+- A display of the Crown Jewels for Queen Victoria's Golden Jubilee
+- A show of Roman and Egyptian treasures at the British Museum
+- A display of steam engines in a new hall beside the River Clyde
+
+? ba08c6 Who fought in the Crimean War, and when?
+= Britain, Turkey and France against Russia, 1853 to 1856
+- Britain, Russia and France against Turkey, 1853 to 1856
+- Britain and Prussia against France, 1813 to 1815
+- Britain, Turkey and France against Russia, 1899 to 1902
+- Britain and Russia against Turkey and France, 1828 to 1831
+- Britain and France against China, 1839 to 1842
+- Britain and Turkey against Germany, 1870 to 1871
+- Britain and Austria against Russia, 1877 to 1880
+
+? c6cab0 What medal was introduced during the Crimean War?
+= The Victoria Cross
+- The George Cross
+- The Military Cross
+- The George Medal
+- The Order of Merit
+- The Distinguished Service Order
+- The Distinguished Flying Cross
+- The Order of the British Empire
+- The Order of the Garter
+
+? dca0d6 What was Florence Nightingale known for?
+= Founding modern nursing
+- Founding the Red Cross
+- Winning votes for women
+- Reforming British prisons
+- Founding homes for orphaned children
+- Being the first woman doctor
+- Discovering antiseptic surgery
+- Campaigning to end the slave trade
+- Founding free schools for poor girls
+
+? 09e6cc What happened in Ireland in the middle of the 19th century?
+= The potato crop failed, and famine killed or drove out many people
+- The wheat crop failed, and many people moved in from Scotland
+- Ireland was divided in two, and many people in the north left
+- A rising led to independence, and many landowners fled abroad
+- Sheep farming replaced crofts, and many clans moved to Canada
+- A plague of cattle disease struck, and Parliament banned emigration
+- Protestant settlers were given land, and many farmers lost homes
+- Cromwell's army invaded, and many people were killed or moved
+
+? a2a10b Who were the Fenians?
+= People who wanted complete independence for Ireland
+- A group who wanted Ireland to stay fully in the United Kingdom
+- Reformers who wanted votes for all working men in Britain
+- Protestant settlers who were given land in the north of Ireland
+- Scots who wanted to put a Stuart king back on the throne
+- A group who wanted Wales to have its own separate parliament
+- English soldiers sent to keep order in Ireland after 1916
+- Reformers who wanted to end the Corn Laws and allow free trade
+
+? 8808c9 Who wanted Home Rule for Ireland?
+= Charles Stuart Parnell
+- Sir Edward Carson
+- Sir Robert Peel
+- Benjamin Disraeli
+- Lord Salisbury
+- The Duke of Wellington
+- William Wilberforce
+- William Pitt the Younger
+- Oliver Cromwell
+
+? 287090 What did the Reform Act of 1832 do?
+= Greatly increased the number of voters and abolished rotten boroughs
+- Gave all men over 21 the vote and introduced the secret ballot
+- Gave women over 30 the vote and abolished property qualifications
+- Reduced the number of voters and created new rotten boroughs
+- Abolished the House of Lords' power to block new laws
+- Gave working men the vote and paid salaries to all MPs
+- Allowed Catholics to sit as MPs for the first time
+- Introduced yearly elections and equal-sized voting areas
+
+? 126ed9 What did the Chartists want?
+= The vote for the working classes, among other reforms
+- The vote for women over 30, among other reforms
+- Complete independence for Ireland from British rule
+- An end to the slave trade throughout the British Empire
+- The repeal of the Act of Union between England and Scotland
+- The abolition of the monarchy and a return to a republic
+- A limit on the working hours of women and children only
+- A ban on new machines in mills to protect skilled weavers
+
+? 7b5779 What right did married women gain in 1870 and 1882?
+= The right to keep their own earnings and property
+- The right to vote in elections to Parliament
+- The right to divorce on the same terms as men
+- The right to stand for election as an MP
+- The right to equal pay for the same work
+- The right to serve on juries in the courts
+- The right to take degrees at Oxford and Cambridge
+- The right to keep their jobs after having children
+
+? 02ea00 Who was Emmeline Pankhurst?
+= A leader of the suffragettes who set up a women's political union
+- The first woman MP to take her seat in the House of Commons
+- A pioneer of modern nursing who opened a school at a hospital
+- A prison reformer who campaigned for better treatment of women
+- The first woman to qualify as a doctor in the United Kingdom
+- A factory reformer who won shorter working hours for women
+- An author who wrote novels about the lives of Victorian women
+- A campaigner who set up the first birth control clinic
+
+? e405cb When did women get the vote?
+= In 1918 at age 30, then in 1928 at 21
+- In 1903 at age 30, then in 1945 at 21
+- In 1918 at age 21, then in 1969 at 18
+- In 1928 at age 30, then in 1945 at 21
+- In 1945 at age 30, then in 1969 at 21
+- In 1897 at age 35, then in 1903 at 25
+- In 1882 at age 30, then in 1903 at 21
+- In 1928 at age 25, then in 1958 at 18
+
+? bf0787 Where was the Boer War fought?
+= South Africa
+- The Sudan
+- India
+- East Africa
+- Egypt
+- New Zealand
+- Afghanistan
+- West Africa
+- The Crimea
+
+? 4477e2 Who was Rudyard Kipling?
+= The author of The Jungle Book and the poem If
+- The author of Treasure Island and Kidnapped
+- The author of Peter Pan and several plays
+- The author of The Wind in the Willows
+- The author of Alice's Adventures in Wonderland
+- The author of Oliver Twist and Great Expectations
+- The author of Sherlock Holmes and The Lost World
+- The author of Ivanhoe and the poem Marmion
+- The author of Winnie-the-Pooh and other verse
+
+? fc6803 Who became king when Queen Anne died in 1714?
+= George I
+- George II
+- James II
+- William III
+- Charles II
+- George III
+- William IV
+- James Francis Edward Stuart
+- Charles Edward Stuart

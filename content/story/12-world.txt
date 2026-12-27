@@ -1,0 +1,27 @@
+# The UK and the world
+topic: The UK and the world
+when: Four international groups
+
+## The Commonwealth | Countries with a shared past
+
+The UK belongs to several international groups, and each has a different purpose. The Commonwealth is {an association of countries that support each other, headed by the King|7180e6}. Most of its members were once part of the British Empire.
+
+Membership is a choice, so the Commonwealth {has no power over members but can suspend them|7180e6}.
+
+How many members are there? {56|2f6813}. The newest two are Gabon and Togo.
+
+## The Council of Europe | Human rights
+
+The Council of Europe {protects and promotes human rights|abefdb}. {It drew up the European Convention on Human Rights|abefdb}, a list of rights that its members agree to respect. It is not part of the European Union, so the UK stayed in it after Brexit, when the UK left the European Union.
+
+It has {46|b644ee} member countries, including the UK. There was one more until Russia was expelled for invading Ukraine.
+
+## The United Nations | Almost every country
+
+The United Nations, or UN, works for peace and security around the world. It has {more than 190 countries|41dfb2} as members.
+
+Its Security Council meets when there is a threat to peace, and the UK has a strong position there. It is {one of the five permanent members of the Security Council|bba00d}.
+
+## NATO | A promise of defence
+
+NATO is a military alliance: {a group of European and North American countries that agree to help each other if attacked|2729fa}.

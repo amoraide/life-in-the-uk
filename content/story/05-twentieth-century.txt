@@ -1,0 +1,152 @@
+# Two world wars, the welfare state and modern Britain
+topic: The 20th century and after
+when: 1901 to today
+
+## 1901 to 1914 | Help for poorer people
+
+At the start of the 20th century, many people in Britain were very poor. The government began to help them, with:
+
+- {Financial help for the unemployed|fff78a}
+- {Old-age pensions|fff78a}
+- {Free school meals|fff78a}
+
+## 1914 to 1918 | The First World War
+
+Europe's powerful countries had promised to support each other in a war, so one crisis could bring them all in. The event that triggered the First World War was {the assassination of Archduke Franz Ferdinand of Austria on 28 June 1914|f73efb}.
+
+The two sides were:
+
+- The Allies: {Britain, France, Russia and others|e66555}
+- The other side: {Germany, Austria-Hungary and others|e66555}, called the Central Powers
+
+Much of the fighting was between soldiers in trenches, long ditches dug for protection. The Battle of the Somme began in July 1916 with {a British attack with about 60,000 British casualties on the first day alone|165569}. Casualties means people killed or wounded.
+
+The war ended at {11am on 11 November 1918|dd06f1}. That is why Remembrance Day is on 11 November.
+
+## 1916 to 1949 | Ireland is divided
+
+Ireland had been promised Home Rule, its own parliament within the UK, but this was delayed by the war. In 1916 some Irish people decided not to wait. {The Easter Rising against British rule|dabfcd} took place in Dublin. The British army defeated it and executed the leaders, which made more people want independence.
+
+What followed, in order:
+
+- {1921 by treaty|cfb123}: after a war of independence, a peace treaty agreed that Ireland would be divided
+- {1922|cfb123}: the division took effect. Most of Ireland became the Irish Free State, and {Northern Ireland stayed in the UK|cfb123}
+- {1949|1d60f9}: the Irish Free State became a republic
+
+People in Northern Ireland still disagreed about whether it should be part of the UK or of Ireland. From the late 1960s this became violent. The Troubles are {the conflict in Northern Ireland between those wanting full Irish independence and those loyal to the British government|e4ed2e}.
+
+## 1920s and 1930s | Radio, television and medicine
+
+Several inventions and discoveries between the wars changed daily life:
+
+- The BBC started radio broadcasts in {1922|7a8735} and regular television in {1936|7a8735}
+- {John Logie Baird, in the 1920s|f025d0}, invented the television. He was Scottish.
+- {John Macleod|45f66e}, a Scottish researcher, co-discovered insulin, which is used to treat diabetes
+- {Alexander Fleming, in 1928|e1a48e}, discovered penicillin, a medicine that kills bacteria. {Howard Florey and Ernst Chain developed it into a drug|e1a48e}.
+
+## The 1930s | Unemployment, and Hitler takes power
+
+In 1929 the world economy went into a long crisis. In Britain, {the Great Depression brought mass unemployment, while the car and aviation industries grew|cd8baa}. Aviation means building and flying aircraft.
+
+Germany was hit hard as well, and many Germans were angry about the way the First World War had ended. Adolf Hitler, the leader of the Nazi Party, came to power in {1933|e41440}. He built up the army and began to take over neighbouring countries.
+
+## 1939 to 1941 | The Second World War begins
+
+Britain declared war on Germany in {1939, after Germany invaded Poland|ffd52d}. Germany and its partners were called the Axis powers: {Germany, Italy and Japan|3c516f}. The countries fighting them were the Allies.
+
+In May 1940, as Germany was conquering western Europe, {Winston Churchill|5ccce0} became Prime Minister. The next events came quickly:
+
+1. Dunkirk, May and June 1940: British and French soldiers were trapped on the French coast. Dunkirk was {the evacuation of over 300,000 men from France in 1940, using many small boats|f09ecc}.
+2. The Battle of Britain, summer 1940: Germany needed to control the sky before it could invade. This was {the 1940 air battle won by the RAF. The main planes were the Spitfire and the Hurricane|1c05c9}. The RAF is the Royal Air Force.
+3. The Blitz, from September 1940: Germany changed to bombing cities. This was the {German night-time bombing of London and other cities. Coventry was heavily damaged|dd67e9}.
+
+Until 1941, Britain and its Empire were fighting almost alone. Then Germany attacked the Soviet Union, and Japan attacked the American navy at Pearl Harbor, in Hawaii, in {December 1941, which brought the United States into the war|f21a33}.
+
+## 1939 to 1945 | British inventions in the war
+
+Scientists and engineers were important to the war as well:
+
+- {Sir Robert Watson-Watt|902237} developed radar, which detects aircraft from far away
+- {Alan Turing|530b65} helped to break secret German codes. He is also linked to the Turing machine, an idea that led to the first computers
+- {Sir Frank Whittle|ac9791} invented the jet engine
+
+## 1944 to 1945 | The Allies win
+
+D-Day was {6 June 1944, when Allied forces landed in Normandy|d0ec96}, in the north of France, which was under German control. From there they pushed the German army back, while the Soviet army advanced from the east.
+
+Germany was defeated in {May 1945|9b5bfb}. As Allied soldiers freed the concentration camps, the world saw the full scale of the Holocaust, in which the Nazis murdered six million Jews and many other people.
+
+The war with Japan ended {in August 1945, after atom bombs were dropped on Hiroshima and Nagasaki|8989e3}.
+
+## 1942 to 1951 | The welfare state and the NHS
+
+During the war, people began to plan a fairer country. The Beveridge Report of 1942 said the government should fight {Five Giant Evils|e66a45}:
+
+- {Want|e66a45}, which means poverty
+- {Disease|e66a45}
+- {Ignorance|e66a45}, which means lack of education
+- {Squalor|e66a45}, which means dirty and overcrowded housing
+- {Idleness|e66a45}, which means unemployment
+
+R A Butler dealt with education. He introduced {the Education Act 1944, with free secondary education in England and Wales|e105c1}.
+
+In the 1945 election, voters chose a new government to carry out these plans. {Clement Attlee, of the Labour Party|dd876c}, became Prime Minister. In 1948 {Aneurin (Nye) Bevan, Minister for Health|394c08}, set up the NHS, which gives free health care to everyone.
+
+Attlee's government also took {major industries, including the railways, coal mines, gas, water and electricity|0a1b04}, into public ownership. That means the government owned them. The handbook includes water, although it was not really part of these changes.
+
+Churchill returned as Prime Minister in {1951|91623d}.
+
+## 1947 to 1972 | The Empire ends, and people move to Britain
+
+After the war, countries in the Empire became independent. In 1947 this happened to {nine countries, including India, Pakistan and Ceylon (now Sri Lanka)|931fa1}. That is the handbook's answer. In fact only India and Pakistan became independent in 1947, and Ceylon followed in 1948.
+
+Britain did not have enough workers, so it looked for them abroad:
+
+- 1948: people came from the West Indies, the islands of the Caribbean, because {Britain invited them to help rebuild after the war|792d29}
+- 1950s and later: textile and engineering workers were recruited from {India and Pakistan (and later Bangladesh)|7d10aa}
+- 1972: Uganda's ruler, Idi Amin, expelled Asian people from the country. Britain admitted {28,000 people of Indian origin who had been forced to leave|dbdb1c}
+
+## 1950s and 1960s | Design, discovery and new laws
+
+The economy improved, and British scientists and engineers had a very successful period:
+
+- DNA, 1953: its structure was discovered through {work at British universities in 1953. Francis Crick was one of the Nobel Prize winners|bdec73}
+- The Mini car: designed by {Sir Alec Issigonis, in 1959|7a4f08}
+- The hovercraft, which travels on a cushion of air: invented by {Sir Christopher Cockerell|7d0694}
+- The cash machine (ATM): invented by {James Goodfellow|caf1b7}, according to the handbook. The first one actually in use, in 1967, was designed by another man, John Shepherd-Barron
+- Concorde, a passenger plane faster than sound: developed by {Britain and France. It first flew in 1969|bf76d8}
+
+The law gave people more freedom too. In the 1960s {divorce and abortion laws were liberalised in England, Wales and Scotland|22fd1c}. Liberalised means made less strict. Scotland's main change to divorce law actually came in 1976.
+
+## 20th century | Two writers from Wales
+
+{Dylan Thomas, the Welsh poet|1602bd}, wrote the poem Do Not Go Gentle into That Good Night. He {also wrote Under Milk Wood|1602bd}, a radio play about a small Welsh town.
+
+{Roald Dahl, born in Cardiff to Norwegian parents|3d918f}, wrote Charlie and the Chocolate Factory and many other children's books.
+
+## 1973 to 1990 | Europe, and the first woman Prime Minister
+
+In {1973|3c1a48} the UK joined the European Economic Community, a group of European countries that traded freely with each other. It later became the European Union.
+
+In 1978 {the world's first test-tube baby was born in Oldham|3a672c}, near Manchester. The baby was born through IVF, a treatment that helps people who cannot otherwise have a baby.
+
+The first woman Prime Minister was {Margaret Thatcher, from 1979 to 1990|fa1861}, of the Conservative Party. In 1982 Britain fought {the Falklands War, after Argentina invaded|a39ab1} the Falkland Islands, a British territory in the South Atlantic. Britain won the islands back.
+
+## 1990 to 1999 | Peace in Northern Ireland, and devolution
+
+The next Prime Minister was {John Major|864d10}, also a Conservative. He helped the Northern Ireland peace process, the talks to end the Troubles.
+
+Tony Blair led {the Labour Party, elected in 1997|3af1f6}. In 1998 {the Good Friday Agreement, also called the Belfast Agreement|cbb737}, was signed. It brought most of the violence in Northern Ireland to an end.
+
+In 1999, under Blair, two new bodies were set up: {the Scottish Parliament and the Welsh Assembly|98f758}. The Welsh Assembly is now called the Senedd, or Welsh Parliament.
+
+Two famous scientific firsts also date from about this time:
+
+- The World Wide Web, invented by {Sir Tim Berners-Lee|a7dedc} in 1989
+- A cloned (exactly copied) sheep, in 1996: {Dolly, by Ian Wilmut and Keith Campbell|42d185}
+
+## 2010 to 2020 | A coalition, and leaving the EU
+
+In the 2010 election no party won more than half of the seats in the House of Commons. Two parties therefore governed together, as {a coalition of Conservatives and Liberal Democrats, led by David Cameron|1c3926}.
+
+In 2016 people voted in a referendum to leave the European Union. The UK left on {31 January 2020|81177f}. The handbook was written before this happened.

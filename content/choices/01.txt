@@ -1,0 +1,327 @@
+? 039a69 How did the people of the Stone Age live?
+= As hunter-gatherers, moving to find food
+- As ironworkers living in large hill forts
+- As traders who used their own coins
+- As metalworkers who made bronze tools
+- As townspeople who traded using coins
+- As tenants who farmed land owned by a lord
+- As herders who travelled in horse-drawn wagons
+- As fishermen who lived in large stone towns
+- As shipbuilders who traded across an empire
+
+? bed2cf When did Britain become permanently separated from the continent?
+= About 10,000 years ago
+- About 2,000 years ago
+- About 4,000 years ago
+- About 6,000 years ago
+- About 25,000 years ago
+- About 50,000 years ago
+- About 100,000 years ago
+- About 450,000 years ago
+
+? 085a4b When did the first farmers arrive in Britain?
+= About 6,000 years ago, probably from south-east Europe
+- About 10,000 years ago, probably from south-east Europe
+- About 3,000 years ago, probably from south-east Europe
+- About 6,000 years ago, probably from northern Scandinavia
+- About 6,000 years ago, probably from north-west Africa
+- About 2,000 years ago, probably from Italy
+- About 12,000 years ago, probably from north-west Africa
+- About 3,000 years ago, probably from northern Scandinavia
+- About 15,000 years ago, probably from central Asia
+
+? 63eb6e What is Stonehenge, and where is it?
+= A Stone Age monument in Wiltshire, probably for seasonal ceremonies
+- An Iron Age hill fort in Wiltshire, probably built to defend against raiders
+- A Stone Age village on Orkney, probably home to farming families
+- A Roman temple in Dorset, probably used to worship the emperor
+- A Bronze Age royal palace in Somerset, probably home to tribal kings
+- An Anglo-Saxon burial ground in Suffolk, probably made for a king
+- A Roman fort in Northumberland, probably built to guard the frontier
+- An Iron Age market in Dorset, probably used by traders with coins
+- A Norman castle in Wiltshire, probably built to control the area
+
+? 0f77f9 What is Skara Brae?
+= A prehistoric village on Orkney, the best preserved in northern Europe
+= The best preserved prehistoric village in northern Europe, on Orkney
+- An Iron Age hill fort in Dorset, the largest in northern Europe
+- A stone circle in Wiltshire, the best known in northern Europe
+- A Roman fort on Hadrian's Wall, the best preserved in northern Europe
+- An Anglo-Saxon ship burial in Suffolk, the richest in northern Europe
+- A Viking town on Shetland, the best preserved in northern Europe
+- A Bronze Age burial mound on Skye, the largest in northern Europe
+- A medieval monastery on Iona, the oldest in northern Europe
+- A Roman villa with mosaics in Kent, the best preserved in northern Europe
+
+? 35324d When did the Bronze Age begin in Britain?
+= About 4,000 years ago
+- About 1,000 years ago
+- About 2,000 years ago
+- About 2,500 years ago
+- About 6,000 years ago
+- About 8,000 years ago
+- About 10,000 years ago
+- About 15,000 years ago
+
+? 759861 What were Bronze Age homes and tombs called?
+= Roundhouses and round barrows
+- Longhouses and long barrows
+- Roundhouses and passage graves
+- Longhouses and round barrows
+- Roundhouses and long barrows
+- Villas and mausoleums
+- Brochs and dolmens
+- Crannogs and catacombs
+- Longhouses and ship burials
+
+? e5d843 What is Maiden Castle?
+= An Iron Age hill fort in Dorset
+- A Bronze Age burial mound in Dorset
+- A Norman stone castle in Dorset
+- An Iron Age hill fort in Northumberland
+- A Roman fort on Hadrian's Wall
+- A medieval royal palace in Wiltshire
+- A Stone Age village on Orkney
+- An Anglo-Saxon royal burial site in Suffolk
+- A Tudor coastal fort in Cornwall
+
+? 046aa8 Which language family did Iron Age people speak?
+= Celtic
+- Germanic
+- Latin
+- Norse
+- Slavonic
+- Greek
+- Anglo-Saxon
+- Norman French
+- Baltic
+
+? fc5ce0 Who made the first coins minted in Britain?
+= People of the Iron Age
+= Iron Age people
+- People of the Bronze Age
+- The Roman invaders
+- The Anglo-Saxons
+- The Viking settlers
+- The Norman conquerors
+- Stone Age farmers
+- Christian monks from Ireland
+
+? 3127be Who led the unsuccessful Roman invasion of 55 BC?
+= Julius Caesar
+- Claudius
+- Hadrian
+- Augustus
+- Marcus Aurelius
+- Mark Antony
+- Constantine
+- Vespasian
+- Septimius Severus
+
+? 130e8f Which emperor successfully invaded Britain, and when?
+= Claudius, in AD 43
+- Claudius, in 55 BC
+- Hadrian, in AD 122
+- Augustus, in AD 14
+- Nero, in AD 61
+- Hadrian, in AD 43
+- Constantine, in AD 306
+- Augustus, in AD 43
+- Nero, in AD 100
+
+? b36132 Who was Boudicca?
+= Queen of the Iceni, who fought the Romans
+- Queen of the Picts, who helped to build Hadrian's Wall
+- Queen of the Iceni, who fought the Vikings
+- An Anglo-Saxon queen, who fought the Normans
+- A Roman empress, who ordered the invasion of Britain
+- A Viking queen, who ruled over the Danelaw
+- Queen of the Scots, who fought the Anglo-Saxons
+- A Saxon abbess, who brought Christianity to Kent
+- Queen of the Iceni, who welcomed the Anglo-Saxons
+
+? 89d0e6 Why was Hadrian's Wall built?
+= To keep out the Picts
+= To keep out the Picts, ancestors of the Scots
+- To keep out the Saxons
+- To keep out the Vikings
+- To keep out the Angles
+- To keep out the Jutes
+- To keep out the Normans
+- To keep out the Iceni, led by Boudicca
+- To mark the border between England and Wales
+- To protect the south coast from invasion by sea
+
+? 3c275c Name two forts on Hadrian's Wall.
+= Housesteads and Vindolanda
+- Housesteads and Maiden Castle
+- Skara Brae and Vindolanda
+- Sutton Hoo and Richborough
+- Maiden Castle and Caerleon
+- Richborough and Pevensey
+- Portchester and Housesteads
+- Vindolanda and Fishbourne
+- Caerleon and Skara Brae
+
+? ca0a33 How long did the Romans stay in Britain?
+= About 400 years, leaving in AD 410
+- About 200 years, leaving in AD 250
+- About 300 years, leaving in AD 350
+- About 600 years, leaving in AD 650
+- About 100 years, leaving in AD 150
+- About 500 years, leaving in AD 540
+- About 700 years, leaving in AD 750
+- About 150 years, leaving in AD 200
+
+? 573b4a What did the Romans bring to Britain?
+= Roads, public buildings, a structure of law, and new plants and animals
+- Farming, the first coins, stone circles, and the Celtic languages
+- Roads, printing, an elected parliament, and new plants and animals
+- Castles, the feudal system, the French language, and new laws
+- Bronze tools, roundhouses, round barrows, and a system of law
+- Canals, public buildings, the jury system, and the English language
+- Roads, gunpowder, paper money, and new plants and animals
+- Longships, the Danelaw, new place names, and a structure of law
+- Monasteries, the English language, ship burials, and iron weapons
+
+? 3ee73c When did the first Christian communities appear in Britain?
+= In the 3rd and 4th centuries AD
+- In the 1st century BC
+- In the 6th and 7th centuries AD
+- In the 7th and 8th centuries AD
+- In the 8th and 9th centuries AD
+- In the 9th and 10th centuries AD
+- In the 10th and 11th centuries AD
+- In the 11th and 12th centuries AD
+
+? 10476f Who were the Jutes, Angles and Saxons?
+= Tribes from northern Europe who invaded after the Romans left
+- Tribes from southern Europe who invaded alongside the Romans
+- Celtic tribes who lived in Britain before the Romans came
+- Raiders from Scandinavia who first arrived in AD 789
+- Tribes from Ireland who settled in what is now Scotland
+- Knights from northern France who invaded in 1066
+- Tribes from northern Britain who attacked Hadrian's Wall after it was built
+- Missionaries from Rome who came to spread Christianity
+- Farmers from south-east Europe who arrived in the Stone Age
+
+? ae2f04 When were Anglo-Saxon kingdoms established in Britain?
+= By about AD 600
+- By about AD 100
+- By about AD 200
+- By about AD 300
+- Not until about AD 800
+- Not until about AD 900
+- Not until about AD 1000
+- Only after AD 1066
+
+? fe8501 What is Sutton Hoo?
+= An Anglo-Saxon king's burial place in Suffolk, with treasure in a ship
+- A Viking king's burial place in Norfolk, with treasure in a ship
+- A Roman governor's villa in Suffolk, with mosaics and coins
+- A Bronze Age round barrow in Wiltshire, with gold and pottery
+- An Anglo-Saxon monastery in Northumbria, with illuminated books
+- A Norman king's burial place in Hampshire, with armour and jewels in a stone vault
+- An Iron Age hill fort in Suffolk, with weapons and coins
+- A Stone Age village in Norfolk, with tools and furniture
+- An Anglo-Saxon royal palace in Kent, with a great timber hall
+
+? ca2043 Who is the patron saint of Ireland, and what did he do?
+= St Patrick, who brought Christianity to Ireland as a missionary
+- St Patrick, who founded the monastery on Iona as an abbot
+- St Patrick, who became the first Archbishop of Canterbury
+- St Andrew, who brought Christianity to Ireland as a missionary
+- St David, who brought Christianity to Ireland as a missionary
+- St George, who defended Ireland against the Viking raiders
+- St Augustine, who led missionaries from Rome to Ireland
+- St Andrew, who built the first cathedral in Dublin
+- St David, who translated the Bible into the Irish language
+
+? 47e5db Who founded the monastery on Iona?
+= St Columba
+- St Patrick
+- St Augustine
+- St David
+- St Andrew
+- St Aidan
+- St Ninian
+- St Cuthbert
+- St George
+
+? 5439b6 Who led missionaries from Rome and became the first Archbishop of Canterbury?
+= St Augustine
+- St Columba
+- St Patrick
+- St David
+- St Aidan
+- St Alban
+- St Cuthbert
+- St Ninian
+- Thomas Becket
+
+? 9c16ad Where did the Vikings come from, and when did they first raid Britain?
+= Denmark, Norway and Sweden, in AD 789
+- Denmark, Norway and Sweden, in AD 597
+- Denmark, Norway and Sweden, in AD 955
+- Denmark, Norway and Sweden, in AD 1066
+- Denmark, Germany and the Netherlands, in AD 789
+- Norway, Iceland and Finland, in AD 789
+- Northern Germany and the Netherlands, in AD 450
+- Denmark, Germany and Poland, in AD 650
+- Normandy and Brittany, in AD 1016
+
+? 47d618 Which king defeated the Vikings?
+= Alfred the Great
+= King Alfred the Great
+- Cnut
+- William the Conqueror
+- Edward the Confessor
+- Offa of Mercia
+- Ethelbert of Kent
+- Richard the Lionheart
+- Henry II
+- Edward I
+
+? 242edc What was the Danelaw?
+= The area of east and north England where the Vikings settled
+- The area of west and south England where the Vikings settled
+- A tax paid to the Vikings to persuade them to stop raiding
+- A written code of laws that the Vikings imposed on all Britain
+- The area of north Scotland where the Vikings settled
+- A treaty that made Denmark part of the English kingdom
+- The council of Danish nobles that advised the English king
+- The area of east Ireland that was ruled from England
+- A survey of English land and property made by the Danes
+
+? cb2911 Which Danish king ruled England?
+= Cnut (Canute)
+- Harald Hardrada
+- Harold Godwinson
+- Alfred the Great
+- Edward the Confessor
+- Athelstan
+- Edmund Ironside
+- Ethelred the Unready
+- Olaf Tryggvason
+
+? 0cecaf Who united the people of the north against the Vikings, leading to the name Scotland?
+= Kenneth MacAlpin
+- Robert the Bruce
+- William Wallace
+- Malcolm Canmore
+- Macbeth
+- King David I
+- St Columba
+- King Duncan I
+- Llywelyn the Great
+
+? 0b1e01 Were the Anglo-Saxons Christians when they first arrived?
+= No, they were not Christians when they first arrived
+- Yes, they had been converted by the Romans before they left home
+- Yes, they brought Christianity to Britain for the first time
+- Yes, St Augustine led them to Britain as Christian settlers
+- Yes, but only the Jutes, while the Angles and Saxons were not
+- No, and they never became Christians before the Normans came
+- No, they were Jewish and converted after the Viking raids
+- Yes, they came from monasteries in northern Europe
+- No, they were Muslims who converted after arriving

@@ -1,0 +1,361 @@
+? dd7c16 Which city hosted the Olympics in 1908, 1948 and 2012?
+= London
+- Paris
+- Athens
+- Stockholm
+- Manchester
+- Glasgow
+- Birmingham
+- Antwerp
+- Helsinki
+
+? 8fbe92 Where did the Paralympic movement begin?
+= At Stoke Mandeville hospital, with Dr Sir Ludwig Guttmann
+- At Stoke Mandeville hospital, with Sir Alexander Fleming
+- At Stoke Mandeville hospital, with Sir Roger Bannister
+- At St Thomas' Hospital in London, with Dr Sir Ludwig Guttmann
+- At Great Ormond Street hospital, with Sir Alexander Fleming
+- At Guy's Hospital in London, with Sir Roger Bannister
+- At the Edinburgh Royal Infirmary, with Sir James Simpson
+- At St Bartholomew's Hospital, with Sir Robert Edwards
+- At Addenbrooke's Hospital, with Dr Sir Ludwig Guttmann
+
+? 8dbc7a Who was the first person to run a mile in under four minutes?
+= Roger Bannister
+- Chris Chataway
+- Sebastian Coe
+- Steve Ovett
+- Steve Cram
+- Harold Abrahams
+- Eric Liddell
+- Brendan Foster
+- Chris Brasher
+- Mo Farah
+
+? 52755d What is Bobby Moore known for?
+= Captaining the England football team that won the World Cup in 1966
+- Managing the England football team that won the World Cup in 1966
+- Scoring a hat-trick for England in the World Cup final of 1966
+- Captaining the England football team that won the World Cup in 1970
+- Captaining the England rugby team that won the World Cup in 2003
+- Captaining the England cricket team that won the Ashes in 1981
+- Being the first English footballer to be knighted while still playing
+- Captaining the first English club to win the European Cup, in 1968
+- Scoring the most goals for England at the World Cup of 1966
+
+? 820e55 Who is Sir Jackie Stewart?
+= A Scottish racing driver who won the Formula 1 championship three times
+- A Scottish racing driver who never won the Formula 1 championship
+- An English racing driver who won the Formula 1 championship five times
+- A Scottish motorcycle racer who won the Isle of Man TT three times
+- A Scottish golfer who won the Open Championship three times
+- A Scottish cyclist who won three Olympic gold medals
+- A Scottish jockey who won the Grand National three times
+- A Scottish tennis player who won Wimbledon three times
+- A Scottish rower who won five Olympic gold medals
+
+? 318c42 What is Jayne Torvill and Christopher Dean's sport?
+= Ice dancing
+- Speed skating
+- Ballroom dancing
+- Gymnastics
+- Alpine skiing
+- Synchronised swimming
+- Curling
+- Bobsleigh
+- Ice hockey
+
+? a85a8e Who won five consecutive Olympic golds in rowing?
+= Sir Steve Redgrave
+- Sir Matthew Pinsent
+- James Cracknell
+- Sir Ben Ainslie
+- Sir Chris Hoy
+- Sir Bradley Wiggins
+- Daley Thompson
+- Sir Chay Blyth
+- Tim Foster
+
+? 16c954 Who won 16 Paralympic medals, 11 of them gold?
+= Tanni Grey-Thompson
+- Ellie Simmonds
+- David Weir
+- Dame Kelly Holmes
+- Dame Ellen MacArthur
+- Jessica Ennis-Hill
+- Christine Ohuruogu
+- Rebecca Adlington
+- Dame Katherine Grainger
+- Dame Mary Peters
+
+? 064bfd Who won two gold medals for running at the 2004 Olympics?
+= Dame Kelly Holmes
+- Paula Radcliffe
+- Sally Gunnell
+- Dame Mary Peters
+- Jessica Ennis
+- Denise Lewis
+- Christine Ohuruogu
+- Tanni Grey-Thompson
+- Kelly Sotherton
+
+? 55c803 Who was the first person to sail alone around the world without stopping?
+= Sir Robin Knox-Johnston
+- Sir Francis Chichester
+- Sir Francis Drake
+- Dame Ellen MacArthur
+- Sir Chay Blyth
+- Captain James Cook
+- Sir Alec Rose
+- Sir Ernest Shackleton
+- Sir Ben Ainslie
+
+? bf9513 Who was first to sail alone around the world?
+= Sir Francis Chichester
+- Sir Robin Knox-Johnston
+- Sir Francis Drake
+- Dame Ellen MacArthur
+- Sir Chay Blyth
+- Captain James Cook
+- Sir Alec Rose
+- Sir Ernest Shackleton
+- Captain Robert Falcon Scott
+
+? 589b34 Who became the fastest person to sail around the world alone in 2004?
+= Dame Ellen MacArthur
+- Sir Robin Knox-Johnston
+- Sir Francis Chichester
+- Sir Chay Blyth
+- Sir Ben Ainslie
+- Dame Kelly Holmes
+- Clare Francis
+- Tracy Edwards
+- Dame Mary Peters
+
+? 4ccd84 Which runner won the 5,000 and 10,000 metres in 2012?
+= Mo Farah
+- Sebastian Coe
+- Steve Ovett
+- Greg Rutherford
+- David Weir
+- Steve Cram
+- Daley Thompson
+- Roger Bannister
+- Brendan Foster
+
+? a3be8e Which cyclist had won six Olympic golds by 2012?
+= Sir Chris Hoy
+- Sir Bradley Wiggins
+- Sir Jason Kenny
+- Mark Cavendish
+- Chris Boardman
+- Chris Froome
+- Victoria Pendleton
+- Geraint Thomas
+- Sir Steve Redgrave
+
+? 7124f3 Who was the first Briton to win the Tour de France?
+= Bradley Wiggins
+- Chris Froome
+- Mark Cavendish
+- Chris Hoy
+- Chris Boardman
+- Geraint Thomas
+- Tom Simpson
+- Robert Millar
+- Jason Kenny
+
+? 22c890 Which British man won the US Open and Olympic gold in 2012?
+= Andy Murray
+- Tim Henman
+- Greg Rusedski
+- Jamie Murray
+- Rory McIlroy
+- Justin Rose
+- Lee Westwood
+- Fred Perry
+- Luke Donald
+
+? 2a3667 What are the Ashes?
+= Cricket Test matches between England and Australia
+- Cricket Test matches between England and South Africa
+- Cricket Test matches between England and the West Indies
+- Rugby union matches between England and Australia
+- Rugby league matches between England and New Zealand
+- Golf matches between Europe and the United States
+- Cricket one-day matches between England and India
+- Football matches between England and Scotland
+- Rowing races between Oxford and Cambridge
+
+? 2566de How long can a cricket match last?
+= Up to five days
+- Up to one day
+- Up to two days
+- Up to three days
+- Up to seven days
+- Up to eight days
+- Up to ten days
+- Up to two weeks
+
+? 4a0b26 What is the UK's most popular sport?
+= Football
+- Cricket
+- Rugby union
+- Tennis
+- Golf
+- Horse racing
+- Rugby league
+- Athletics
+- Motor racing
+
+? 3493e1 What is the most famous rugby union competition?
+= The Six Nations: England, Ireland, Scotland, Wales, France and Italy
+- The Six Nations: England, Ireland, Scotland, Wales, France and Spain
+- The Six Nations: England, Ireland, Scotland, Wales, Australia and Italy
+- The Six Nations: England, Ireland, Scotland, Wales, France and Argentina
+- The Six Nations: England, Ireland, Scotland, Wales, New Zealand and France
+- The Four Nations: England, Scotland, Australia and New Zealand
+- The Super League: clubs from the north of England and from France
+- The Ashes: a series played between England and Australia
+- The Ryder Cup: a contest between Europe and the United States
+
+? 9af01d Where did rugby start?
+= Rugby, Warwickshire
+- Eton, Berkshire
+- Harrow, Middlesex
+- Twickenham, Middlesex
+- Cambridge, Cambridgeshire
+- Wigan, Lancashire
+- Huddersfield, Yorkshire
+- Winchester, Hampshire
+- St Andrews, Fife
+
+? c2a70b What horse races are famous in the UK?
+= Royal Ascot, the Grand National at Aintree, and the Scottish Grand National at Ayr
+- Royal Ascot, the Grand National at Ayr, and the Scottish Grand National at Aintree
+- Royal Aintree, the Grand National at Ascot, and the Scottish Grand National at Ayr
+- Royal Ayr, the Grand National at Aintree, and the Scottish Grand National at Ascot
+- Royal Ascot, the Grand National at Epsom, and the Scottish Grand National at Troon
+- Royal Henley, the Grand National at Aintree, and the Scottish Grand National at Perth
+- Royal Windsor, the Grand National at Newmarket, and the Welsh Derby at Ayr
+- Royal Ascot, the Derby at Aintree, and the Grand National at Epsom
+- Royal Epsom, the Grand National at Cheltenham, and the Scottish Derby at Ayr
+
+? 7c152f Where is the National Horseracing Museum?
+= Newmarket, Suffolk
+- Ascot, Berkshire
+- Aintree, Merseyside
+- Epsom, Surrey
+- Cheltenham, Gloucestershire
+- Doncaster, Yorkshire
+- Ayr, South Ayrshire
+- York, North Yorkshire
+- Goodwood, West Sussex
+
+? cd4bf4 Where is the home of golf?
+= St Andrews, Scotland
+- Muirfield, Scotland
+- Carnoustie, Scotland
+- Gleneagles, Scotland
+- Troon, Scotland
+- Turnberry, Scotland
+- Wentworth, England
+- Hoylake, England
+- Sandwich, England
+
+? 857062 Which tennis tournament is the oldest in the world?
+= Wimbledon
+- The French Open
+- The US Open
+- The Australian Open
+- The Davis Cup
+- Queen's Club
+- Eastbourne
+- The Italian Open
+- The Wightman Cup
+
+? f66088 When did motor-car racing start in the UK?
+= 1902
+- 1878
+- 1885
+- 1911
+- 1919
+- 1927
+- 1936
+- 1950
+
+? 111f85 Name three British Formula 1 champions listed in the handbook.
+= Damon Hill, Lewis Hamilton and Jenson Button
+- Damon Hill, Lewis Hamilton and David Coulthard
+- Damon Hill, Stirling Moss and Jenson Button
+- Eddie Irvine, Lewis Hamilton and Jenson Button
+- Stirling Moss, David Coulthard and Damon Hill
+- Lewis Hamilton, Jenson Button and Mark Webber
+- Nigel Mansell, Stirling Moss and David Coulthard
+- Jackie Stewart, Damon Hill and Martin Brundle
+- James Hunt, Jenson Button and Eddie Irvine
+
+? f692e8 How many ski centres are there in Scotland?
+= Five
+- One
+- Two
+- Three
+- Eight
+- Ten
+- Twelve
+- Fifteen
+
+? 6bc61e Who won pentathlon gold in 1972 and was later made a Dame?
+= Dame Mary Peters
+- Dame Kelly Holmes
+- Dame Jessica Ennis-Hill
+- Dame Tanni Grey-Thompson
+- Mary Rand
+- Denise Lewis
+- Dame Mary Quant
+- Dame Ellen MacArthur
+- Sally Gunnell
+
+? 76ae96 Who won the heptathlon at the 2012 Olympics?
+= Jessica Ennis
+- Denise Lewis
+- Kelly Holmes
+- Kelly Sotherton
+- Christine Ohuruogu
+- Paula Radcliffe
+- Mary Peters
+- Sally Gunnell
+- Louise Hazel
+
+? 205b3e Which wheelchair racer has won six Paralympic golds?
+= David Weir
+- Lee Pearson
+- Jonnie Peacock
+- Richard Whitehead
+- Mickey Bushell
+- Chris Hallam
+- Oscar Pistorius
+- Shelly Woods
+- David Holding
+
+? d50a63 Which swimmer won Paralympic golds in 2008 and 2012?
+= Ellie Simmonds
+- Rebecca Adlington
+- Sharron Davies
+- Keri-anne Payne
+- Tom Daley
+- Mark Foster
+- Duncan Goodhew
+- David Wilkie
+- Adrian Moorhouse
+
+? 849641 Which former England cricket captain holds many Test records?
+= Sir Ian Botham
+- David Gower
+- Mike Atherton
+- Mike Gatting
+- Nasser Hussain
+- Michael Vaughan
+- Mike Brearley
+- Tony Greig
+- Andrew Flintoff

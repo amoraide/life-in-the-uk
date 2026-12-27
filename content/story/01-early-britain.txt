@@ -1,0 +1,72 @@
+# The first people, the Romans, the Anglo-Saxons and the Vikings
+topic: Early Britain to 1066
+when: 10,000 years ago to 1066
+
+## Stone Age | Britain becomes an island
+
+The first people in Britain lived in the Stone Age. They did not farm. They lived {as hunter-gatherers|039a69}, which means they hunted animals and collected wild plants. At that time Britain was joined to the rest of Europe by land, so they could walk here.
+
+Later the sea level rose and covered that land. According to the handbook, Britain became permanently separated from the continent {about 10,000 years ago|bed2cf}. After that, everyone who came had to come by boat.
+
+The first farmers arrived by boat {about 6,000 years ago, probably from south-east Europe|085a4b}. Because farmers stay in one place, they began to build houses, tombs and monuments that lasted.
+
+## Stone Age | Stonehenge and Skara Brae
+
+Two of those Stone Age places can still be visited. The first is {Stonehenge|63eb6e}, a ring of huge standing stones {in Wiltshire|63eb6e}, in the south of England. Nobody knows for certain what it was for, but it was {probably a gathering place for seasonal ceremonies|63eb6e}.
+
+The second is {Skara Brae|0f77f9}, a village {on Orkney|0f77f9}, a group of islands off the north coast of Scotland. Its stone houses still have stone beds and shelves inside. It is {the best preserved prehistoric village in northern Europe|0f77f9}.
+
+## Bronze Age and Iron Age | Metal tools, hill forts and the first coins
+
+{About 4,000 years ago|35324d}, people in Britain learned to make bronze, and the Bronze Age began. They lived in round houses, called {roundhouses|759861}, and buried their dead under round mounds of earth, called {round barrows|759861}.
+
+Next, people learned to make iron, which gave them stronger tools and weapons. In the Iron Age, some lived in hill forts: hilltops protected by high banks of earth. A famous one is {Maiden Castle|e5d843}, {an Iron Age hill fort in Dorset|e5d843}.
+
+Iron Age people spoke languages from the {Celtic|046aa8} family. Related languages, such as Welsh and Gaelic, {are still spoken in parts of Wales, Scotland and Ireland|046aa8}. {People of the Iron Age|fc5ce0} also made the first coins minted in Britain, {some with the names of Iron Age kings on them|fc5ce0}.
+
+## 55 BC to AD 60 | The Romans invade
+
+The Romans, whose empire already covered much of Europe, tried to take Britain twice. The first time was in 55 BC, when {Julius Caesar|3127be} led an invasion. It was unsuccessful, and he went back.
+
+Almost 100 years later, {in AD 43|130e8f}, the Emperor {Claudius|130e8f} sent another army. This time the invasion succeeded, and the Romans stayed.
+
+Some of the tribes in Britain fought back. The best known leader was {Boudicca, Queen of the Iceni|b36132}, a tribe in what is now eastern England. She {fought the Romans|b36132} and her army burned London, but she lost in the end. {Her statue is on Westminster Bridge, London|b36132}, near the Houses of Parliament.
+
+## AD 43 to 410 | Life under the Romans
+
+The Romans never fully controlled the north, in what is now Scotland. The Emperor Hadrian had a wall built across the north of England {to keep out the Picts, ancestors of the Scottish people|89d0e6}. Soldiers lived in forts along Hadrian's Wall. Two of them are {Housesteads and Vindolanda|3c275c}.
+
+In the areas they did control, the Romans changed daily life. They brought:
+
+- {Roads|573b4a}
+- {Public buildings|573b4a}
+- {A structure of law|573b4a}
+- {New plants and animals|573b4a}
+
+Christianity also arrived while they were here: the first Christian communities appeared {in the 3rd and 4th centuries AD|3ee73c}.
+
+The Romans stayed for {about 400 years|ca0a33}. Then their empire came under attack elsewhere and the army was needed there. The Romans left Britain {in AD 410|ca0a33}, and with the army gone, the country was easy to invade.
+
+## AD 410 to 600 | The Anglo-Saxons arrive
+
+The next invaders were the Jutes, Angles and Saxons, {tribes from northern Europe|10476f}. {Their languages are the basis of modern English|10476f}, and the name England comes from the Angles.
+
+{By about AD 600|ae2f04} they had set up several Anglo-Saxon kingdoms in Britain, each with its own king. One of those kings was buried at {Sutton Hoo|fe8501}, {in Suffolk|fe8501}. {The Anglo-Saxon king was buried with treasure and armour in a ship|fe8501}, which was then covered with a mound of earth.
+
+## 5th to 7th centuries | Missionaries spread Christianity
+
+When the Anglo-Saxons first arrived, they {were not Christians|0b1e01}. Missionaries, people who travel to spread their religion, changed that. They came from two directions.
+
+In the west, {St Patrick|ca2043} {brought Christianity to Ireland as a missionary|ca2043}, and he is now the patron saint of Ireland. Later {St Columba|47e5db} travelled from Ireland to Scotland and founded a monastery on the island of Iona.
+
+In the south, {St Augustine|5439b6} led missionaries from Rome. He became the first Archbishop of Canterbury, the most senior bishop in England.
+
+## AD 789 to 1066 | The Vikings
+
+Monasteries near the coast held gold and silver, and that attracted raiders. The Vikings came {from Denmark, Norway and Sweden|9c16ad} and first raided Britain {in AD 789|9c16ad}. At first they stole goods and left. Later they came with armies and stayed.
+
+The Anglo-Saxon king who defeated them in England was {Alfred the Great|47d618}. Many Vikings remained after that, and lived in {the area of east and north England where the Vikings settled|242edc}, which was called the Danelaw.
+
+The Vikings attacked the north of Britain as well. The people there united under one king, {Kenneth MacAlpin|0cecaf}, so that they could resist. This is when the name Scotland began to be used.
+
+More than a century after Alfred, Danish kings ruled all of England for a time. The first was {Cnut, also called Canute|cb2911}. Anglo-Saxon rule then returned until 1066, when King Edward the Confessor died without children. Harold became king, but William, Duke of Normandy in France, said the throne had been promised to him.

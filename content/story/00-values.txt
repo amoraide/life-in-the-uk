@@ -1,0 +1,48 @@
+# What the UK stands for, and what it is made of
+topic: Values and becoming a resident
+when: The basics
+
+## The values | What the UK asks, and what it gives
+Life in the UK is built on five ideas. The handbook calls them the fundamental principles of British life:
+
+- {Democracy|23b20d}
+- {The rule of law|23b20d}
+- {Individual liberty|23b20d}
+- {Tolerance of those with different faiths and beliefs|23b20d}
+- {Participation in community life|23b20d}
+
+The rule of law means that the law applies to everyone, including the government. Individual liberty means that you are free to make your own choices within the law.
+
+Everyone who lives here is expected to respect those values and obey the law. In return, you get:
+
+- {Freedom of belief and religion|a7eb3d}
+- {Freedom of speech|a7eb3d}
+- {Freedom from unfair discrimination|a7eb3d}
+- {A right to a fair trial|a7eb3d}
+- {A right to join in the election of a government|a7eb3d}
+
+## Settling | Two things to show
+To live in the UK permanently, most people must show two things:
+
+- {That they can speak and read English|cfb00f}
+- {That they understand life in the UK|cfb00f}
+
+The Life in the UK Test is how you show the second one. The rest of this story covers what it asks, starting with what "the UK" actually means.
+
+## The map | Four countries, and some places that are not included
+The UK is short for the United Kingdom of Great Britain and Northern Ireland. It is made up of four countries: {England, Scotland, Wales and Northern Ireland|ae28d5}.
+
+Great Britain is a smaller group. It means only {England, Scotland and Wales|57b07c}, because Northern Ireland is on a different island.
+
+diagram: uk | The United Kingdom contains Great Britain (England, Scotland and Wales) and Northern Ireland. Not part of the UK: Ireland, which is an independent country, the Crown dependencies (Channel Islands, Isle of Man) and overseas territories such as St Helena and the Falkland Islands.
+
+Ireland is easy to mix up with Northern Ireland, because they share the same island. The whole island used to be part of the UK, but most of it left in 1922 and is now an independent country, Ireland, also called the Republic of Ireland. Northern Ireland stayed in the UK.
+
+Some nearby islands feel British but are not in the UK. The Channel Islands and the Isle of Man are {not part of the UK: they are Crown dependencies with their own governments|829869}.
+
+Others are thousands of miles away. St Helena and the Falkland Islands are {British overseas territories, linked to the UK but not part of it|6f3eb5}.
+
+## Parliament | One for the UK, and three more
+The UK Parliament sits in {Westminster, in London|6b31ab}, and makes laws for the UK.
+
+Some of its powers have been passed down to a separate parliament or assembly in each of {Scotland, Wales and Northern Ireland|5fe257}. This is called devolution, and the powers are called devolved powers. England is the only one of the four countries without its own.

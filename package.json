@@ -1,0 +1,15 @@
+{
+  "name": "life-in-the-uk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "test": "python3 -I test/test_build.py && node --test \"test/*.test.mjs\"",
+    "lint": "biome check ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1"
+  }
+}
