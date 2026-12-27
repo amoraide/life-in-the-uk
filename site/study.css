@@ -97,6 +97,12 @@
   background-size: 7px 7px;
 }
 
+/* Less padding, so a chapter name still fits at 320px with extra large text and a wide font. */
+.study #chapter {
+  padding-right: 36px;
+  padding-left: 0.6rem;
+}
+
 .study .pickers {
   display: flex;
   flex-wrap: wrap;
