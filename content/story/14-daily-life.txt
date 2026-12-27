@@ -1,0 +1,85 @@
+# Tax, driving and community life
+topic: Taxes, driving and taking part
+when: Everyday life in the UK
+
+## Tax | What comes out of your pay
+
+Most employees pay income tax {automatically from their pay, through Pay As You Earn (PAYE)|9c163b}. Their employer takes the tax and sends it to the government. The department that collects taxes is {HM Revenue and Customs (HMRC)|ff62d1}.
+
+Income tax helps to pay for public services, including:
+
+- {Roads|6cbe43}
+- {Education|6cbe43}
+- {Police and the armed forces|6cbe43}
+
+A second payment, National Insurance, also comes out of your pay. It pays for {state benefits and services such as the state retirement pension and the NHS|f6fd71}.
+
+Each person has a National Insurance number, {a unique personal account number. It does not prove your right to work|22737a}.
+
+## Driving | Licences
+
+The minimum ages are:
+
+- {17 for a car or motorcycle|3cd7a9}
+- {16 for a moped|3cd7a9}, a small, low-powered motorcycle
+
+To get a full licence you must {pass a theory test and a practical test|864e21}.
+
+How long you can drive with a licence from outside the UK depends on where it is from:
+
+- Most countries: {usually up to 12 months|1783e7}
+- {EU countries, Iceland, Liechtenstein and Norway: as long as the licence is valid|1783e7}
+
+If yours has the 12-month limit, you need a UK licence after that. People from some countries, including Canada, can exchange theirs within five years of moving here, without a new test.
+
+Drivers over 70 must {renew their licence every three years|9181ee}.
+
+## Driving | What the car needs
+
+A car on the road must have:
+
+- {Registration|e86547}
+- {Vehicle tax|e86547}
+- {Insurance|e86547}
+- {A valid MOT if old enough|e86547}
+
+An MOT is {a yearly vehicle safety test for cars over three years old (four in Northern Ireland)|ad5aa7}.
+
+## Being a good neighbour | Shared values
+
+The values and responsibilities of citizenship are:
+
+- {Obey the law|539abe}
+- {Respect others' rights and opinions|539abe}
+- {Treat others with fairness|539abe}
+- {Look after yourself and your family|539abe}
+- {Care for the environment|539abe}
+
+Two ways to protect the environment are to {recycle, and walk or use public transport|4d0fe4}. Buying local products is another. It {helps businesses and farmers in your area, and reduces your carbon footprint|842a66}, because the goods travel a shorter distance.
+
+## Taking part | Ways to help your community
+
+You can support your community in many ways:
+
+- {Volunteer|0b4dbb}, meaning work without pay
+- {Join a neighbourhood group|0b4dbb}
+- {Vote|0b4dbb}
+- {Serve on a jury|0b4dbb}
+- {Be a school governor|0b4dbb}
+- {Give blood|0b4dbb}
+
+A school governor {sets the school's direction, holds the head teacher to account and checks spending. You must be at least 18|696cff}.
+
+Some parents go further and start a school. A free school is {a school in England set up by parents or community groups|a378fb}. The government pays for it.
+
+Many people volunteer for {charities|3cfdf0}. Some well-known ones are:
+
+- Children in Need, for children in the UK
+- Shelter, for people with housing problems
+- The RSPCA, for animals
+- {Age UK|3cfdf0}, for older people
+- {Crisis|3cfdf0}, for homeless people
+- {The NSPCC|3cfdf0}, for protecting children
+- {The PDSA|3cfdf0}, for treating sick pets
+
+One organisation gave 16 and 17 year olds holiday activities and community projects: {National Citizen Service|a1882a}. It has since closed.

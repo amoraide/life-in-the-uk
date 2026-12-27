@@ -1,0 +1,307 @@
+? fd9108 What can people rent to grow fruit and vegetables?
+= An allotment
+- A meadow
+- A paddock
+- A farm shop
+- A village green
+- A bowling green
+- A village hall
+- A window box
+- A community centre
+
+? b45cd5 What is the traditional food of each country?
+= Roast beef (England), Welsh cakes (Wales), haggis (Scotland), Ulster fry (N Ireland)
+- Roast beef (England), haggis (Wales), Welsh cakes (Scotland), Ulster fry (N Ireland)
+- Ulster fry (England), Welsh cakes (Wales), haggis (Scotland), roast beef (N Ireland)
+- Haggis (England), Welsh cakes (Wales), roast beef (Scotland), Ulster fry (N Ireland)
+- Welsh cakes (England), roast beef (Wales), haggis (Scotland), Ulster fry (N Ireland)
+- Roast beef (England), Welsh cakes (Wales), Ulster fry (Scotland), haggis (N Ireland)
+- Roast beef (England), Ulster fry (Wales), haggis (Scotland), Welsh cakes (N Ireland)
+- Ulster fry (England), haggis (Wales), Welsh cakes (Scotland), roast beef (N Ireland)
+
+? 5348c3 Which London-born actor became famous in silent films for his tramp character?
+= Charlie Chaplin
+- Stan Laurel
+- Laurence Olivier
+- David Niven
+- Rex Harrison
+- Richard Burton
+- Buster Keaton
+- George Formby
+- Norman Wisdom
+
+? 708c93 Who directed The 39 Steps?
+= Sir Alfred Hitchcock
+= Alfred Hitchcock
+- Sir David Lean
+- Sir Ridley Scott
+- Sir Carol Reed
+- Michael Powell
+- Sir Alexander Korda
+- Sir Charlie Chaplin
+- Nick Park
+- Anthony Asquith
+- Sir Richard Attenborough
+
+? 7b6c18 Who directed Lawrence of Arabia?
+= David Lean
+= Sir David Lean
+- Sir Alfred Hitchcock
+- Ridley Scott
+- Carol Reed
+- Michael Powell
+- Richard Attenborough
+- Alexander Korda
+- Laurence Olivier
+- John Boorman
+
+? eb0096 What does BAFTA give awards for?
+= Film and television
+- Popular music
+- Theatre, opera and dance
+- Novels and poetry
+- Modern art and sculpture
+- Architecture and design
+- Sporting achievement
+- Classical music recordings
+- Journalism and newspapers
+
+? fb780c What has Nick Park won for his animated films?
+= Four Oscars, including three for Wallace and Gromit films
+= Four Oscars, three of them for Wallace and Gromit films
+- Two Oscars, including one for a Wallace and Gromit film
+- Six Oscars, including five for Wallace and Gromit films
+- Four Brit Awards, including three for Wallace and Gromit films
+- Seven Oscars, including four for Wallace and Gromit films
+- One Oscar, awarded for a Wallace and Gromit film
+- Four Turner Prizes, including three for Wallace and Gromit films
+- Eight Oscars, including three for Wallace and Gromit films
+
+? 41959c Which comedy group brought progressive humour in 1969?
+= Monty Python
+= Monty Python's Flying Circus
+- The Goons
+- The Goodies
+- The Two Ronnies
+- Morecambe and Wise
+- Beyond the Fringe
+- The Young Ones
+- The League of Gentlemen
+- The Hitchhiker's Guide to the Galaxy
+- Spike Milligan's Travelling Circus
+
+? 43003c Who needs a TV licence?
+= Anyone watching or recording live TV on any device, or using BBC iPlayer
+- Only people who watch live TV on a television set
+- Only people who watch BBC channels, on any device
+- Every adult in a household who watches live TV, each with their own licence
+- Only people who record TV programmes, not those who watch them live
+- Only people who watch live TV at home, not on phones or laptops
+- Only people who pay for satellite or cable television
+- Only people under 75 who watch live TV on a television set
+- Anyone who listens to BBC radio or watches live TV
+
+? 37fb39 Who gets a discount on a TV licence?
+= Over-75s on Pension Credit can get it free; blind people get 50% off
+= People over 75 on Pension Credit can have it free, and blind people pay half
+- People over 65 on Pension Credit can have it free, and blind people pay half
+- People over 75 on Pension Credit can have it free, and deaf people pay half
+- Over-75s on Pension Credit get 50% off; blind people get it free
+- Over-60s can get it free; blind people get 25% off
+- Students can get it free; blind people get 50% off
+- Over-75s on Pension Credit can get it free; blind people get 25% off
+- Over-80s can get it free; unemployed people get 50% off
+- Over-70s on Pension Credit can get it free; disabled people get 10% off
+
+? d4ccac What pays for the BBC?
+= The TV licence
+- Advertising
+- General taxes
+- Subscriptions
+- The National Lottery
+- Company sponsorship
+- A share of council tax
+- Public donations
+- A levy on internet bills
+
+? 1036cf What age must you be to buy alcohol?
+= 18
+- 14
+- 15
+- 16
+- 17
+- 21
+- 23
+- 25
+
+? f17875 What age must you be to bet or gamble?
+= 18
+- 14
+- 15
+- 17
+- 21
+- 23
+- 25
+- 12
+
+? ad08ee What must a dog wear in a public place?
+= A collar showing the owner's name and address
+- A collar showing the dog's name and age
+- A collar showing the owner's telephone number only
+- A muzzle and a lead at all times
+- A harness showing the dog's licence number
+- A collar showing the name of the dog's vet
+- A tag showing the dog's vaccination record
+- A collar showing the dog's name and breed
+
+? 3f2c69 What does the National Trust do?
+= Preserves important buildings, coastline and countryside
+= It looks after important buildings, coastline and countryside
+- Runs the national parks and their countryside in England, Wales and Scotland
+- Gives National Lottery money to local charities
+- Looks after the Crown Jewels, royal palaces and royal art collections
+- Preserves important paintings in the national museums and art galleries
+- Organises volunteers to work in hospitals and schools
+- Protects animals from cruelty and finds new homes for pets
+- Invests the nation's savings on behalf of the public
+- Sets planning laws for towns and new housing
+
+? 0de1dd How many national parks are in England, Wales and Scotland?
+= 15
+- 7
+- 9
+- 10
+- 12
+- 19
+- 21
+- 25
+
+? aa264f What is Big Ben?
+= The nickname of the great bell of the clock at the Houses of Parliament
+- The official name of the clock tower which stands at the Houses of Parliament
+- The nickname of the great bell which hangs in the dome of St Paul's Cathedral
+- The nickname of the large clock on the front of Buckingham Palace in London
+- The nickname of the great bell in the west towers of Westminster Abbey
+- The official name of the building where both Houses of Parliament meet
+- The nickname of the large clock on the White Tower at the Tower of London
+- The nickname of the taller of the two towers of Tower Bridge in London
+
+? 815471 What is the Eden Project?
+= Giant greenhouses with plants from around the world, in Cornwall
+- Giant greenhouses with plants from around the world, in Kent
+- A large landscaped garden designed by Capability Brown, in Devon
+- Columns formed from volcanic lava on the coast, in Northern Ireland
+- A wildlife park with animals from around the world, in Cornwall
+- A large forest of native British trees planted in the Midlands
+- A science centre with a giant planetarium for visitors, in Somerset
+- Victorian glasshouses with tropical plants, in west London
+- A national park of open moorland and ancient woodland, in Devon
+
+? 4a9ce0 What is the Giant's Causeway?
+= Columns made from volcanic lava on the north-east coast of Northern Ireland
+- Tall chalk cliffs and sea stacks on the south coast of England, in the county of Dorset
+- A prehistoric circle of standing stones on the mainland of Orkney, Scotland
+- A long stone wall with forts, built by the Romans right across the north of England
+- A village of stone houses from before the Iron Age on Orkney, in Scotland
+- A long lake carved by glaciers in the far west of Northern Ireland
+- Columns made from volcanic lava on the north-west coast of mainland Scotland
+- A range of granite mountains rising from the south-east coast of Northern Ireland
+
+? c23637 What is the largest lake in Northern Ireland and the UK?
+= Lough Neagh
+- Lough Erne
+- Loch Lomond
+- Loch Ness
+- Windermere
+- Strangford Lough
+- Ullswater
+- Loch Awe
+- Lake Bala
+
+? ed7407 What is the largest expanse of fresh water in mainland Britain?
+= Loch Lomond
+- Loch Ness
+- Lough Neagh
+- Windermere
+- Loch Awe
+- Ullswater
+- Lake Bala
+- Rutland Water
+- Loch Tay
+
+? 3abd29 What is the biggest national park in England?
+= The Lake District
+- The Peak District
+- The Yorkshire Dales
+- Dartmoor
+- The North York Moors
+- Exmoor
+- The South Downs
+- Northumberland
+- The New Forest
+
+? 17b16e What is Snowdonia known for?
+= A national park in north Wales with Snowdon, the highest mountain in Wales
+- A national park in south Wales with Pen y Fan, the highest mountain in Wales
+- A national park in north-west England with Scafell Pike, England's highest mountain
+- A national park in Scotland with Ben Nevis, the highest mountain in the UK
+- A national park in Northern Ireland with Slieve Donard, its highest mountain
+- A national park in north Wales with the largest natural lake in the UK
+- A coastal national park in west Wales with the longest beach in Britain
+- A national park in north Wales with columns made from volcanic lava
+
+? e1effd What is the highest mountain in the UK?
+= Ben Nevis, in Scotland
+= Ben Nevis
+- Snowdon, in Wales
+- Scafell Pike, in England
+- Slieve Donard, in Northern Ireland
+- Ben Macdui, in Scotland
+- Ben Lomond, in Scotland
+- Cairn Gorm, in Scotland
+- Helvellyn, in England
+- Ben Lawers, in Scotland
+
+? e8ffde Where is the London Eye?
+= On the south bank of the Thames
+- On the north bank of the Thames
+- In Greenwich Park, east London
+- In Hyde Park, near Buckingham Palace
+- In Trafalgar Square, central London
+- At the Olympic Park in Stratford
+- Beside St Paul's Cathedral
+- At Canary Wharf in the Docklands
+- In Regent's Park, beside London Zoo
+
+? 80c272 What are the Yeoman Warders called?
+= Beefeaters
+- Grenadiers
+- Chelsea Pensioners
+- Black Rods
+- Gentlemen at Arms
+- Redcoats
+- Peelers
+- Coldstreamers
+- Bluecoats
+
+? a29f27 Which organisation looks after Edinburgh Castle?
+= Historic Environment Scotland
+= Historic Scotland
+- The National Trust for Scotland
+- English Heritage
+- The Scottish Parliament
+- Edinburgh Council
+- VisitScotland
+- The Royal Collection Trust
+- Scottish Natural Heritage
+- National Museums Scotland
+
+? 61373c What is the National Eisteddfod of Wales?
+= A yearly festival of music, dance, art and poetry, mostly in Welsh
+- A yearly festival of sport and Highland games, held mostly in Welsh
+- A yearly festival of literature and books, held in English at Hay-on-Wye
+- A yearly arts festival in Edinburgh with a large fringe programme
+- The national assembly that makes laws for Wales, mostly in Welsh
+- A yearly religious festival to remember the patron saint of Wales
+- A yearly folk music festival held in Northern Ireland, mostly in Irish
+- A yearly season of classical music concerts held in London

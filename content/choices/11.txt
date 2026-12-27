@@ -1,0 +1,479 @@
+? 2ef620 What kind of constitution does the UK have?
+= An unwritten one, not set out in a single document
+- A written one, set out in a single document
+- A written one, contained in Magna Carta
+- A written one, contained in the Bill of Rights of 1689
+- A federal one, with a separate document for each nation
+- A written one, which only a referendum can change
+- A written one, drawn up by the Supreme Court
+- None at all, as Parliament follows no constitutional rules
+- A written one, contained in the Human Rights Act 1998
+
+? 0b40b8 What system of government does the UK have?
+= A parliamentary democracy and constitutional monarchy
+= A parliamentary democracy with the monarch as head of state
+- A presidential democracy and constitutional republic
+- A parliamentary republic with a president as head of state
+- A federal republic with an elected head of state
+- An absolute monarchy in which the monarch makes the laws
+- A parliamentary democracy with the Prime Minister as head of state
+- A presidential system with the Prime Minister as president
+- A direct democracy in which the public votes on every law
+- A federal monarchy in which each nation has its own monarch
+
+? a29aa4 Who is the monarch?
+= King Charles III
+- King Charles II
+- King William V
+- King George VI
+- King George VII
+- King Edward VIII
+- King James III
+- King Henry IX
+- King Philip
+
+? 0d3679 Who is the heir to the throne?
+= Prince William
+- Prince Harry
+- Prince George of Wales
+- Princess Anne, the Princess Royal
+- Prince Archie of Sussex
+- Princess Charlotte of Wales
+- Prince Edward
+- Prince Louis of Wales
+- Queen Camilla
+
+? 6fdd34 What does the monarch do?
+= Meets the PM, opens Parliament and appoints the government, without deciding policy
+- Meets the PM, opens Parliament, appoints the government and also decides its policy
+- Chooses the cabinet ministers and chairs their weekly meetings
+- Writes new laws and votes on them in the House of Lords
+- Chairs debates in the House of Commons and keeps order between MPs
+- Meets the PM, opens Parliament and can block any government policy they disagree with
+- Meets the Chancellor, sets taxes and decides the government's budget and spending policy
+- Leads the government and represents it in elections to Parliament
+- Appoints MPs to their constituencies and opens local council meetings
+
+? 875b31 How long did Queen Elizabeth II reign?
+= From 1952 to 2022
+- From 1945 to 2022
+- From 1947 to 2022
+- From 1956 to 2022
+- From 1960 to 2022
+- From 1952 to 2015
+- From 1937 to 2002
+- From 1952 to 2012
+- From 1949 to 2019
+
+? d627db What is the national anthem?
+= God Save the King
+- Rule, Britannia!
+- Land of Hope and Glory
+- Jerusalem
+- Flower of Scotland
+- Land of My Fathers
+- I Vow to Thee, My Country
+- Auld Lang Syne
+- There'll Always Be an England
+
+? f3e0ba What promise do new citizens make?
+= An oath or affirmation of allegiance to the King
+- An oath or affirmation of allegiance to Parliament
+- An oath or affirmation of allegiance to the Prime Minister
+- An oath to serve in the armed forces if called upon
+- A promise to vote in every general election
+- An oath or affirmation of loyalty to the Church of England
+- A promise to give up any other citizenship they hold
+- An oath or affirmation of allegiance to the government of the day
+- A promise to give time to voluntary work each year
+
+? 20a444 How often must general elections be held?
+= At least every five years
+- At least every two years
+- At least every three years
+- At least every four years
+- At least every six years
+- At least every seven years
+- At least every eight years
+- At least every ten years
+
+? b74be8 What is a constituency?
+= An area that elects one Member of Parliament
+- An area that elects several Members of Parliament
+- An area run by one local council and its mayor
+- A group of MPs who belong to the same political party
+- An area that sends one peer to the House of Lords
+- An area with its own police and crime commissioner
+- The set of written rules by which a country is governed
+- A group of voters who belong to the same political party
+- An area that elects one local councillor
+
+? dd8645 What is first past the post?
+= The voting system in which the candidate with the most votes wins
+- The voting system in which a candidate must get over half the votes to win
+- The voting system in which seats are shared according to each party's vote
+- The voting system in which voters rank the candidates in order of choice
+- The rule that the first MP to stand up may speak first in a debate
+- The voting system in which the first party to reach 100 seats governs
+- The rule that the longest-serving candidate is elected if votes are close
+- The voting system in which the two leading candidates face a second vote
+- The rule that a bill becomes law once one House has passed it
+
+? 7a432f What is a by-election?
+= An election held when an MP dies or resigns
+- An election held every five years for all MPs
+- An election held to choose new local councillors
+- An election held when a local council is abolished
+- An election a party holds to choose its new leader
+- An election held when the government loses a vote
+- A vote by the whole country on a single question
+- An election held to choose a new Speaker of the Commons
+- An election held halfway through each Parliament
+
+? 1524a7 Which House is more important, and why?
+= The House of Commons, because its members are elected
+- The House of Lords, because its members are more experienced
+- The House of Commons, because it has fewer members than the Lords
+- The House of Lords, because it can overrule the Commons
+- The House of Commons, because it is the older of the two Houses
+- The House of Lords, because it includes senior bishops
+- The House of Commons, because its members are chosen by the monarch
+- The House of Lords, because its members are politically neutral
+- The House of Commons, because the monarch sits in it
+
+? b91829 What do MPs do?
+= Represent constituents, help make laws, scrutinise government and debate national issues
+- Represent only their party members, help make local laws and run council services
+- Represent constituents, act as judges, scrutinise the courts and debate national issues
+- Represent constituents, collect taxes, run government departments and judge disputes
+- Represent the monarch, carry out government policy and stay politically neutral
+- Represent constituents, help make bylaws, direct the local police and set the council tax
+- Represent only the people who voted for them, make laws and always support the government
+- Represent peers, check laws made by the Lords and advise the monarch on policy
+- Represent constituents, run the civil service and decide who sits in the House of Lords
+
+? a72516 Who are members of the House of Lords?
+= Unelected peers, including life peers and senior Church of England bishops
+= Peers, including life peers and senior bishops, none of them elected
+- Peers elected by the public, including senior Church of England bishops
+- Members of Parliament chosen by their parties, and senior judges
+- Senior civil servants, and leaders of every religion in the UK
+- Peers elected by MPs, and the leaders of local councils
+- Members elected by proportional representation from each nation
+- Senior judges of the Supreme Court and all Church of England vicars
+- The Prime Minister's cabinet and former Speakers only
+- Members of the royal family and the mayors of large cities
+
+? cd113d What does the House of Lords do?
+= Suggests changes to laws and checks the government
+- Has the final say on laws and can overrule the Commons
+- Chooses the Prime Minister and appoints the cabinet
+- Carries out government policy as politically neutral staff
+- Acts as the highest court of appeal in the United Kingdom
+- Sets taxes and approves all government spending alone
+- Represents constituencies and runs local services
+- Writes the government's policies and runs its departments
+- Elects the Speaker of the House of Commons
+
+? 0b15de Who is the Speaker?
+= The politically neutral chair of the Commons, elected by MPs in a secret ballot
+- The politically neutral chair of the House of Commons, who is appointed by the monarch
+- The senior MP of the governing party, chosen by the Prime Minister
+- The chair of the Commons, chosen by the leader of the opposition
+- The politically neutral chair of the House of Commons, elected by the public at elections
+- The peer who reads out the government's plans at the opening of Parliament
+- The MP who speaks for the government to newspapers and broadcasters
+- The leading member of the House of Lords, elected by peers in a secret ballot
+- The senior civil servant who records everything said in Parliament
+
+? 4d6e9d Where does the Prime Minister live?
+= 10 Downing Street
+- 1 Carlton Gardens
+- Buckingham Palace
+- Clarence House
+- Lambeth Palace
+- Bute House
+- Mansion House
+- 1 Parliament Square
+- Kensington Palace
+
+? d7717c What is the cabinet?
+= About 20 senior MPs chosen by the Prime Minister to lead departments and decide policy
+- About 20 senior civil servants chosen on merit to run departments and decide policy
+- About 20 senior MPs elected by all other MPs to scrutinise what government departments do
+- About 20 senior MPs chosen by the opposition leader to question ministers on their policy
+- About 100 MPs of all parties chosen by the Speaker to examine new laws in detail
+- About 20 senior peers chosen by the monarch to advise on government policy
+- All the MPs of the governing party, who meet weekly to vote on new government policy
+- About 20 senior MPs chosen by the monarch to lead departments and decide policy
+- About 50 MPs chosen by their local parties to represent the regions in government
+
+? 7211b9 What does the Chancellor of the Exchequer do?
+= Is responsible for the economy
+- Is responsible for crime and policing
+- Is responsible for foreign affairs
+- Is responsible for defence
+- Is responsible for education
+- Is responsible for the courts
+- Is responsible for health
+- Chairs debates in the Commons
+- Is responsible for immigration
+
+? d65d16 What does the Home Secretary do?
+= Is responsible for crime, policing and immigration
+- Is responsible for the economy, taxes and spending
+- Is responsible for housing, planning and local councils
+- Is responsible for relationships with other countries
+- Is responsible for the armed forces and national defence
+- Is responsible for health, social care and hospitals
+- Is responsible for schools, universities and training
+- Is responsible for benefits, pensions and employment
+- Is responsible for transport, roads and the railways
+
+? b7e2cc What does the Foreign Secretary do?
+= Manages relationships with other countries
+- Manages immigration from other countries
+- Manages the armed forces in other countries
+- Manages the nation's economy and taxes
+- Manages crime and policing in the UK
+- Manages relationships between Parliament and the civil service
+- Manages business in the House of Commons
+- Manages the UK's trade unions and industry
+- Manages the devolved administrations
+
+? f0a37c Who leads the shadow cabinet?
+= The leader of the opposition
+- The Speaker of the House of Commons
+- The Deputy Prime Minister
+- The Leader of the House of Commons
+- The government's Chief Whip
+- The leader of the House of Lords
+- The leader of the third-largest party
+- The Chancellor of the Exchequer
+- The Cabinet Secretary
+
+? d699c1 When is Prime Minister's Questions?
+= Every week while Parliament is sitting
+- Every day while Parliament is sitting
+- Once a fortnight while Parliament is sitting
+- Once a month while Parliament is sitting
+- Every week of the year, including recesses
+- Only when the leader of the opposition asks for it
+- Once a year, at the State Opening of Parliament
+- Once every three months while Parliament is sitting
+- Only when a new law is about to be voted on
+
+? a8976d Which are the main political parties?
+= Conservative, Labour, Liberal Democrats, and parties for Scotland, Wales and N Ireland
+- Conservative, Labour, Scottish National Party, and parties for Wales and N Ireland only
+- Conservative, Liberal Democrats, Plaid Cymru, and parties for Scotland and N Ireland
+- Labour, Liberal Democrats, Co-operative, and parties for Scotland, Wales and N Ireland
+- Conservative, Labour, Democratic Unionists, and parties for Scotland and Wales only
+- Labour, Liberal Democrats, Scottish National Party, and Welsh parties only
+- Conservative, Labour, UKIP, and no separate parties for Scotland or Wales
+- Conservative and Labour only, as other parties may not stand for Parliament
+
+? 118714 What are pressure and lobby groups?
+= Organisations that try to influence government policy
+- Organisations that carry out government policy
+- Groups of MPs who make sure their party members vote
+- Groups of peers who check new laws in the House of Lords
+- Political parties that have no seats in Parliament
+- Committees of MPs that examine government departments
+- Organisations that run elections and count the votes
+- Teams of civil servants who advise cabinet ministers
+- Groups of MPs who form the government's opposition
+
+? a77deb What is the civil service?
+= Politically neutral staff, chosen on merit, who carry out government policy
+= Neutral officials, appointed on merit, who put government policy into action
+- Party members, chosen by the Prime Minister, who carry out government policy
+- Politically neutral staff, elected by the public, who decide government policy
+- Volunteers who help run local services and charities in their spare time
+- Senior MPs, chosen by the Prime Minister, who lead government departments
+- Politically neutral judges, chosen on merit, who decide disputes in court
+- Officers, paid by local councils, who keep the peace and prevent crime
+- Members of the armed forces who serve the country in times of peace
+- Staff who change with each government and campaign for the party in power
+
+? d6faef What are a mayor's duties?
+= Often a ceremonial leader; elected mayors, as in London, are effective leaders
+- Always a ceremonial role, including in London, with no real power anywhere
+- Often the chief judge of a town; in London, the head of the police force
+- Always the effective leader of the council, appointed by the government
+- Often a ceremonial leader; in London, appointed by the monarch to run Parliament
+- Often the MP for the town; in London, a member of the cabinet
+- Often a ceremonial leader; elected mayors, as in London, chair the House of Lords
+- Always a civil servant who carries out council policy and stays neutral
+
+? e70c8c How is local government paid for?
+= By central government money and local taxes such as council tax
+- Entirely by local taxes such as council tax, with no government money
+- Entirely by central government, with no taxes raised locally
+- By central government money and a local income tax
+- By the National Lottery and local taxes such as council tax
+- By charges for services and donations from local businesses
+- By central government money and road tax collected by councils
+- By the television licence fee and local taxes such as council tax
+- By a share of VAT collected in each local shop
+
+? 736765 When are local elections held in many areas?
+= May
+- January
+- March
+- April
+- June
+- July
+- September
+- October
+- November
+
+? e0b9c5 Which matters does the UK Parliament keep for itself?
+= Defence, foreign affairs, immigration, taxation and social security
+- Defence, foreign affairs, immigration, health, education and policing
+- Defence, education, planning, local government, taxation and social security
+- Health, education, planning, civil law and criminal law
+- Policing, foreign affairs, housing, schools and social security
+- Defence, foreign affairs, agriculture, fisheries, health and the environment
+- Education, immigration, local government, sport and the arts
+- Defence, civil law, criminal law, health and transport
+- Planning, foreign affairs, education, taxation and housing
+
+? 403320 What is the Welsh parliament, and how many members does it have?
+= The Senedd in Cardiff, with 96 members
+- The Senedd in Cardiff, with 129 members
+- The Senedd in Cardiff, with 90 members
+- The Senedd in Cardiff, with 76 members
+- The Senedd in Swansea, with 96 members
+- Holyrood in Cardiff, with 96 members
+- Stormont in Cardiff, with 90 members
+- The Senedd in Cardiff, with 40 members
+- The Senedd in Cardiff, with 120 members
+
+? 79acb1 How many Members of the Scottish Parliament are there?
+= 129
+- 90
+- 96
+- 59
+- 113
+- 119
+- 139
+- 150
+- 72
+
+? 83f44d What can the Scottish Parliament decide?
+= Civil and criminal law, health, education, planning and some tax powers
+- Civil and criminal law, defence, education, planning and some tax powers
+- Immigration, health, education, social security and all taxes
+- Foreign affairs, criminal law, health, planning and some tax powers
+- Defence, foreign affairs, immigration, taxation and social security
+- Civil and criminal law, immigration, health, education and all taxes
+- Only education and the Gaelic language, with no powers over law or tax
+- Defence, health, education, the currency and some tax powers
+
+? f9a71e What is the Northern Ireland Assembly, and how many members does it have?
+= A power-sharing body at Stormont, with 90 members
+- A power-sharing body at Stormont, with 129 members
+- A power-sharing body at Stormont, with 96 members
+- A power-sharing body at Holyrood, with 90 members
+- A single-party body at Stormont, with 90 members
+- A power-sharing body at Stormont, with 60 members
+- An advisory body in Londonderry, with 90 members
+- A power-sharing body at Stormont, with 72 members
+- A power-sharing body in Dublin, with 90 members
+
+? 1f243f What is Hansard?
+= The official record of what is said in Parliament
+- The official record of the monarch's daily engagements
+- The official list of everyone entitled to vote
+- The ceremonial staff carried into the House of Commons
+- The room in Parliament where peers meet to debate
+- The official record of every law passed by the courts
+- The daily timetable of business for the House of Commons
+- The handbook of rules for politically neutral civil servants
+- The broadcast channel that shows debates live
+
+? 61d6ca How do newspapers and broadcasters differ on politics?
+= Newspapers may give opinions, but radio and TV coverage must be balanced
+- Radio and TV may give opinions, but newspaper coverage must be balanced
+- Both newspapers and broadcasters must give balanced coverage by law
+- Both newspapers and broadcasters may support any party they choose
+- Newspapers may not report on elections, but radio and TV may do so freely
+- Newspapers must be balanced, but only the BBC may give its own opinions
+- Newspapers are checked by the government before printing, but TV is not
+- Only the BBC must be balanced; other radio and TV may back a party
+
+? 3a4b02 From what age can you vote in a UK general election?
+= 18
+- 16
+- 17
+- 19
+- 20
+- 21
+- 23
+- 25
+
+? 48ed3a Who can vote in UK general elections?
+= Adult UK citizens, plus Irish and qualifying Commonwealth citizens living in the UK
+- Adult UK citizens only, wherever in the world they were born
+- Adult UK citizens, plus all EU and Commonwealth citizens living in the UK
+- Adult UK citizens, plus Irish and all EU citizens living in the UK
+- Anyone aged 18 or over who has lived in the UK for at least five years
+- Adult UK citizens, plus anyone who pays council tax in the UK
+- Adult UK citizens born in the UK, plus Irish and Commonwealth citizens born in the UK too
+- Adult UK citizens, plus American and Irish citizens living in the UK
+- Anyone aged 18 or over living in the UK who has a National Insurance number
+
+? b11277 How do you get on the electoral register?
+= Contact your local electoral registration office, or register online
+- Contact your MP's constituency office, or register at a polling station on the day
+- Contact your local police station, or register by telephone before an election
+- Do nothing, as every adult is added automatically at the age of 18
+- Contact the Home Office in London, or register online when you apply for a passport
+- Write to the Speaker of the House of Commons, or register online
+- Ask at your nearest court, or register when you pay council tax
+- Contact the Citizens Advice Bureau, or register at your GP surgery
+
+? 242c38 What identification do you need to vote in person?
+= Photo ID
+- A recent utility bill
+- Your poll card only
+- A bank statement
+- A birth certificate
+- A council tax bill
+- A bank card
+- A National Insurance card
+- A signed witness statement
+
+? c8f98a How can the public visit Parliament?
+= Listen from the public galleries, free, with a ticket from an MP or by queueing
+- Listen from the public galleries, after buying a ticket from the Speaker's office
+- Sit on the benches beside MPs, free, with a ticket from an MP or by queueing
+- Listen from the public galleries, only with an invitation from the Prime Minister
+- Visit only during the summer recess, as debates are closed to the public
+- Watch on television only, as members of the public may not attend debates
+- Listen from the public galleries, after paying a fee at the door on the day
+- Listen from the public galleries, with a ticket from the local council
+- Attend only if they are UK citizens who are on the electoral register
+
+? 43d5c1 What voting system do the Scottish Parliament, Senedd and Northern Ireland Assembly use?
+= A form of proportional representation
+- The first past the post system
+- A simple majority in each constituency
+- A two-round run-off system
+- Appointment by the UK government
+- A show of hands at public meetings
+- A vote by local councillors only
+- Selection of members by lottery
+- The same system as UK general elections
+
+? db1e39 Who can stand for public office?
+= Most citizens aged 18 or over, with some exceptions such as civil servants
+= Most citizens aged 18 or over, but not, for example, members of the armed forces
+- Any citizen aged 18 or over, with no exceptions for jobs or convictions
+- Most citizens aged 21 or over, with some exceptions such as members of the armed forces
+- Only citizens aged 18 or over who were born in the United Kingdom
+- Most citizens aged 25 or over, with some exceptions such as teachers
+- Only citizens aged 18 or over who own property in the area
+- Most citizens aged 16 or over, with some exceptions such as members of the armed forces
+- Only members of a political party who are aged 18 or over

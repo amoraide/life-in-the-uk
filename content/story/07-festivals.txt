@@ -1,0 +1,58 @@
+# A year of festivals
+topic: Festivals and customs
+when: January to December
+
+## January and February | New Year and Valentine's Day
+
+New Year's Eve is an especially big celebration in Scotland, where it is called Hogmanay. Hogmanay is {New Year's Eve in Scotland, 31 December|660e98}. The party is so important there that {2 January is also a public holiday|660e98}, as well as 1 January.
+
+The next celebration is about love. On Valentine's Day, {14 February, lovers exchange cards and gifts|ac3fe7}.
+
+## February to April | From pancakes to Easter
+
+Easter is the most important time of the Christian year. Its date changes each year, and several other days are counted from it. In order:
+
+1. {Shrove Tuesday, or Pancake Day|4ae99e}: the day before Lent. People used up foods such as eggs and butter by making pancakes, because they were about to fast.
+2. Ash Wednesday: {the first day of Lent|71169d}
+3. Lent: {the 40 days before Easter, a time of reflection and fasting|05c5ea}. Fasting means eating less or giving up certain foods.
+4. Mothering Sunday: {three weeks before Easter|9932d4}. Children give cards or gifts to their mothers.
+5. Good Friday: the day that marks {the death of Jesus|22fb4b}
+6. Easter Sunday: the day that marks {his rising from the dead|22fb4b}
+
+## April | Jokes and a Sikh festival
+
+On April Fool's Day, {1 April, people play jokes on each other until midday|c73e21}.
+
+Two weeks later comes Vaisakhi, {a Sikh festival on 14 April, marking the founding of the Khalsa|c083cb}. The Khalsa is the community of Sikhs who have been formally initiated into the faith.
+
+## June | Father's Day
+
+Father's Day is {the third Sunday in June|221659}. Unlike Mothering Sunday, it has nothing to do with Easter.
+
+## Dates that move | The two Eids
+
+The Muslim calendar follows the moon, so Muslim festivals fall on a different date each year. The two main ones are:
+
+- Eid al-Fitr: {the festival at the end of Ramadan, thanking Allah for strength to fast for a month|3017d4}. Ramadan is the month when Muslims fast during daylight.
+- Eid ul Adha: the festival {recalling Ibrahim's willingness to sacrifice his son|d9a35f}. Ibrahim is called Abraham in the Bible.
+
+## October and November | Lights, ghosts and fireworks
+
+Diwali is {the Festival of Lights, celebrated by Hindus and Sikhs, usually in October or November for five days|fed780}. The city famous for its Diwali celebration is {Leicester|04917f}.
+
+Three more dates then come close together:
+
+1. Halloween, {31 October|5870b4}. It has {roots in a pagan festival marking the start of winter|5870b4}. Pagan here means from before Christianity. Children dress up and ask for sweets.
+2. Bonfire Night, {5 November|f72f86}. It marks {the failed plot by Guy Fawkes and other Catholics to blow up Parliament in 1605|f72f86}. People light fires and set off fireworks.
+3. Remembrance Day, {11 November|d634dd}. It honours those who died in war, and the date is the day the First World War ended. People {wear poppies and hold a two-minute silence at 11am|d634dd}.
+
+## November and December | Hannukah and Christmas
+
+Hannukah is {a Jewish festival in November or December, lasting eight days|6ed68f}. There is {a candle lit each day on a menorah|6ed68f}, which is a special candle holder.
+
+Christmas Day, 25 December, celebrates the birth of Jesus. The days on either side have names too:
+
+- Christmas Eve: {24 December|605dc7}
+- Boxing Day: {the public holiday on 26 December|605dc7}
+
+A traditional Christmas dinner is {roast turkey, Christmas pudding and mince pies|4516ba}. Mince pies are sweet: they are filled with dried fruit, not meat.

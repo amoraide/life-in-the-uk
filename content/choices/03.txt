@@ -1,0 +1,504 @@
+? 034f08 Name Henry VIII's six wives in order.
+= Aragon, Boleyn, Seymour, Cleves, Howard, Parr
+- Aragon, Seymour, Boleyn, Cleves, Howard, Parr
+- Aragon, Boleyn, Cleves, Seymour, Howard, Parr
+- Aragon, Boleyn, Seymour, Howard, Cleves, Parr
+- Boleyn, Aragon, Seymour, Cleves, Howard, Parr
+- Aragon, Boleyn, Howard, Cleves, Seymour, Parr
+- Aragon, Boleyn, Seymour, Parr, Howard, Cleves
+- Aragon, Cleves, Seymour, Boleyn, Howard, Parr
+- Aragon, Howard, Seymour, Cleves, Boleyn, Parr
+
+? 904fc3 What happened to each of Henry VIII's wives?
+= Divorced, beheaded, died, divorced, beheaded, survived
+- Divorced, beheaded, divorced, died, beheaded, survived
+- Beheaded, divorced, died, beheaded, divorced, survived
+- Divorced, died, beheaded, divorced, beheaded, survived
+- Divorced, beheaded, died, beheaded, divorced, survived
+- Divorced, divorced, died, beheaded, beheaded, survived
+- Died, beheaded, divorced, divorced, beheaded, survived
+- Divorced, beheaded, survived, divorced, beheaded, died
+- Beheaded, beheaded, died, divorced, divorced, survived
+
+? d41944 Why did Henry VIII set up the Church of England?
+= The Pope refused to let him divorce Catherine of Aragon
+- The Pope refused to let him marry Catherine of Aragon
+- The Pope refused to crown him as King of England and Ireland
+- The Pope supported the Spanish Armada's attack on England
+- The Pope refused to let the Bible be read in Latin
+- The Pope refused to let him divorce Anne of Cleves
+- Parliament forced him to become a Protestant against his will
+- The French king had taken control of all English monasteries
+- The Scottish Parliament had abolished the Pope's authority
+
+? d59ab9 What was the Reformation?
+= A movement against the authority of the Pope and Catholic Church
+- A movement to restore the authority of the Pope over all of Europe
+- A movement to give Parliament more power than the king
+- The return of the monarchy after the rule of Oliver Cromwell
+- A war fought to win back the Holy Land for European Christians
+- A movement to reform Parliament and give more men the vote
+- A revival of art and learning that began among Italian painters
+- The settling of Protestants on Irish land taken from Catholics
+- A change from farming by hand to manufacturing in factories
+
+? 093df6 Which Act formally united Wales with England under Henry VIII?
+= The Act for the Government of Wales
+- The Statute of Rhuddlan
+- The Act of Union with Scotland
+- The Act of Supremacy
+- The Act of Settlement
+- The Great Reform Act of 1832
+- The Northern Ireland Assembly Act
+- The Bill of Rights
+- The Statute for the Union of the Crowns
+
+? 5f98ee What did Edward VI's reign leave behind?
+= The Book of Common Prayer
+- The King James Version of the Bible
+- The Domesday Book
+- The Bill of Rights
+- The Habeas Corpus Act
+- The Royal Society
+- The Act for the Government of Wales
+- The Globe Theatre
+- The first Union Flag
+
+? 2dc290 Why was Mary I called Bloody Mary?
+= She persecuted Protestants
+- She persecuted Catholics
+- She executed several husbands
+- She massacred the MacDonalds
+- She waged war on the Scots
+- She put down Irish revolts
+- She closed the monasteries
+- She expelled all the Jews
+- She persecuted the Huguenots
+
+? 5937f4 What did Elizabeth I do about religion?
+= Restored the Church of England and sought a religious balance
+- Restored the Pope's authority and punished all Protestants in England
+- Abolished the Church of England and set up a Presbyterian Church
+- Made the Roman Catholic Church the official church alongside Parliament
+- Banned every religion except the strictest form of Protestantism
+- Gave complete religious freedom and abolished all official churches
+- Broke from Rome for the first time and closed all the monasteries
+- Ordered a new translation of the Bible called the Authorised Version
+- Allowed the Pope to lead the Church of England alongside the monarch
+
+? 444cb0 What happened in 1588?
+= The English navy defeated the Spanish Armada
+- The Spanish Armada defeated the English navy
+- The English navy defeated the French at Trafalgar
+- William of Orange took the throne from James II
+- Sir Francis Drake became the first Lord Protector
+- The crowns of England and Scotland were united
+- The Great Fire destroyed much of London
+- The English Civil War broke out
+- Mary, Queen of Scots became queen
+
+? 2457a2 Who was Mary, Queen of Scots?
+= A Catholic queen who fled to England and was later executed
+- A Protestant queen who fled to France and was executed under Mary I
+- Henry VIII's eldest daughter, who persecuted Protestants in England
+- A Protestant queen who ruled England jointly with William of Orange
+- A Catholic queen who fled to England and succeeded Elizabeth I
+- A Catholic queen who led the Spanish Armada against Elizabeth I
+- The last Stuart queen, who ruled when England and Scotland united
+- A Protestant queen who was held by Cromwell and then executed
+- A Catholic queen who married Henry VIII and survived him
+
+? 3e2c4e Which year did Mary, Queen of Scots become queen, and how old was she?
+= 1542, when she was only a week old
+- 1542, when she was nine years old
+- 1542, when she was 18 years old
+- 1558, when she was only a week old
+- 1558, when she was 25 years old
+- 1567, when she was one year old
+- 1509, when she was 17 years old
+- 1553, when she was nine years old
+- 1603, when she was a month old
+
+? b3162a What was Sir Francis Drake's ship called?
+= The Golden Hind
+- The Mary Rose
+- The Victory
+- The Endeavour
+- The Mayflower
+- The Discovery
+- The Beagle
+- The Santa Maria
+- The Cutty Sark
+
+? 0b648a When and where was Shakespeare born?
+= 1564, in Stratford-upon-Avon
+- 1616, in Stratford-upon-Avon
+- 1534, in Stratford-upon-Avon
+- 1588, in Stratford-upon-Avon
+- 1564, in Southwark, London
+- 1564, in Canterbury, Kent
+- 1540, in Oxford, Oxfordshire
+- 1603, in Southwark, London
+- 1592, in York, Yorkshire
+
+? 91f707 Name four Shakespeare plays.
+= A Midsummer Night's Dream, Hamlet, Macbeth, Romeo and Juliet
+- Doctor Faustus, Hamlet, Macbeth, Romeo and Juliet
+- A Midsummer Night's Dream, Hamlet, Pygmalion, Volpone
+- Othello, King Lear, Paradise Lost, The Tempest
+- Macbeth, Pygmalion, Twelfth Night, The Way of the World
+- Hamlet, The Canterbury Tales, Othello, Julius Caesar
+- King Lear, Waiting for Godot, As You Like It, The Tempest
+- Romeo and Juliet, The Importance of Being Earnest, Othello, Volpone
+- Much Ado About Nothing, Doctor Faustus, Macbeth, Pygmalion
+
+? c9b885 What is the Globe Theatre?
+= A modern London copy of theatres that first staged Shakespeare
+- The original London theatre that first staged Shakespeare, never rebuilt
+- A modern copy in Stratford of the house where Shakespeare was born
+- A large Victorian concert hall in London that hosts the Proms
+- A modern copy in Edinburgh of a theatre used for the Festival
+- The oldest cinema in London, built in the reign of Queen Victoria
+- A museum in Stratford where Shakespeare's manuscripts are kept
+- A Roman amphitheatre in London where plays are still performed
+- The national theatre in Cardiff, built for Welsh-language plays
+
+? 6bcb23 Who became king of England, Wales and Ireland in 1603?
+= James I, who was James VI of Scotland
+- James II, who was James VII of Scotland
+- Charles I, who was born in Scotland
+- Charles II, who had lived in exile in France
+- William III, who was ruler of the Netherlands
+- Henry VII, who had won at Bosworth Field
+- George I, who was ruler of Hanover
+- Edward VI, who was the son of Jane Seymour
+- James IV, who was King of Scotland
+
+? 9ea7e0 What is the King James Version?
+= A translation of the Bible made in James I's reign
+- A prayer book written for use in Edward VI's reign
+- A translation of the Bible made in Henry VIII's reign
+- A code of common law collected in James I's reign
+- A new set of hymns for the church in James II's reign
+- An account of the king's divine right written by Charles I
+- A translation of the Bible into Welsh made in Elizabeth I's reign
+- A history of the Scottish kings written for James I
+- A collection of Shakespeare's plays printed for James I
+
+? 612252 What were the plantations in Ireland?
+= Settlements of Scots and English Protestants on Catholic land
+- Settlements of French Protestants on land bought from the Irish parliament
+- Settlements of Irish Catholics on land taken from English Protestants
+- Large farms growing sugar and tobacco for sale in England
+- Forests planted by English landowners to supply timber for the navy
+- Military forts built by the Romans around the city of Dublin
+- Settlements of Viking traders along the east coast of Ireland
+- Potato farms set up by the government to relieve a famine
+- Monasteries founded by missionaries on land given by Irish kings
+
+? 10890d What did Charles I believe in?
+= The Divine Right of Kings: that God appointed the king to rule
+- The rule of Parliament: that the king must obey the Commons
+- The rights of the people: that all men should vote for the king
+- The separation of powers: that judges should control the king
+- The supremacy of the Pope: that Rome should appoint the king
+- A republic: that the country should have no king at all
+- A constitutional monarchy: that the king should reign but not rule
+- The rule of the army: that generals should choose the king
+- The feudal contract: that the barons should appoint the king
+
+? 8e9e73 When did the English Civil War begin, and who fought?
+= 1642, Cavaliers for the king against Roundheads for Parliament
+- 1642, Roundheads for the king against Cavaliers for Parliament
+- 1649, Cavaliers for the king against Roundheads for Parliament
+- 1660, Cavaliers for the king against Roundheads for Parliament
+- 1629, Whigs for the king against Tories for Parliament
+- 1688, Tories for the king against Whigs for Parliament
+- 1455, Lancastrians for the king against Yorkists for Parliament
+- 1605, Catholics for the king against Puritans for Parliament
+- 1651, Jacobites for the king against Covenanters for Parliament
+
+? 497c0e Name two battles the king's army lost.
+= Marston Moor and Naseby
+- Bosworth Field and Naseby
+- Marston Moor and Culloden
+- The Boyne and Marston Moor
+- Bannockburn and Naseby
+- Crécy and Poitiers
+- Blenheim and Culloden
+- Poitiers and Agincourt
+- Waterloo and Blenheim
+
+? e25ac9 What happened to Charles I in 1649?
+= He was executed
+- He was exiled
+- He was restored to the throne
+- He was killed in battle
+- He was pardoned
+- He fled abroad
+- He was made Lord Protector
+- He abdicated in favour of his son
+- He died of the plague
+
+? 9cb416 What was England called after 1649, and who became Lord Protector?
+= The Commonwealth, led by Oliver Cromwell
+- The Commonwealth, led by Thomas Cromwell
+- The Commonwealth, led by Richard the Lionheart
+- The Protestant Union, led by Oliver Cromwell
+- The United Kingdom, led by Oliver Cromwell
+- The Free State, led by William of Orange
+- The Restoration, led by Charles II
+- The British Empire, led by Robert Walpole
+- The Republic of Great Britain, led by John Pym
+
+? 74342f Where did Charles II hide after the Battle of Worcester?
+= In an oak tree
+- In a sea cave
+- In a church tower
+- In a castle cellar
+- In a haystack
+- In a ship's hold
+- In a Highland glen
+- In a London inn
+- In an abbey crypt
+
+? 630902 When was the monarchy restored?
+= May 1660
+- May 1649
+- May 1653
+- May 1658
+- May 1665
+- May 1685
+- May 1670
+- May 1642
+
+? 0365c6 What happened in 1665 and 1666?
+= A major plague in London, then the Great Fire of London
+- The Great Fire of London, then the execution of the king
+- A major plague in London, then the Glorious Revolution
+- The Black Death reached Britain, then the Peasants' Revolt
+- The English Civil War began, then the king was executed
+- The monarchy was restored, then the Bill of Rights was passed
+- The Spanish Armada was defeated, then plague struck London
+- A great flood in London, then the Gunpowder Plot
+- A famine in Ireland, then the Battle of the Boyne
+
+? 23bbc5 Who designed the new St Paul's Cathedral?
+= Sir Christopher Wren
+- Inigo Jones
+- Sir Edwin Lutyens
+- Isambard Kingdom Brunel
+- Robert Adam
+- Sir Norman Foster
+- Sir Isaac Newton
+- Capability Brown
+- John Nash
+
+? c14412 Whose diary describes the Great Fire?
+= Samuel Pepys
+- Christopher Wren
+- Isaac Newton
+- Samuel Johnson
+- John Milton
+- Daniel Defoe
+- John Bunyan
+- Edmund Halley
+- James Boswell
+
+? ddf10b What is the Habeas Corpus Act of 1679?
+= A law that no one can be held prisoner unlawfully
+- A law that no one can be tried twice for the same offence
+- A law that only Catholics were barred from public office
+- A law that newspapers can print without a government licence
+- A law that the king cannot raise taxes without Parliament
+- A law that every man over 21 has the right to vote
+- A law that joined the Parliaments of England and Scotland
+- A law that gave all Protestant groups freedom of worship
+- A law that the monarch must be a member of the Church
+
+? 27742e What is the Royal Society?
+= The oldest surviving scientific society in the world
+- The oldest surviving theatre company in the world
+- A charity set up by the king to help poor sailors
+- The society of artists that holds a yearly summer exhibition
+- A club of nobles who advise the monarch on laws
+- The world's first bank, set up to lend money to the Crown
+- A London company formed to trade with India and the East
+- The body that awards knighthoods and other royal honours
+- A library founded to hold a copy of every book printed
+
+? 13205e What did Isaac Newton discover?
+= That gravity is universal and white light holds many colours
+- That the Earth goes round the Sun and that the planets have moons
+- That living things evolve by natural selection over long periods
+- That blood circulates round the body, pumped by the heart
+- That the atom can be split and that radio waves reflect off objects
+- That penicillin kills bacteria and that vaccines prevent smallpox
+- That a comet returns regularly and that space is expanding
+- That gravity acts only on Earth and that white light has no colours
+- That electricity and magnetism are linked and can drive a motor
+
+? 766c0c What was Isaac Newton's most famous work?
+= Philosophiae Naturalis Principia Mathematica
+- On the Origin of Species by Natural Selection
+- An Inquiry into the Wealth of Nations
+- A Brief History of Time
+- Micrographia
+- Leviathan
+- Novum Organum
+- Paradise Lost
+- A Dictionary of the English Language
+
+? fabc25 What did Edmund Halley predict?
+= The return of the comet now named after him
+- The return of the plague to London
+- The date of the Great Fire of London
+- The discovery of a planet beyond Saturn
+- The existence of the force of gravity
+- The return of the monarchy under Charles II
+- The splitting of white light into colours
+- The collision of a comet with the Earth
+- The eruption of a volcano in Italy
+
+? 222484 What was the Glorious Revolution of 1688?
+= William of Orange replaced James II with no fighting in England
+- Oliver Cromwell took power from Charles I after a long war in England
+- Charles II returned from exile and took back the throne without a fight
+- Parliament executed James II and declared England a republic
+- James II took the throne from William of Orange after a battle in England
+- George I took the throne from Queen Anne after a rising in Scotland
+- The English and Scottish Parliaments joined to form Great Britain
+- Henry Tudor took the throne from Richard III after a battle in England
+- Bonnie Prince Charlie took the throne from George II with no fighting
+
+? d1d641 Who won the Battle of the Boyne in 1690?
+= William III
+- James II
+- Charles II
+- Oliver Cromwell
+- George I
+- Louis XIV
+- Charles I
+- Charles Edward Stuart
+- The Duke of Marlborough
+
+? dddb52 What was the Glencoe massacre?
+= The killing of MacDonalds who took the oath to William late
+- The killing of Campbells who refused to take the oath to James II
+- The killing of MacDonalds after the Battle of Culloden
+- The killing of Protestant settlers by rebels in Ulster
+- The killing of Scottish soldiers by Cromwell's army at Dunbar
+- The killing of Highlanders who were cleared from their farms
+- The killing of Catholics who plotted to blow up Parliament
+- The killing of protesters by soldiers at a meeting in Manchester
+- The killing of MacGregors who refused to join the Union of 1707
+
+? 5beaf2 What did the Bill of Rights of 1689 do?
+= It confirmed Parliament's rights and limits on royal power
+- It confirmed the divine right of the king to rule without Parliament
+- It gave every adult man and woman the right to vote in elections
+- It joined the Parliaments of England and Scotland into one
+- It abolished the monarchy and set up a republic under Parliament
+- It allowed a Roman Catholic to become king or queen of England
+- It abolished slavery throughout the British Empire
+- It gave the House of Lords the power to overrule the king and Commons
+- It ended the licensing of newspapers by the government
+
+? b68105 What were the two main groups in Parliament from 1689?
+= Whigs and Tories
+- Cavaliers and Roundheads
+- Liberals and Conservatives
+- Whigs and Chartists
+- Tories and Levellers
+- Jacobites and Covenanters
+- Puritans and Catholics
+- Liberals and Labour
+- Lancastrians and Yorkists
+
+? 3532ea What changed for newspapers in 1695?
+= They could operate without a government licence
+- They were required to get a government licence
+- They could be printed in English for the first time
+- They could be delivered by the new penny post
+- They were banned from reporting debates in Parliament
+- They had to be approved by the Church before printing
+- They were made free from all taxes on paper
+- They could be published on Sundays for the first time
+- They were all brought under the control of Parliament
+
+? 86c04f Who were the Huguenots?
+= French Protestant refugees who came to Britain
+- French Catholic refugees who fled from the Revolution
+- Dutch soldiers who came over with William of Orange
+- Jewish refugees who fled from persecution in Russia
+- German settlers who came with the Hanoverian kings
+- Scottish Protestants who settled on land in Ulster
+- English Puritans who sailed to America for freedom
+- Spanish sailors who were wrecked after the Armada
+- Norman knights who came with William the Conqueror
+
+? 34a9e7 Which of Henry VIII's children was born to Jane Seymour?
+= Edward, who became Edward VI
+- Mary, who became Mary I
+- Elizabeth, who became Elizabeth I
+- Henry, who became Henry IX
+- Arthur, who became Prince of Wales
+- James, who became James I
+- Margaret, who became Queen of Scots
+- Edward, who became Edward V
+- Richard, who became Duke of York
+
+? 755ca8 What did the Scottish Parliament do about the Pope in 1560?
+= It abolished the Pope's authority in Scotland
+- It restored the Pope's authority in Scotland
+- It made the Pope head of the Church of Scotland
+- It asked the Pope to crown the Scottish monarch
+- It gave the Pope the right to appoint its members
+- It asked the Pope to end Mary's marriage
+- It joined Scotland with England against the Pope
+- It agreed to pay new taxes to the Pope
+- It asked the Pope to approve a new prayer book
+
+? 4b90e5 How did Charles I govern for 11 years from 1629?
+= Without calling Parliament
+- Through a new Parliament each year
+- With a Lord Protector in charge
+- Jointly with the House of Lords
+- From exile in France
+- With the support of the Commons
+- Through a Prime Minister
+- Jointly with the Scottish Parliament
+- Under the control of the army
+
+? 5bc52a How is Cromwell remembered in Ireland?
+= For putting down the revolt there with great violence
+- For giving Irish Catholics back the land they had lost
+- For winning the Battle of the Boyne against James II
+- For granting Ireland its own independent parliament
+- For starting the first plantations under Elizabeth I
+- For bringing Christianity to the Irish as a missionary
+- For uniting the Irish clans against the Viking raiders
+- For leading the Irish rebellion against King Charles I
+- For sending food to relieve the great potato famine
+
+? 8ed23b When did the first Jews since the Middle Ages settle in London?
+= 1656
+- 1290
+- 1560
+- 1603
+- 1689
+- 1707
+- 1753
+- 1829
+- 1880
+
+? 1e2217 Why was James II unpopular?
+= He was Roman Catholic, favoured Catholics and ignored Parliament
+- He was a strict Puritan who closed theatres and banned Christmas
+- He was Protestant, persecuted Catholics and obeyed only the army
+- He was a foreigner who spoke poor English and ignored the Church
+- He raised ship money and tried to arrest five members of Parliament
+- He divorced his wife and broke away from the authority of the Pope
+- He lost all the land in France and was forced to sign Magna Carta
+- He gave up his powers to Parliament and favoured the Dissenters
+- He taxed the American colonies and lost control of them

@@ -1,0 +1,88 @@
+# The people of the UK
+topic: People, places and religion
+when: The four nations today
+
+## The country | Four capitals and one long road
+
+Each of the four countries of the UK has its own capital city:
+
+- England: {London|04d815}
+- Scotland: {Edinburgh|04d815}
+- Wales: {Cardiff|04d815}
+- Northern Ireland: {Belfast|04d815}
+
+The longest distance on the UK mainland is {about 870 miles (1,400 km), from John O'Groats to Land's End|824267}. John O'Groats is on the north coast of Scotland. Land's End is the south-west tip of England.
+
+## Population | Who lives here
+
+The government counts the population in a survey called the census. There has been one {every 10 years, except in 1941|710617}, since 1801. The 1941 census was cancelled because of the Second World War. Scotland held its most recent one in 2022, a year late, because of Covid.
+
+In 2010 the population was {just over 62 million|93fd9c}. It has kept growing since.
+
+Most people live in England:
+
+- England: {about 84%|729fef}
+- Scotland: {just over 8%|729fef}
+- Wales: {about 5%|729fef}
+- Northern Ireland: {less than 3%|729fef}
+
+Many families came from other countries. The handbook says that {nearly 10%|882aee} of the population had a parent or grandparent born outside the UK.
+
+English is spoken everywhere, but some places have an older language as well:
+
+- {Welsh|3d870b}, in Wales
+- {Gaelic, in parts of Scotland|3d870b}
+- {Irish Gaelic, in Northern Ireland|3d870b}
+
+## Money | Notes and coins
+
+The whole UK uses the pound. The money comes as:
+
+- Coins: {1p, 2p, 5p, 10p, 20p, 50p, £1 and £2|44c555}
+- Notes: {£5, £10, £20 and £50|44c555}
+
+Some banks in Scotland and Northern Ireland print their own banknotes. These are {valid throughout the UK, but shops do not have to accept them|81a534}.
+
+## March to November | The four patron saints
+
+Each country has a patron saint, a Christian saint linked with that country, and a day to remember them. In order through the year:
+
+1. Wales: {St David, 1 March|f783c7}
+2. Northern Ireland: {St Patrick, 17 March|54d0e4}
+3. England: {St George, 23 April|eec981}
+4. Scotland: {St Andrew, 30 November|7d217e}
+
+Only two of these days are public holidays: {St Patrick's Day in Northern Ireland and St Andrew's Day in Scotland|28bea5}. England and Wales do not get a holiday for theirs.
+
+Each country also has a plant, which people may wear on their saint's day:
+
+- Wales: {the daffodil|03465d}
+- Northern Ireland: {the shamrock|03465d}, a small plant like clover
+- England: {the rose|03465d}
+- Scotland: {the thistle|03465d}
+
+## Churches | Two countries with a national church
+
+England has an official church, meaning one formally linked to the state. It is {the Church of England, a Protestant church, called Anglican in other countries|1c6922}.
+
+It has two people at the top, with different jobs:
+
+- The head of the Church is {the monarch|c45651}. This goes back to Henry VIII, who broke away from the Pope.
+- The spiritual leader is {the Archbishop of Canterbury|e09e7a}.
+
+Scotland's national church is {the Church of Scotland, a Presbyterian church led by ministers and elders|674e51}. Presbyterian means that it has no bishops, and the monarch is not its head. Its yearly meeting is called the General Assembly, and the person who chairs it is {the Moderator|777c50}.
+
+Is there an established church, meaning an official one, in Wales or Northern Ireland? {No|b994b1}.
+
+## Religion | What people believe
+
+The handbook uses the 2009 Citizenship Survey, which asked people about their religion. The largest religion was {Christianity, 70%|b03730}. The next largest group, {21%|9ea28f}, said they had no religion.
+
+The other religions were much smaller:
+
+- {Muslim: 4%|b03730}
+- {Hindu: 2%|b03730}
+- {Sikh: 1%|b03730}
+- {Jewish and Buddhist: less than 0.5% each|b03730}
+
+Those are the figures to learn for the test, but the country has changed since 2009. Fewer people now say they are Christian, and more say they have no religion.

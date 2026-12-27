@@ -1,0 +1,12 @@
+<svg viewBox="0 0 360 452" font-size="16" fill="currentColor" text-anchor="middle">
+<rect x="2" y="2" width="356" height="212" rx="14" fill="var(--tint)" stroke="var(--accent)" stroke-width="3"/>
+<text x="180" y="30" font-weight="700">United Kingdom</text>
+<rect x="16" y="46" width="196" height="154" rx="12" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+<text x="114" y="74" font-weight="700">Great Britain</text>
+<text x="114" y="106">England</text><text x="114" y="138">Scotland</text><text x="114" y="170">Wales</text>
+<text x="286" y="118">Northern</text><text x="286" y="138">Ireland</text>
+<text x="180" y="250" font-weight="700">Not part of the UK</text>
+<g fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5"><rect x="2" y="264" width="356" height="68" rx="12"/><rect x="2" y="344" width="172" height="104" rx="12"/><rect x="186" y="344" width="172" height="104" rx="12"/></g>
+<g font-size="15"><text x="180" y="290" font-weight="700">Independent country</text><text x="180" y="317">Ireland (Republic of Ireland)</text><text x="88" y="370" font-weight="700">Crown dependencies</text><text x="88" y="400">Channel Islands</text><text x="88" y="426">Isle of Man</text>
+<text x="272" y="370" font-weight="700">Overseas territories</text><text x="272" y="400">St Helena</text><text x="272" y="426">Falkland Islands</text></g>
+</svg>

@@ -1,0 +1,620 @@
+? fff78a What social measures were introduced in the early 20th century?
+= Help for the unemployed, old-age pensions and free school meals
+- A National Health Service, child benefit and free university places
+- Equal pay for women, a minimum wage for all and paid holidays
+- Family allowances, council housing sales and student loans
+- Free nursery places, winter fuel payments and free bus travel
+- Free prescriptions, comprehensive schools and tax credits
+- Legal abortion, easier divorce and an end to hanging
+- Votes for all adults, free secondary schools and child benefit
+
+? f73efb What event triggered the First World War?
+= The assassination of Archduke Franz Ferdinand of Austria
+- The assassination of Tsar Nicholas II of Russia
+- The German invasion of Poland by Hitler's army
+- The sinking of a British passenger liner by a submarine
+- The Japanese attack on the American fleet at Pearl Harbor
+- The assassination of Kaiser Wilhelm II of Germany
+- The Russian Revolution and the fall of the Tsar
+- The French invasion of the German lands on the Rhine
+
+? e66555 Who were the Allies in the First World War?
+= Britain, France, Russia and others
+- Britain, France, Germany and others
+- Germany, Austria-Hungary and others
+- Britain, Germany, Russia and others
+- France, Austria-Hungary, Spain and others
+- Britain, Turkey, Germany and others
+- Britain, Spain, Austria-Hungary and others
+- Russia, Germany, France and others
+- Britain, Bulgaria, Turkey and others
+
+? 165569 What happened at the Somme in July 1916?
+= A British attack with about 60,000 British casualties on the first day
+- A German attack with about 6,000 British casualties on the first day
+- A British landing in Turkey that ended with a retreat by sea
+- A sea battle between the British and German fleets off Denmark
+- The signing of the agreement that ended the fighting in France
+- A British victory that ended the war within a few weeks
+- The first air battle, won by the Royal Air Force over France
+- The evacuation of over 300,000 British soldiers by small boats
+
+? dd06f1 When did the First World War end?
+= 11am on 11 November 1918
+- 11am on 11 November 1914
+- Midnight on 8 May 1918
+- Noon on 28 June 1917
+- 11am on 1 July 1916
+- Midnight on 4 August 1914
+- 11am on 15 August 1919
+- Noon on 3 September 1917
+
+? dabfcd What happened in Dublin in 1916?
+= The Easter Rising against British rule
+- The signing of the treaty that divided Ireland
+- The signing of the Good Friday Agreement
+- Ireland was declared part of the United Kingdom
+- The first Irish Parliament under Home Rule opened
+- The Battle of the Boyne between two kings
+- The start of the Great Potato Famine
+- The Fenians won independence for all Ireland
+
+? cfb123 When was Ireland divided?
+= By a treaty of 1921, taking effect in 1922
+- By a treaty of 1912, taking effect in 1914
+- By a treaty of 1916, taking effect in 1917
+- By a treaty of 1926, taking effect in 1927
+- By a treaty of 1936, taking effect in 1937
+- By a treaty of 1945, taking effect in 1946
+- By a treaty of 1949, taking effect in 1950
+- By a treaty of 1900, taking effect in 1901
+- By a treaty of 1968, taking effect in 1969
+
+? 1d60f9 When did the Irish Free State become a republic?
+= 1949
+- 1922
+- 1927
+- 1931
+- 1945
+- 1953
+- 1961
+- 1973
+- 1998
+
+? e4ed2e What are the Troubles?
+= Conflict in Northern Ireland between Irish nationalists and those loyal to Britain
+- Fighting in England between supporters of the King and supporters of Parliament
+- Conflict in Scotland between Stuart supporters and the army of the Hanoverians
+- A time of strikes and high unemployment across Britain during the Depression
+- Conflict in Wales between those wanting devolution and those loyal to Westminster
+- Unrest among working people who wanted the vote and yearly elections
+- The hardship in Ireland when the potato crop failed and people starved
+- Unrest in India between those wanting independence and those loyal to Britain
+
+? cd8baa What happened in the 1930s?
+= The Great Depression brought unemployment, but car and aviation industries grew
+- The Great Depression brought unemployment, and car and aviation industries vanished
+- A long boom brought full employment, but coal and shipbuilding industries closed
+- The government took the railways and coal mines into public ownership
+- Food and clothes rationing ended, and the National Health Service began
+- A General Strike stopped the country, and women first gained the vote
+- Britain joined a European trading community, and prices rose very quickly
+- A wave of migrants arrived from the West Indies to help rebuild the country
+
+? 7a8735 When did the BBC start radio broadcasts, and regular television?
+= 1922 and 1936
+- 1912 and 1929
+- 1918 and 1932
+- 1922 and 1953
+- 1932 and 1946
+- 1930 and 1950
+- 1926 and 1939
+- 1936 and 1955
+- 1919 and 1926
+
+? e41440 When did Hitler come to power?
+= 1933
+- 1919
+- 1923
+- 1926
+- 1929
+- 1936
+- 1939
+- 1942
+- 1945
+
+? ffd52d When did Britain declare war on Germany?
+= In 1939, after Germany invaded Poland
+- In 1936, after Germany marched into the Rhineland
+- In 1938, after Germany took over Austria
+- In 1938, after Germany entered Czechoslovakia
+- In 1940, after Germany invaded France
+- In 1941, after Germany invaded Russia
+- In 1933, after Hitler came to power
+- In 1940, after Germany bombed London
+- In 1942, after Germany invaded Greece
+
+? 3c516f Who were the Axis powers?
+= Germany, Italy and Japan
+- Germany, Russia and Japan
+- Germany, Austria and Turkey
+- Germany, Spain and Italy
+- Italy, Japan and China
+- Germany, France and Japan
+- Italy, Austria and Japan
+- Russia, China and Japan
+- Britain, France and Russia
+
+? 5ccce0 Who became Prime Minister in May 1940?
+= Winston Churchill
+- Neville Chamberlain
+- Clement Attlee
+- Stanley Baldwin
+- David Lloyd George
+- Ramsay MacDonald
+- Anthony Eden
+- Harold Macmillan
+- Herbert Asquith
+
+? f09ecc What was Dunkirk?
+= The evacuation of over 300,000 men from France, using many small boats
+- The landing of over 300,000 men in France, using many small boats
+- The evacuation of over 300,000 children from British cities by train
+- The air battle over southern England that was won by the RAF
+- The German night-time bombing of London and other British cities
+- The naval battle in which the British sank the French fleet
+- The British attack in France with heavy losses on its first day
+- The airlift of food and fuel into a city cut off by Russia
+
+? 1c05c9 What was the Battle of Britain?
+= An air battle in 1940 that was won by the RAF
+- A sea battle in 1940 that was won by the Royal Navy
+- A land battle in 1944 that was won by the British Army
+- An air battle in 1943 that was won by the German air force
+- A sea battle in 1942 that was won by the German navy
+- A German invasion in 1940 that was stopped on the beaches
+- A night-time bombing campaign against German cities in 1945
+- A battle in North Africa in 1942 that was won by the Allies
+
+? dd67e9 What was the Blitz?
+= German night-time bombing of London and other British cities
+- British night-time bombing of Berlin and other German cities
+- German submarine attacks on ships bringing food to Britain
+- The German army's rapid invasion of France and the Low Countries
+- The British air defence of southern England by Spitfire pilots
+- The moving of children from British cities to the countryside
+- The German rocket attacks on Allied troops landing in France
+- The rationing of food and fuel in British towns and cities
+
+? f21a33 When was the attack on Pearl Harbor?
+= December 1941
+- September 1939
+- May 1940
+- March 1943
+- June 1944
+- August 1945
+- December 1938
+- December 1943
+- October 1937
+
+? d0ec96 What was D-Day?
+= 6 June 1944, when Allied forces landed in Normandy
+- 6 June 1940, when Allied forces left from Dunkirk
+- 8 May 1945, when Germany surrendered to the Allies
+- 15 September 1940, when the RAF won a great air battle
+- 3 September 1939, when Britain declared war on Germany
+- 15 August 1945, when Japan agreed to surrender
+- 9 July 1943, when Allied forces landed in Sicily
+- 7 December 1941, when Japan attacked the American fleet
+
+? 9b5bfb When was Germany defeated?
+= May 1945
+- November 1918
+- April 1942
+- January 1943
+- June 1944
+- August 1945
+- September 1946
+- March 1947
+- July 1943
+
+? 8989e3 How did the war with Japan end?
+= After atom bombs fell on Hiroshima and Nagasaki in August 1945
+- After atom bombs fell on Tokyo and Kyoto in May 1945
+- After Allied armies invaded and captured Tokyo in June 1945
+- After atom bombs fell on Hiroshima and Nagasaki in August 1942
+- After the American navy won a great sea battle in June 1942
+- After a peace treaty was agreed with no surrender in May 1945
+- After Russian armies reached Tokyo in the spring of 1946
+- After atom bombs fell on Osaka and Yokohama in January 1946
+
+? e1a48e Who discovered penicillin, and when?
+= Alexander Fleming, in 1928
+- Howard Florey, in 1928
+- Ernst Chain, in 1935
+- Alexander Fleming, in 1948
+- John Macleod, in 1922
+- Edward Jenner, in 1796
+- Francis Crick, in 1953
+- Alexander Fleming, in 1908
+- Ronald Ross, in 1938
+
+? dd876c Who became Prime Minister in 1945?
+= Clement Attlee
+- Anthony Eden
+- Aneurin Bevan
+- Ernest Bevin
+- Herbert Morrison
+- William Beveridge
+- Neville Chamberlain
+- Harold Macmillan
+- Harold Wilson
+
+? e66a45 What did the Beveridge Report of 1942 fight?
+= Want, Disease, Ignorance, Squalor and Idleness
+- Want, Disease, Ignorance, Crime and Idleness
+- War, Disease, Ignorance, Squalor and Greed
+- Want, Hunger, Ignorance, Squalor and Crime
+- Want, Disease, Drunkenness, Squalor and Idleness
+- War, Hunger, Disease, Crime and Ignorance
+- Debt, Disease, Ignorance, Squalor and Inequality
+- Poverty, Sickness, Prejudice, Crime and Unemployment
+- Greed, Hunger, Ignorance, Vice and Idleness
+
+? 394c08 Who set up the NHS, and when?
+= Aneurin Bevan, in 1948
+= Nye Bevan, in 1948
+- William Beveridge, in 1942
+- Ernest Bevin, in 1948
+- Clement Attlee, in 1951
+- Aneurin Bevan, in 1938
+- R A Butler, in 1944
+- Winston Churchill, in 1951
+- David Lloyd George, in 1911
+- Herbert Morrison, in 1955
+
+? e105c1 What did R A Butler introduce?
+= Free secondary education in England and Wales
+- Free university education across the United Kingdom
+- The National Health Service in England and Wales
+- Comprehensive schools throughout Great Britain
+- Old-age pensions for everyone over the age of 70
+- Free school meals for every child in England
+- Child benefit paid to all families in Britain
+- Compulsory primary schooling in England and Scotland
+
+? 931fa1 Which countries gained independence in 1947?
+= Nine countries, including India and Pakistan
+- Nine countries, including Kenya and Nigeria
+- Three countries, including Egypt and Sudan
+- Five countries, including Jamaica and Trinidad
+- Twelve countries, including Ghana and Uganda
+- Four countries, including Canada and Australia
+- Two countries, including Malaysia and Singapore
+- Nine countries, including Cyprus and Malta
+- Seven countries, including Zambia and Malawi
+
+? 1602bd Who wrote Do Not Go Gentle into That Good Night?
+= Dylan Thomas
+- R S Thomas
+- Seamus Heaney
+- Ted Hughes
+- W H Auden
+- Wilfred Owen
+- John Betjeman
+- T S Eliot
+- Rupert Brooke
+
+? 792d29 Why did people come from the West Indies in 1948?
+= Britain invited them to help rebuild after the war
+- Britain offered them land to farm after the war
+- They were forced to leave by their own governments
+- They were fleeing a famine caused by a failed crop
+- They were sent by their governments to pay off war debts
+- They came to study at British universities for free
+- They were refugees from a war in the Caribbean
+- Britain offered them work picking crops for one summer
+
+? 7d10aa From which countries were textile and engineering workers recruited?
+= India and Pakistan
+- Kenya and Uganda
+- China and Malaysia
+- Sri Lanka and Burma
+- Nigeria and Ghana
+- Iran and Iraq
+- Egypt and Turkey
+- Hong Kong and Singapore
+- Australia and New Zealand
+
+? 22fd1c What happened to social laws in the 1960s?
+= Divorce and abortion laws were liberalised
+- Divorce and abortion laws were made much stricter
+- Women were given the vote on the same terms as men
+- Married women first gained the right to own property
+- The voting age for men and women was raised to 25
+- Same-sex marriage was made legal across the whole UK
+- Gambling and drinking in public houses were banned
+- Free secondary education was first introduced
+
+? dbdb1c Who was admitted from Uganda in 1972?
+= 28,000 people of Indian origin who had been forced to leave
+- 2,000 people of Indian origin who had been forced to leave
+- 28,000 people of British origin who had chosen to retire
+- 100,000 people of African origin who were fleeing a famine
+- 8,000 people of African origin who had come to study
+- 250,000 people of Indian origin who came to find work
+- 5,000 people of Chinese origin who had been forced to leave
+- 80,000 people of Arab origin who were fleeing a civil war
+
+? f025d0 Who invented the television?
+= John Logie Baird
+- Guglielmo Marconi
+- Alexander Graham Bell
+- Sir Robert Watson-Watt
+- Sir Frank Whittle
+- Sir Christopher Cockerell
+- James Goodfellow
+- Michael Faraday
+- Alan Turing
+
+? 902237 Who developed radar?
+= Sir Robert Watson-Watt
+- Sir Frank Whittle
+- Sir Christopher Cockerell
+- Sir Barnes Wallis
+- Alan Turing
+- Sir Alexander Fleming
+- John Logie Baird
+- James Goodfellow
+- Sir Alec Issigonis
+
+? 530b65 Who is linked to the Turing machine and the first computers?
+= Alan Turing
+- John Logie Baird
+- Robert Watson-Watt
+- Frank Whittle
+- Tim Berners-Lee
+- Francis Crick
+- James Goodfellow
+- Stephen Hawking
+- Ernest Rutherford
+
+? 45f66e Which Scottish researcher co-discovered insulin, used to treat diabetes?
+= John Macleod
+- Alexander Fleming
+- James Young Simpson
+- Joseph Lister
+- Howard Florey
+- Ian Wilmut
+- Joseph Black
+- Ronald Ross
+- James Lind
+
+? bdec73 Who discovered the structure of DNA?
+= Francis Crick and others, working in Britain in 1953
+- Alexander Fleming and others, working in Britain in 1928
+- Howard Florey and others, working in Britain in 1940
+- Ian Wilmut and others, working in Britain in 1996
+- Ernst Chain and others, working in Britain in 1945
+- John Macleod and others, working in Canada in 1922
+- Ernest Rutherford and others, working in Britain in 1917
+- Charles Darwin and others, working in Britain in 1859
+
+? ac9791 Who invented the jet engine?
+= Sir Frank Whittle
+- Sir Barnes Wallis
+- Sir Christopher Cockerell
+- Sir Robert Watson-Watt
+- Sir Alec Issigonis
+- R J Mitchell
+- Sir Sydney Camm
+- John Logie Baird
+- Sir Henry Royce
+
+? 7d0694 Who invented the hovercraft?
+= Sir Christopher Cockerell
+- Sir Frank Whittle
+- Sir Alec Issigonis
+- Sir Barnes Wallis
+- Sir Robert Watson-Watt
+- Sir Clive Sinclair
+- John Logie Baird
+- Isambard Kingdom Brunel
+- Sir Joseph Wilson Swan
+
+? bf76d8 Which countries developed Concorde?
+= Britain and France
+- Britain and Germany
+- Britain and the United States
+- France and Germany
+- Britain and Italy
+- France and the United States
+- Britain and Canada
+- Britain and Spain
+- France and Russia
+
+? caf1b7 Who invented the cash machine (ATM)?
+= James Goodfellow
+- John Logie Baird
+- Sir Clive Sinclair
+- Sir Tim Berners-Lee
+- Alan Turing
+- Sir Christopher Cockerell
+- Sir Frank Whittle
+- Sir Alec Issigonis
+- James Dyson
+
+? 3a672c What happened in 1978 with IVF?
+= The world's first test-tube baby was born in Oldham
+- The world's first cloned sheep was born in Edinburgh
+- The world's first IVF clinic was opened in London
+- The world's first test-tube baby was born in Glasgow
+- The first MRI scanner was used on a patient in Aberdeen
+- The use of IVF was banned by an Act of Parliament
+- The world's first IVF twins were born in Cambridge
+- The first IVF clinic on the NHS opened in Manchester
+
+? 42d185 Which sheep was cloned in 1996?
+= Dolly
+- Daisy
+- Bella
+- Rosie
+- Lucy
+- Shirley
+- Bessie
+- Flora
+- Gracie
+
+? a7dedc Who invented the World Wide Web?
+= Sir Tim Berners-Lee
+- Alan Turing
+- Bill Gates
+- Steve Jobs
+- Sir Clive Sinclair
+- James Goodfellow
+- Stephen Hawking
+- John Logie Baird
+- Sir James Dyson
+
+? 7a4f08 Who designed the Mini?
+= Sir Alec Issigonis
+- Sir Christopher Cockerell
+- Sir Frank Whittle
+- Sir Terence Conran
+- Sir Clive Sinclair
+- Sir Henry Royce
+- William Morris
+- R J Mitchell
+- Sir James Dyson
+
+? 3c1a48 When did the UK join the European Economic Community?
+= 1973
+- 1951
+- 1957
+- 1963
+- 1967
+- 1979
+- 1986
+- 1993
+- 1999
+
+? 81177f When did the UK leave the European Union?
+= 31 January 2020
+- 23 June 2016
+- 29 March 2017
+- 29 March 2019
+- 31 October 2019
+- 31 January 2017
+- 1 January 2023
+- 31 January 2025
+- 31 December 2015
+
+? fa1861 Who was the first woman Prime Minister?
+= Margaret Thatcher
+- Theresa May
+- Liz Truss
+- Nancy Astor
+- Barbara Castle
+- Betty Boothroyd
+- Shirley Williams
+- Harriet Harman
+- Edwina Currie
+
+? a39ab1 What war took place in 1982?
+= The Falklands War
+- The Korean War
+- The Suez Crisis
+- The Iraq War
+- The Vietnam War
+- The Kosovo War
+- The Bosnian War
+- The Six-Day War
+- The Boer War
+
+? 3d918f Who wrote Charlie and the Chocolate Factory?
+= Roald Dahl
+- Enid Blyton
+- J K Rowling
+- C S Lewis
+- A A Milne
+- J R R Tolkien
+- Beatrix Potter
+- Lewis Carroll
+- Kenneth Grahame
+
+? 864d10 Who followed Margaret Thatcher, and helped the Northern Ireland peace process?
+= John Major
+= Sir John Major
+- Tony Blair
+- Neil Kinnock
+- Michael Heseltine
+- Douglas Hurd
+- Gordon Brown
+- James Callaghan
+- Edward Heath
+- David Cameron
+
+? cbb737 What was signed in 1998?
+= The Good Friday Agreement
+= The Belfast Agreement
+- The Anglo-Irish Treaty
+- The Maastricht Treaty
+- The Treaty of Rome
+- The Treaty of Lisbon
+- The Anglo-Irish Agreement
+- The Single European Act
+- The Treaty of Nice
+- The Edinburgh Agreement
+
+? 98f758 Which two bodies were set up in 1999 under Tony Blair?
+= The Scottish Parliament and the Welsh Assembly
+- The Scottish Parliament and an English Parliament
+- The Welsh Assembly and an English Assembly
+- The Scottish Parliament and the Supreme Court
+- The London Assembly and the Supreme Court
+- The Welsh Assembly and the Greater London Council
+- The Privy Council and the Cabinet Office
+- The Supreme Court and the Electoral Commission
+- The British-Irish Council and an English Parliament
+
+? 3af1f6 Which party did Tony Blair lead?
+= The Labour Party
+- The Conservative Party
+- The Liberal Party
+- The Liberal Democrats
+- The Social Democratic Party
+- The Scottish National Party
+- The Green Party
+- The UK Independence Party
+- Plaid Cymru
+
+? 1c3926 What kind of government was formed in 2010?
+= A coalition of Conservatives and Liberal Democrats
+- A coalition of Labour and Liberal Democrats
+- A Conservative government with a large majority
+- A coalition of Conservatives and Labour
+- A Labour government with a very small majority
+- A coalition of Labour and the Scottish Nationalists
+- A coalition of Conservatives and the Green Party
+- A national government including all the main parties
+
+? 0a1b04 What did Attlee's government take into public ownership?
+= Major industries such as the railways, coal mines and electricity
+- Major retailers such as supermarkets, department stores and hotels
+- Major media such as newspapers, cinemas and film studios
+- Major makers such as car firms, shipyards and aircraft factories
+- Major finance firms such as insurers and building societies
+- Major food firms such as farms, fishing fleets and breweries
+- Major institutions such as private schools and universities
+- Major exporters such as textile mills, potteries and oil firms
+
+? 91623d When did Churchill return as Prime Minister?
+= 1951
+- 1935
+- 1940
+- 1945
+- 1948
+- 1955
+- 1959
+- 1964
+- 1970

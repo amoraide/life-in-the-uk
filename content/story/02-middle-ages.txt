@@ -1,0 +1,81 @@
+# From the Norman Conquest to the Wars of the Roses
+topic: The Middle Ages, 1066 to 1485
+when: 1066 to 1485
+
+## 1066 | The Normans conquer England
+
+To take the throne he said was his, {William, Duke of Normandy|94708a}, sailed to England with an army. At the Battle of Hastings in 1066 he {defeated King Harold|94708a}, who was killed. William became king and is known as William the Conqueror. It was {the last successful foreign invasion of England|d5b6f9}.
+
+The story of the conquest is shown in pictures on {the Bayeux Tapestry|d2e75d}, a long piece of cloth covered in embroidery.
+
+William then wanted to know what his new kingdom contained and who owned it. He ordered {a list of towns, villages, people, land and animals in England|392682}. That list is the {Domesday Book|392682}, and it still exists.
+
+## After 1066 | Who owned the land
+
+The Normans used a system called {feudalism|beedfc}, {in which the king gave land to lords in return for help in war|beedfc}. When the king needed an army, the lords had to provide soldiers.
+
+The poorest people under this system were the serfs. They were {peasants who worked a small area of the lord's land and could not leave it|3a6be4}.
+
+Some lords and knights also fought abroad in the {Crusades|422cbf}. These were {wars in which European Christians fought for control of the Holy Land|422cbf}, the area around Jerusalem.
+
+## 1215 | Magna Carta and the first parliaments
+
+Wars cost money, and King John raised taxes to pay for his. He also lost most of his land in France. His nobles rebelled, and {in 1215|7f0fe2} he had to agree to {Magna Carta|7f0fe2}, {a charter of rights|7f0fe2}. {It showed the king was subject to the law|7f0fe2}, like everyone else.
+
+Magna Carta restricted {the king's power to collect taxes or change laws without involving his nobles|e73274}. Kings now had to call meetings to get agreement, and over time those meetings became Parliament. In England it developed into two Houses, {the House of Lords, and the House of Commons|d30784}.
+
+Scotland had its own Parliament with three groups, called Estates:
+
+- {The lords|590e71}
+- {The commons|590e71}
+- {The clergy|590e71}
+
+The clergy are the priests and bishops of the Church.
+
+The courts were developing too. England has {common law|8f9274}, which is {law developed by judges following previous decisions, known as precedence|8f9274}. In other words, if an earlier judge decided a similar case, the next judge follows that decision.
+
+## 1284 to 1485 | Wales, Scotland and Ireland
+
+English kings also tried to control the countries around them, with different results in each. Wales lost its independence. In 1284 King {Edward I|048b87} issued the Statute of Rhuddlan, which {annexed Wales to the Crown of England|048b87}. To annex means to take over a territory and add it to your own.
+
+Scotland stayed independent. In 1314 {Robert the Bruce of Scotland|06009f} won the Battle of Bannockburn, {defeating the English|06009f}. In the Highlands and Islands of Scotland, people belonged to large family groups called {clans|aa1710}.
+
+In Ireland, the English controlled only one part. It was called {the Pale|5e3b7e}, {the area around Dublin ruled by the English|5e3b7e}.
+
+Kings and lords built castles to defend their land. Many are ruins now, but {Windsor and Edinburgh|e81753} castles are still in use.
+
+## 1337 to the 1450s | The Hundred Years War with France
+
+English kings also claimed to be kings of France, which led to the Hundred Years War. In spite of its name, it lasted {116 years|dfc0e8}.
+
+The most famous English victory was the Battle of Agincourt in 1415, when {Henry V's outnumbered army beat the French|cf8f1d}. The English did not keep what they had won. They largely left France {in the 1450s|2dbf41}.
+
+## 1348 | The Black Death
+
+While that war was going on, a disease called the Black Death, probably a form of plague, reached Britain in {1348|c0f9f8}. {About a third of the population of England died, with similar numbers in Scotland and Wales|c0f9f8}.
+
+So many deaths changed society. There were not enough workers, so those who survived could ask for more pay. The Black Death led to:
+
+- {Labour shortages|4fdece}
+- {Demands for higher wages|4fdece}
+- {New social classes, including the gentry|4fdece}
+
+The gentry were people who owned large areas of land but ranked below the nobles.
+
+Many landowners kept sheep, because sheep need fewer workers than crops. The main English export in the Middle Ages was {wool|7a1b3d}.
+
+## 1066 to 1476 | The English language takes shape
+
+After the conquest, the king and his nobles spoke Norman French, while ordinary people spoke Anglo-Saxon. Over about 300 years {Norman French and Anglo-Saxon|c2a33b} combined to make English. By {1400|a75187}, English was the preferred language of the royal court as well.
+
+Around that time {Geoffrey Chaucer|0e7dd0} wrote a famous book of poems in English, {The Canterbury Tales|0e7dd0}. It is about a group of people telling each other stories on their way to Canterbury.
+
+Books were copied by hand until {William Caxton|ab59b8} became the first person in England to print them using a printing press, in the 1470s. The Canterbury Tales was one of the first books he printed.
+
+## 1455 to 1485 | The Wars of the Roses
+
+After the war in France ended, two families fought each other for the English throne. They were {the Houses of Lancaster (red rose) and York (white rose)|012136}, so the wars, which started {in 1455|012136}, are called the Wars of the Roses.
+
+They ended in 1485, when {Henry Tudor beat Richard III at the Battle of Bosworth Field|890605}. Richard was killed, and Henry {became Henry VII|890605}, the first king of the House of Tudor.
+
+Henry was from the Lancaster side. He married Elizabeth of York, which joined the two families. The symbol of the House of Tudor shows this: {a red rose with a white rose inside it|3cd0b6}.

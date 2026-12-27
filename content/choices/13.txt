@@ -1,0 +1,291 @@
+? fc833a What is the difference between criminal and civil law?
+= Criminal law covers crimes; civil law settles disputes between people or groups
+- Civil law covers crimes; criminal law settles disputes between people or groups
+- Criminal law covers serious crimes; civil law covers minor crimes such as speeding
+- Criminal law applies to adults; civil law applies to young people under 18
+- Criminal law applies in England and Wales; civil law applies in Scotland
+- Criminal law is made by Parliament; civil law is made by local councils
+- Criminal law covers disputes over money; civil law covers violent offences
+- Criminal cases are heard in County Courts; civil cases are heard by a jury
+- Criminal law covers UK citizens; civil law covers visitors and migrants
+
+? 9729d0 Give examples of criminal law.
+= Carrying a weapon, drugs, racial crime and selling tobacco to under-18s
+- Carrying a weapon, debt, racial crime and disputes between tenants and landlords
+- Drugs, consumer rights, unpaid household bills and selling tobacco to under-18s
+- Housing disputes, consumer rights, employment problems and debt
+- Racial crime, unfair dismissal, faulty goods and unpaid rent
+- Carrying a weapon, divorce, employment problems and debt
+- Drugs, boundary disputes, faulty goods and disputes over wages
+- Smoking in certain public places, debt, housing disrepair and selling faulty goods
+- Selling tobacco to under-18s, unpaid wages, faulty services and debt
+
+? 170a1e Give examples of civil law.
+= Housing, consumer rights, employment and debt
+- Burglary, consumer rights, employment and debt
+- Housing, drug dealing, employment and debt
+- Housing, consumer rights, racial crime and debt
+- Carrying a weapon, drugs, theft and racial crime
+- Drugs, consumer rights, assault and employment
+- Housing, assault, carrying a weapon and debt
+- Theft, burglary, employment and consumer rights
+- Selling tobacco to under-18s, theft and drugs
+
+? 8be15c How old must you be to buy tobacco?
+= 18
+- 14
+- 15
+- 16
+- 17
+- 21
+- 23
+- 25
+
+? c87346 What do the police do?
+= Protect life and property, prevent disturbances, and prevent and detect crime
+- Protect life and property, pass local laws, and decide whether crime suspects are guilty
+- Prevent disturbances, sentence offenders, and settle civil disputes
+- Detect crime, decide the punishment, and run the prisons
+- Protect life and property, defend the country abroad, and patrol its seas
+- Prevent crime, act as judges in minor cases, and collect unpaid debts
+- Investigate crime, give legal advice to suspects, and represent them in court
+- Keep the peace, make local by-laws, and set the level of council tax
+- Prevent and detect crime, control immigration at the borders, and collect unpaid taxes
+
+? 19578c Who oversees each police force in England and Wales?
+= An elected Police and Crime Commissioner
+= A Police and Crime Commissioner, elected by the public
+- An elected Member of Parliament for the area
+- A Police and Crime Commissioner appointed by the monarch
+- An elected Sheriff for each county
+- A senior judge from the local Crown Court
+- The Lord Lieutenant of the county
+- A panel of local magistrates
+- The Attorney General for England and Wales
+- A Justice of the Peace appointed by the council
+
+? 01208f Which courts deal with minor crimes?
+= Magistrates' Courts, or Justice of the Peace Courts in Scotland
+- Crown Courts with a jury, or Sheriff Courts with a jury in Scotland
+- County Courts in England, or Justice of the Peace Courts in the whole of Scotland
+- Magistrates' Courts, or the High Court in Scotland
+- Youth Courts, or the Court of Session in Scotland
+- Crown Courts in England, or the High Court of Justiciary in the whole of Scotland
+- County Courts, or the Court of Session in Scotland
+- Coroners' Courts, or Sheriff Courts in Scotland
+- Magistrates' Courts, or the Court of Session in Scotland
+
+? 81ebf8 Are magistrates usually paid or legally qualified?
+= No, they are unpaid members of the community; Northern Ireland uses a paid District Judge
+= No, they are unpaid local people, though Northern Ireland uses a paid District Judge
+- Yes, they are paid and legally qualified everywhere in the United Kingdom
+- Yes, they are qualified solicitors, but they sit as unpaid magistrates in their community
+- No, they are paid a salary but need no legal qualification anywhere in the UK
+- No, except in Scotland, where only a paid High Court judge hears these cases
+- Yes, except in Northern Ireland, where unpaid local people hear these cases
+- They are unpaid but must be legally qualified, including in Northern Ireland
+- No, they are elected local councillors who receive a salary from the council
+- Yes, they are paid judges, though they need no legal qualification to sit
+
+? a14002 Where are serious crimes tried?
+= In the Crown Court with a jury; in Scotland, the Sheriff Court or High Court
+- In the County Court with a jury; in Scotland, the Sheriff Court or High Court
+- In the Magistrates' Court with a jury; in Scotland, the Justice of the Peace Court
+- In the Crown Court without a jury; in Scotland, the Court of Session
+- In the Supreme Court with a jury; in Scotland, the Court of Session
+- In the High Court with a jury; in Scotland, the Justice of the Peace Court
+- In the Crown Court with a jury; in Scotland, the County Court
+- In the Magistrates' Court without a jury; in Scotland, the Sheriff Court
+
+? fb0f0e What is Scotland's most serious crime court?
+= The High Court of Justiciary
+- The Court of Session
+- The Sheriff Court
+- The Justice of the Peace Court
+- The Crown Court of Scotland
+- The Supreme Court in Edinburgh
+- The Court of the Lord Lyon
+- The Scottish Magistrates' Court
+- The Scottish Land Court
+
+? 8d88ec How many people are on a jury?
+= 12 in England, Wales and Northern Ireland, and 15 in Scotland
+- 15 in England, Wales and Northern Ireland, and 12 in Scotland
+- 12 in every part of the United Kingdom, including Scotland
+- 12 in England and Wales, and 15 in Scotland and Northern Ireland
+- 10 in England, Wales and Northern Ireland, and 15 in Scotland
+- 12 in England, Wales and Northern Ireland, and 18 in Scotland
+- 9 in England, Wales and Northern Ireland, and 12 in Scotland
+- 15 in every part of the United Kingdom, including Scotland
+- 12 in England, Wales and Scotland, and 15 in Northern Ireland
+
+? a514cd What verdicts could a Scottish jury give?
+= Guilty, not guilty or not proven
+- Guilty, not guilty or jury undecided
+- Guilty, innocent or mistrial
+- Guilty, not guilty or case adjourned
+- Proven or not proven only
+- Guilty, not proven or pardoned
+- Guilty, not guilty or absolutely discharged
+- Guilty, not guilty or retrial
+- Guilty, innocent or unproven
+- Guilty or not proven only
+
+? d50296 Who is called for jury service?
+= People picked at random from the electoral register, aged 18 to 75 in England and Wales
+- People picked at random from the electoral register, aged 21 to 75 in England and Wales
+- People picked at random from the electoral register, aged 18 to 65 in England and Wales
+- People picked at random from the electoral register, aged 18 to 85 in England and Wales
+- Volunteers who put their names forward from the electoral register, aged 18 to 75
+- People picked at random from income tax records, aged 18 to 75 in England and Wales
+- People chosen by local magistrates, aged 25 to 65 in England and Wales
+- People picked at random from the electoral register, aged 16 to 75 in England and Wales
+- Property owners picked at random, aged 30 to 75 in England and Wales
+
+? d9e95e In England, Wales and Northern Ireland, what is a Youth Court for?
+= Young people aged 10 to 17 accused of a crime
+- Young people aged 8 to 15 accused of a crime
+- Young people aged 12 to 17 accused of a crime
+- Young people aged 14 to 20 accused of a crime
+- Young people aged 10 to 15 accused of a crime
+- Young people aged 16 to 21 accused of a crime
+- Children aged 10 to 17 whose parents are divorcing
+- Young people aged 10 to 17 who are victims of crime
+- Young people aged 10 to 17 with civil debts to settle
+
+? 8b3eda Which court deals with most civil disputes?
+= The County Court
+- The Crown Court
+- The Magistrates' Court
+- The Youth Court
+- The Supreme Court
+- The Coroner's Court
+- The Court of Appeal
+- The High Court of Justiciary
+- The Justice of the Peace Court
+
+? c71031 What is the small claims procedure?
+= An informal way to settle minor disputes
+- A formal jury trial for minor disputes
+- A quick way to try minor criminal offences
+- A way to complain about poor police conduct
+- A scheme that pays victims of minor crimes
+- A way to apply for benefits or tax refunds
+- A legal aid scheme for people on low incomes
+- A way to appeal against a criminal sentence
+- A process for making small insurance claims
+
+? 7e2bd9 What do solicitors do?
+= Give legal advice, act for clients and represent them in court
+- Decide verdicts, pass sentences and keep order in court
+- Investigate crimes, arrest suspects and gather evidence
+- Sit on juries, hear evidence and decide who is guilty
+- Run the courts, choose the judges and draft new laws
+- Give legal advice only, and are never allowed to speak in court
+- Act as unpaid magistrates and hear cases of minor crime
+- Supervise the police, set their budget and handle complaints
+- Advise the government only, and never act for members of the public
+
+? 576b15 What does the Human Rights Act 1998 do?
+= Puts the European Convention on Human Rights into UK law
+- Takes the European Convention on Human Rights out of UK law
+- Puts the United Nations Universal Declaration of Human Rights into UK law
+- Makes unfair treatment at work because of age or disability illegal
+- Puts the laws of the European Union into UK law
+- Creates the Supreme Court as the highest court in the UK
+- Replaces Magna Carta with a single written constitution for the UK
+- Gives the Scottish Parliament and Welsh Assembly their powers
+- Sets up the European Court of Human Rights in London
+
+? 789dae Name rights in the Human Rights Act.
+= Life, no torture, liberty, a fair trial, and freedom of thought and expression
+- Life, no torture, a paid job, a fair trial, and freedom of thought and expression
+- Life, free housing, liberty, a fair trial, and freedom of thought and expression
+- Life, no torture, liberty, free healthcare, and freedom of thought and religion
+- Life, no forced labour, a minimum wage, a fair trial, and freedom of expression
+- Life, liberty, carrying weapons for self-defence, and freedom of religion
+- No torture, liberty, free university education, and freedom of expression
+- Life, no slavery, a state pension, a fair trial, and freedom of religion
+
+? 8fab35 What does the Equality Act protect against?
+= Unfair treatment because of age, disability, sex, race, religion or sexuality
+- Unfair treatment because of age, income, sex, race, religion or accent
+- Unfair treatment because of height, disability, sex, race, religion or weight
+- Unfair treatment because of age, disability, social class, race or political party
+- Unfair treatment because of education, job title, sex, race or home town
+- Unfair treatment because of criminal record, sex, race, religion or income
+- Arrest without charge, torture, slavery, forced labour and unfair trials
+- Faulty goods, unpaid wages, unsafe housing and unfair debt collection
+
+? 29aaa4 Is domestic violence a crime?
+= Yes, whoever commits it, and it includes forcing a partner to have sex
+- Yes, but only if the person who is committing it is not married to the victim
+- Yes, but only if the victim has a visible physical injury
+- No, it is a private family matter that is settled in the civil courts
+- No, unless it happens in a public place in front of witnesses
+- Yes, whoever commits it, but forcing a husband or wife to have sex is not a crime
+- Yes, but only when the person committing it is a man
+- No, the police may only give advice unless children are involved
+
+? 8d74c2 What is female genital mutilation in law?
+= Illegal in the UK, as is taking a girl abroad for it
+- Illegal in the UK, but legal to take a girl abroad for it
+- Legal in the UK if both parents give their permission
+- Legal in the UK if it is carried out by a qualified doctor
+- Illegal in the UK only for girls under the age of 10
+- Legal in the UK for religious or cultural reasons
+- Illegal in England, but legal in the rest of the UK
+- A civil matter, settled only if the family complains
+
+? 75b657 What is a forced marriage?
+= One where one or both people do not consent; forcing someone to marry is a crime
+- One where the two families introduce a couple who both freely agree; this is a crime
+- One where one or both people do not consent; this is only a civil matter, not a crime
+- One where the couple marry without the consent of either set of parents; this is a crime
+- One where one person marries only to get a visa; the law does not forbid it
+- One where one or both people do not consent; it is a crime only for under-18s
+- One held in a register office with no religious service; it is not a crime
+- One where both people consent but the families object; this is a crime
+
+? 600223 What is a Forced Marriage Protection Order?
+= A court order protecting someone from being forced into a marriage
+- A police fine for anyone who attends a forced marriage
+- A visa rule stopping anyone under 30 from marrying abroad
+- A court order that ends a marriage and divides the couple's property
+- A council licence that must be obtained before any wedding
+- A government order deporting anyone who arranges a marriage
+- A court order requiring a couple to live apart for one year
+- A parents' written consent for a child under 18 to marry
+
+? 6b2ec9 What should you do if someone tries to make you support extremism?
+= Tell the local police
+- Ignore it and tell no one
+- Argue with them in public
+- Join in order to learn more
+- Write to a local newspaper
+- Report it to the Electoral Commission
+- Contact your local council tax office
+- Wait until they break the law
+- Post their details on social media
+
+? 7209b7 Can the government tell judges how to decide cases?
+= No, because the judiciary is independent
+- Yes, because ministers are elected and judges are not
+- Yes, but only in cases involving national security
+- Yes, the Home Secretary may do so in criminal cases
+- No, but the Prime Minister can overturn any verdict
+- Yes, but only after a vote in the House of Commons
+- No, although the monarch can instruct them instead
+- Yes, the Attorney General directs every court decision
+- No, unless the House of Lords approves the instruction
+
+? 886e9e What can you do if the police treat you badly?
+= Complain to the police or to an independent complaints body
+- Complain only to the officer involved, with no other option
+- Complain to the Speaker of the House of Commons
+- Refuse to cooperate with any officer in the future
+- Nothing, because police officers cannot be complained about
+- Complain only to the monarch, who is in charge of the police
+- Complain to the jury at the local Crown Court
+- Complain to the Electoral Commission or the Cabinet Office
+- Report the officer to the armed forces to be disciplined
