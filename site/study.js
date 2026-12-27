@@ -518,7 +518,7 @@ ${
     incoming = readLink(location.hash);
     const known = incoming ? [...incoming.values()].filter((count) => count === NEEDED).length : 0;
     $('incoming-text').textContent = incoming?.size
-      ? `This link holds progress on ${incoming.size} question${incoming.size === 1 ? '' : 's'}, ${known} of them known. Add it to what is saved in this browser? Where both have a question, the higher count stays.`
+      ? `This link holds progress on ${incoming.size} question${incoming.size === 1 ? '' : 's'}, ${known} of them known. Add it to what is saved in this browser? Where both have a question, the higher count stays. Adding cannot be undone.`
       : 'This progress link is damaged or incomplete, so nothing was added. Copy the whole link and try again.';
     $('incoming-add').hidden = !incoming?.size;
     $('incoming-no').textContent = incoming?.size ? 'No, leave it' : 'Close';

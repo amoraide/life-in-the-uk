@@ -27,6 +27,8 @@ jobs:
       - run: python3 tools/build.py --check
       - run: npm run lint
       - run: npm test
+      # Only what is committed gets published: fail if a test tool wrote into the site.
+      - run: test -z "$(git status --porcelain -- site)"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name == 'push'
         with:
