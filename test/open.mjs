@@ -1,5 +1,6 @@
 // Opens the page as a visitor gets it: under /life-in-the-uk/, with the main site's shared files beside it.
 // SITE_FILES names a folder with those files. Without it they come from the live site.
+// The main site's bar.js does nothing here unless a test answers for it, or BAR_FILE names the real one.
 // BROWSER=webkit runs the same tests in Safari's engine. SHOTS names a folder to save pictures in.
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -11,7 +12,7 @@ import { chromium, webkit } from 'playwright';
 const BASE = '/life-in-the-uk/';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
 const SHARED = ['/design-system.css', '/theme.js', '/account.js', '/favicon.svg'];
-const { SITE_FILES, BROWSER = 'chrome', SHOTS } = process.env;
+const { SITE_FILES, BAR_FILE, BROWSER = 'chrome', SHOTS } = process.env;
 
 const shared = new Map(
   await Promise.all(
@@ -24,13 +25,15 @@ const shared = new Map(
   ),
 );
 
+shared.set('/shared/bar.js', BAR_FILE ? readFileSync(BAR_FILE) : '// Nothing to change.');
+
 const server = createServer((request, response) => {
   const path = new URL(request.url, 'http://localhost').pathname;
   let body = shared.get(path);
   let name = path;
   if (path.startsWith(BASE)) {
     name = path.slice(BASE.length) || 'index.html';
-    if (['index.html', 'study.css', 'study.js', 'data.js'].includes(name)) {
+    if (['index.html', 'study.css', 'study.js', 'data.js', 'load-bar.js'].includes(name)) {
       body = readFileSync(new URL(`../site/${name}`, import.meta.url));
     }
   }
