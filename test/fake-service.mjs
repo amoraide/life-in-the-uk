@@ -110,7 +110,7 @@ export class Fake {
     } else if (body.generation !== acc.generation) {
       return { status: 409, json: { error: 'generation' } };
     }
-    for (const [question, count] of Object.entries(body.marks)) {
+    for (const count of Object.values(body.marks)) {
       if (count !== null && !(Number.isInteger(count) && count >= 0 && count <= 5)) {
         return { status: 400, json: { error: 'bad-request' } };
       }

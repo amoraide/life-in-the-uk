@@ -51,7 +51,10 @@ test('signed in without opting in: nothing is sent, and the keep button explains
   await answer(page, true);
   await new Promise((resolve) => setTimeout(resolve, 2000));
   assert.equal(fake.scoreCalls().length, 0);
-  assert.match(await page.textContent('#saved'), /the question and how many right answers you have, from 0 to 5, linked to your account/);
+  assert.match(
+    await page.textContent('#saved'),
+    /the question and how many right answers you have, from 0 to 5, linked to your account/,
+  );
   assert.ok(await button(page, KEEP).isVisible());
   await shoot(page, 'saved-before-opt-in');
   await page.close();
@@ -132,7 +135,11 @@ test('sign-out keeps marks on the device; changes made signed out are sent when 
   await learn(page);
   const id = await answer(page, true);
   await new Promise((resolve) => setTimeout(resolve, 2500));
-  assert.equal(fake.scoreCalls().filter((c) => c.method === 'POST' && c.body?.includes(id)).length, 0, 'nothing sent while signed out');
+  assert.equal(
+    fake.scoreCalls().filter((c) => c.method === 'POST' && c.body?.includes(id)).length,
+    0,
+    'nothing sent while signed out',
+  );
   fake.signIn('acc-f');
   await page.reload();
   await until(async () => fake.saved('acc-f')[id] === 1, 'sent on return');

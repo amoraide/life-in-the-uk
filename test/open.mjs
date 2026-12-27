@@ -59,7 +59,7 @@ export async function open(options = {}, { address = url, prepare, fake } = {}) 
     (to) => !to.href.startsWith(new URL('/', url).href),
     (route) => {
       const to = route.request().url();
-      if (fake && (to.startsWith(SIGN_IN + '/') || to.startsWith(SCORE + '/') || to === SIGN_IN || to === SCORE)) {
+      if (fake && (to.startsWith(`${SIGN_IN}/`) || to.startsWith(`${SCORE}/`) || to === SIGN_IN || to === SCORE)) {
         return fake.handle(route, new URL(url).origin);
       }
       if (to === 'https://auth.amoraide.dev/me') {
@@ -76,7 +76,8 @@ export async function open(options = {}, { address = url, prepare, fake } = {}) 
   // The fake service refuses on purpose (409, 401, 413, 429, 503); the browser logs each one as a failed resource.
   page.on('console', (message) => {
     const text = message.text();
-    if (message.type() === 'error' && !(fake && /Failed to load resource.*status of (401|409|413|429|503)/.test(text))) errors.push(text);
+    if (message.type() === 'error' && !(fake && /Failed to load resource.*status of (401|409|413|429|503)/.test(text)))
+      errors.push(text);
   });
   await page.goto(address);
   return page;

@@ -29,10 +29,12 @@
     later: 'Not saved yet. Your marks are kept here and will be sent once you are signed in and connected.',
     saved: 'Saved to your account.',
     stopped: 'Saving is off on this browser. Your progress stays here and in your account.',
-    moved: 'Saving stopped, because your saved progress was changed or deleted somewhere else. Your marks here are kept. Press the button to ask again.',
+    moved:
+      'Saving stopped, because your saved progress was changed or deleted somewhere else. Your marks here are kept. Press the button to ask again.',
     account: 'Saving stopped. Sign in again, then press the button to ask again. Your marks here are kept.',
     deleted: 'Your saved progress was deleted from your account and from this browser.',
-    'delete-failed': 'Could not delete your saved progress. Nothing on this browser was deleted. Try again when you are connected.',
+    'delete-failed':
+      'Could not delete your saved progress. Nothing on this browser was deleted. Try again when you are connected.',
     nosave: 'This browser will not keep anything, so saving cannot be turned on.',
   };
 
@@ -50,7 +52,9 @@
       owner,
       on: good && owner !== null && value.on === true,
       generation: good && typeof value.generation === 'string' ? value.generation : null,
-      unsent: Object.fromEntries(Object.entries(unsent).filter(([id, c]) => typeof id === 'string' && (c === null || isCount(c)))),
+      unsent: Object.fromEntries(
+        Object.entries(unsent).filter(([id, c]) => typeof id === 'string' && (c === null || isCount(c))),
+      ),
       parked,
     };
   }
@@ -344,7 +348,13 @@
       sync.parked[sync.owner ?? ''] = { on: sync.on, generation: sync.generation, unsent: sync.unsent, counts: readMarks() };
       if (own) {
         delete sync.parked[id];
-        sync = { owner: id, parked: sync.parked, on: own.on === true, generation: own.generation ?? null, unsent: own.unsent ?? {} };
+        sync = {
+          owner: id,
+          parked: sync.parked,
+          on: own.on === true,
+          generation: own.generation ?? null,
+          unsent: own.unsent ?? {},
+        };
         show(own.counts ?? {});
       } else {
         delete sync.parked[''];
@@ -391,13 +401,19 @@
       const mine = me !== null && sync.owner === me.id;
       const nodes = [el('p', { role: 'status', tabIndex: -1, textContent: NOTES[note] ?? '' })];
       if (sync.owner && sync.on) {
-        nodes.push(el('p', { className: 'soft', textContent: 'Deleting progress on this browser leaves your saved copy in your account.' }));
+        nodes.push(
+          el('p', {
+            className: 'soft',
+            textContent: 'Deleting progress on this browser leaves your saved copy in your account.',
+          }),
+        );
       }
       if (me === null) {
         if (sync.owner && sync.on) {
           nodes.push(
             el('p', {
-              textContent: 'You are signed out. Your progress stays on this browser, and changes wait to be saved when you sign in to this account.',
+              textContent:
+                'You are signed out. Your progress stays on this browser, and changes wait to be saved when you sign in to this account.',
             }),
           );
         }
@@ -411,7 +427,14 @@
             el('div', { className: 'row' }, button('Delete it', 'delete', 'main'), button('Keep it', 'cancel')),
           );
         } else {
-          nodes.push(el('div', { className: 'row' }, button('Stop saving on this browser', 'stop'), button('Delete my saved progress', 'ask')));
+          nodes.push(
+            el(
+              'div',
+              { className: 'row' },
+              button('Stop saving on this browser', 'stop'),
+              button('Delete my saved progress', 'ask'),
+            ),
+          );
         }
       } else {
         nodes.push(
@@ -427,7 +450,8 @@
         );
       }
       root.replaceChildren(...nodes);
-      const target = (focusSelector && root.querySelector(focusSelector)) || (focusNote ? root.querySelector('[role=status]') : null);
+      const target =
+        (focusSelector && root.querySelector(focusSelector)) || (focusNote ? root.querySelector('[role=status]') : null);
       focusNote = false;
       target?.focus();
     }
