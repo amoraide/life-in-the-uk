@@ -1,5 +1,5 @@
 # Free time and famous places
-short: Places
+short: Leisure, places
 topic: Leisure and places to visit
 when: Around the four countries today
 
