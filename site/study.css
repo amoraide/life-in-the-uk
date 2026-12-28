@@ -103,9 +103,9 @@
   padding-left: 0.6rem;
 }
 
-/* This picker sits inside a card, so the smallest screens leave it less room. The arrow takes the last 28px. */
+/* These pickers sit inside a card, so the smallest screens leave them less room. The arrow takes the last 28px. */
 @media (max-width: 352px) {
-  .study #show {
+  .study :is(#show, #topic) {
     padding-right: 30px;
     padding-left: 0.4rem;
   }
