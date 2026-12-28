@@ -8,11 +8,14 @@ visitors to the new one. The study page's code and content are in this repo's hi
 ## What the old address does
 
 - It reads the marks this browser kept for the old address and opens the new page with them after `#`, which is never
-  sent to a server. The new page asks before adding them. The old marks are not changed or deleted.
-- A progress link made for the old address still works. If this browser also has marks of its own, both go in one link,
-  and the higher count of each question stays.
-- The same marks are offered three times. After that a visit goes to the plain address. The count is kept in
-  `localStorage` as `life-uk-moved-1`; removing it brings the offer back.
+  sent to a server. The new page asks before adding them.
+- Marks are kept apart by account: `#moved=<set>[;<set>...]`, where a set is `<marks>` for marks that belong to nobody
+  or `<account id>:<marks>`, and marks are six hex digits and a count from 0 to 5, repeated. At most 6 sets and
+  100,000 characters.
+- A `#progress=` or `#moved=` link opened at the old address goes on alone and unchanged.
+- The same marks are sent by themselves three times (counted in `localStorage` as `life-uk-moved-1`). After that, or if
+  whose they are cannot be told, or if not all of them fit, the page stays and has buttons to bring them, to go on
+  without them, and to delete the copy kept at the old address.
 - Without marks, or if they cannot be read, it goes to the plain address. Without JavaScript there is a plain link.
 
 It must stay a page. A redirect made by the server would stop the script, and the marks would not be carried over.

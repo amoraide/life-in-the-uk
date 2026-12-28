@@ -58,7 +58,7 @@ test('takes stored marks to the new address, with no referrer and no way back to
   );
   await page.goto('about:blank');
   await page.goto(`${origin}${BASE}`);
-  await page.waitForURL(`${NEW}#progress=${id}5`);
+  await page.waitForURL(`${NEW}#moved=${id}5`);
   assert.deepEqual(asked, [{ url: NEW, referrer: undefined }]);
   await page.goBack();
   assert.equal(page.url(), 'about:blank');
@@ -108,5 +108,93 @@ test('the security policy stops injected scripts and styles', async () => {
     return [window.injected === true, getComputedStyle(document.body).color === 'rgb(1, 2, 3)'];
   });
   assert.deepEqual(ran, [false, false]);
+  await context.close();
+});
+
+/** Opens the page with marks already sent three times, so that it stays and shows the buttons. */
+async function openSpent(options) {
+  const opened = await open(options);
+  await opened.context.addInitScript(
+    ([at, q, sent]) => {
+      if (location.origin !== at || sessionStorage.getItem('set')) return;
+      sessionStorage.setItem('set', '1');
+      localStorage.setItem('life-uk-study-1', JSON.stringify({ marks: { [q]: 'yes' } }));
+      localStorage.setItem('life-uk-moved-1', sent);
+      localStorage.setItem('other', 'kept');
+    },
+    [origin, question, `3 #moved=${id}5`],
+  );
+  return opened;
+}
+
+// Playwright's WebKit on this Mac does not land mouse clicks, even on a plain page, so it uses the keyboard there.
+const activate = (button) => (BROWSER === 'webkit' ? button.press('Enter') : button.click());
+
+const keys = (page) => page.evaluate(() => Object.keys(localStorage).sort());
+
+test('the buttons work from the keyboard, show focus, fit a phone and pass the accessibility check', async () => {
+  for (const colorScheme of ['light', 'dark']) {
+    const { context, page, asked, errors } = await openSpent({ colorScheme, reducedMotion: 'reduce', bypassCSP: true });
+    await page.goto(`${origin}${BASE}`);
+    const bring = page.getByRole('button', { name: 'Bring my progress' });
+    await bring.waitFor();
+    assert.doesNotMatch(await page.innerText('main'), /You should be taken|If it asks/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.keyboard.press(BROWSER === 'webkit' ? 'Alt+Tab' : 'Tab');
+    await page.keyboard.press(BROWSER === 'webkit' ? 'Alt+Tab' : 'Tab');
+    assert.equal(await bring.evaluate((b) => b === document.activeElement && getComputedStyle(b).outlineStyle), 'solid');
+    if (SHOTS) {
+      mkdirSync(SHOTS, { recursive: true });
+      await page.screenshot({ path: join(SHOTS, `choices-${colorScheme}.png`), caret: 'initial' });
+    }
+    await page.addScriptTag({ content: AXE });
+    const check = () => page.evaluate(async () => (await axe.run()).violations.map((one) => one.id));
+    assert.deepEqual(await check(), [], colorScheme);
+
+    await page.getByRole('button', { name: 'Delete the copy at this address' }).press('Enter');
+    const keep = page.getByRole('button', { name: 'Keep it' });
+    assert.ok(await keep.evaluate((b) => b === document.activeElement), 'focus moves to the safe choice');
+    assert.equal(await bring.isVisible(), false);
+    assert.deepEqual(await check(), [], colorScheme);
+    if (SHOTS) await page.screenshot({ path: join(SHOTS, `delete-${colorScheme}.png`), caret: 'initial' });
+    assert.equal((await keys(page)).length, 3);
+    await activate(page.getByRole('button', { name: 'Yes, delete it' }));
+    await page.getByText('has been deleted').waitFor();
+    assert.deepEqual(await keys(page), ['other']);
+    assert.deepEqual(asked, []);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+});
+
+test('the fourth visit stays, and "Go to the new page" sends nothing', async () => {
+  const { context, page, asked, errors } = await openSpent();
+  await page.goto(`${origin}${BASE}`);
+  await activate(page.getByRole('button', { name: 'Go to the new page' }));
+  await page.waitForURL(NEW);
+  assert.deepEqual(asked, [{ url: NEW, referrer: undefined }]);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('in a frame the buttons do nothing', async () => {
+  const { context, page } = await openSpent();
+  await context.route(`${origin}/frame`, (route) =>
+    route.fulfill({ contentType: 'text/html', body: `<iframe src="${BASE}" width="390" height="800"></iframe>` }),
+  );
+  await page.goto(`${origin}/frame`);
+  const frame = page.frameLocator('iframe');
+  await frame.getByRole('button', { name: 'Bring my progress' }).waitFor();
+  // Counts the presses that arrive, so that a press which never happened cannot pass.
+  await frame.locator('body').evaluate((body) => {
+    body.addEventListener('click', () => {
+      body.dataset.presses = Number(body.dataset.presses ?? 0) + 1;
+    });
+  });
+  await activate(frame.getByRole('button', { name: 'Delete the copy at this address' }));
+  await activate(frame.getByRole('button', { name: 'Go to the new page' }));
+  assert.equal(await frame.locator('body').getAttribute('data-presses'), '2');
+  assert.equal(await frame.getByRole('button', { name: 'Yes, delete it' }).isVisible(), false);
+  assert.equal(await frame.getByRole('button', { name: 'Bring my progress' }).isVisible(), true);
   await context.close();
 });
