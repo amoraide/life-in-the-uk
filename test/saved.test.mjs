@@ -198,7 +198,7 @@ test('delete on one device: the old device is refused, and asks again instead of
 
   const device = await open({}, { fake });
   await keepAndWait(device);
-  await button(device, 'Delete from my account').tap();
+  await button(device, 'Delete from my account and this browser').tap();
   await button(device, 'Yes, delete').tap();
   await until(async () => (await status(device)).startsWith('Your saved progress was deleted'), 'deleted');
   assert.deepEqual(fake.saved('acc-i'), {});
@@ -222,7 +222,7 @@ test('a failed delete deletes nothing on this browser', async () => {
   const id = await answer(page, true);
   await until(async () => fake.saved('acc-j')[id] === 1, 'sent');
   fake.refuse.push({ status: 503, json: { error: 'down' } });
-  await button(page, 'Delete from my account').tap();
+  await button(page, 'Delete from my account and this browser').tap();
   await button(page, 'Yes, delete').tap();
   await until(async () => /Could not delete your saved progress/.test(await status(page)), 'failure shown');
   assert.equal((await counts(page))[id], 1, 'marks are still here');

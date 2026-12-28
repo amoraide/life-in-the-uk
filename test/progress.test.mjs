@@ -18,7 +18,7 @@ test('a progress link carries marks to another browser and keeps the higher coun
   await to.goto(link);
   assert.match(await to.textContent('#incoming-text'), /^This link holds progress on 3 questions, 1 of them known/);
   assert.equal((await saved(to)).marks[one.q], undefined, 'nothing is added before it is agreed');
-  assert.match(await to.textContent('#incoming-text'), /Adding cannot be undone\./);
+  assert.match(await to.textContent('#incoming-text'), /You can undo it for a minute\./);
   await shoot(to, 'progress-link');
   await button(to, 'Add it').tap();
   const { marks, hits } = await saved(to);

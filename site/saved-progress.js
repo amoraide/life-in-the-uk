@@ -1,19 +1,25 @@
 // Optional saved progress for the study page. Nothing goes to the score service until a signed-in person presses
-// "Keep progress with your account". Each account's marks are kept apart from marks that belong to nobody, and from
-// other accounts, in this browser. The study page keeps the marks on screen; this file keeps who they belong to, the
-// saved-copy generation, and the changes that have not been sent yet.
+// "Keep progress with your account". Marks are kept apart per account, and from marks that belong to nobody, in this
+// browser. The study page keeps the marks on screen. This file keeps one record in localStorage: who the marks belong
+// to, the saved-copy generation, what the account's copy is known to hold, and a link hold with its undo. Every tab and
+// every reload reads that record, and each step re-reads it after waiting, so no tab writes back an older copy.
 (() => {
   const SIGN_IN = 'https://auth.amoraide.dev';
   // The score service's public address. It must match the connect-src entry in the page's Content-Security-Policy.
   const SCORE = 'https://scores.amoraide.dev';
   const PRIVACY = 'https://auth.amoraide.dev/privacy';
   const KEY = 'life-uk-sync-1';
+  const LOCK = 'life-uk-sync-1';
   const WAIT = 1500;
+  const RETRY = 30000;
   const HOLD = 60000;
   const BATCH = 100;
   const PATIENCE = 8000;
 
   const isCount = (c) => Number.isInteger(c) && c >= 0 && c <= 5;
+  const plain = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
+  const countsOf = (o) => Object.fromEntries(Object.entries(plain(o)).filter(([id, c]) => typeof id === 'string' && isCount(c)));
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const el = (tag, props = {}, ...kids) => {
     const made = Object.assign(document.createElement(tag), props);
     made.append(...kids);
@@ -30,107 +36,127 @@
     saved: 'Saved to your account.',
     stopped: 'Saving is off on this browser. Your progress stays here and in your account.',
     moved:
-      'Saving stopped, because your saved progress was changed or deleted somewhere else. Your marks here are kept. Press the button to ask again.',
-    account: 'Saving stopped. Sign in again, then press the button to ask again. Your marks here are kept.',
+      'Saving stopped, because your saved progress was changed or deleted somewhere else. Your marks here are kept. Pressing the button adds the marks on this browser to your account again.',
+    account: 'Not saved yet, because the signed-in account changed. Your marks here are kept.',
     deleted: 'Your saved progress was deleted from your account and from this browser.',
+    'deleted-account': 'Your saved progress was deleted from your account. The marks on this browser are kept.',
     'delete-failed':
       'Could not delete your saved progress. Nothing on this browser was deleted. Try again when you are connected.',
     nosave: 'This browser will not keep anything, so saving cannot be turned on.',
   };
 
-  // Reads what is stored, and drops anything that is not the shape this file writes.
+  const blankRecord = () => ({ owner: null, on: false, generation: null, server: {}, parked: {}, holdUntil: 0, undo: null });
+
+  // Reads the record, and drops anything that is not the shape this file writes.
   function load() {
     let value = null;
     try {
       value = JSON.parse(localStorage.getItem(KEY));
     } catch {}
-    const good = value && typeof value === 'object';
-    const owner = good && typeof value.owner === 'string' && value.owner ? value.owner : null;
-    const unsent = good && value.unsent && typeof value.unsent === 'object' && !Array.isArray(value.unsent) ? value.unsent : {};
-    const parked = good && value.parked && typeof value.parked === 'object' && !Array.isArray(value.parked) ? value.parked : {};
+    const v = plain(value);
+    const owner = typeof v.owner === 'string' && v.owner ? v.owner : null;
+    const parked = {};
+    for (const [id, p] of Object.entries(plain(v.parked))) {
+      const x = plain(p);
+      parked[id] = {
+        on: x.on === true,
+        generation: typeof x.generation === 'string' ? x.generation : null,
+        server: countsOf(x.server),
+        counts: countsOf(x.counts),
+      };
+    }
+    const undo = plain(v.undo);
     return {
       owner,
-      on: good && owner !== null && value.on === true,
-      generation: good && typeof value.generation === 'string' ? value.generation : null,
-      unsent: Object.fromEntries(
-        Object.entries(unsent).filter(([id, c]) => typeof id === 'string' && (c === null || isCount(c))),
-      ),
+      on: owner !== null && v.on === true,
+      generation: typeof v.generation === 'string' ? v.generation : null,
+      server: countsOf(v.server),
       parked,
+      holdUntil: Number.isFinite(v.holdUntil) ? v.holdUntil : 0,
+      undo: Number.isFinite(undo.until)
+        ? {
+            until: undo.until,
+            owner: typeof undo.owner === 'string' ? undo.owner : null,
+            counts: countsOf(undo.counts),
+          }
+        : null,
     };
+  }
+
+  let gone = false; // set by forget(): nothing is written again until the page reloads
+  let queue = Promise.resolve();
+
+  // One task at a time: across tabs when the browser has Web Locks, and within this tab when it does not.
+  function exclusive(task) {
+    if (navigator.locks?.request) return navigator.locks.request(LOCK, task);
+    const run = queue.then(task, task);
+    queue = run.catch(() => {});
+    return run;
+  }
+
+  // Writes the record. False when this browser refuses storage, or the progress was deleted from this browser.
+  function write(next) {
+    if (gone) return false;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(next));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  // Changes the record in one step, from what is stored at that moment.
+  function edit(change) {
+    const next = change(load());
+    write(next);
+    return next;
   }
 
   /** Marks counts by question text, and the page's own functions for reading and showing them. */
   function createSavedProgress({ items, readMarks, showMarks, root }) {
     const toQ = new Map(items.map((i) => [i.id, i.q]));
     const toId = new Map(items.map((i) => [i.q, i.id]));
-    let sync = load();
-    let seen = readMarks();
+    const framedHere = window.top !== window;
     let me; // undefined until the sign-in page answers, null for nobody, else {id, username}
     let note = '';
     let focusNote = false;
-    let confirming = false;
-    let busy = false;
-    let holdUntil = 0;
+    let confirming = null; // null, 'both' (account and this browser) or 'account': a delete waiting for its second press
     let timer = 0;
 
-    const blank = () => ({ on: false, generation: null, unsent: {} });
+    const idsNow = () =>
+      Object.fromEntries(
+        Object.entries(readMarks())
+          .filter(([q]) => toId.has(q))
+          .map(([q, c]) => [toId.get(q), c]),
+      );
 
-    function persist() {
-      const text = JSON.stringify(sync);
-      try {
-        if (localStorage.getItem(KEY) !== text) localStorage.setItem(KEY, text);
-        return true;
-      } catch {
-        return false;
+    // What this browser has that the account's copy does not: id to count, or null for a mark to remove.
+    const pending = (s, local = idsNow()) => {
+      const out = {};
+      for (const id of new Set([...Object.keys(local), ...Object.keys(s.server)])) {
+        const want = local[id] ?? null;
+        if ((s.server[id] ?? null) !== want) out[id] = want;
       }
-    }
+      return out;
+    };
 
-    // Shows these counts on the page. They are not changes to send.
-    function show(counts) {
-      seen = { ...counts };
-      showMarks(counts);
-      persist();
-    }
-
-    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-
-    function schedule() {
-      clearTimeout(timer);
-      timer = setTimeout(flush, Math.max(WAIT, holdUntil - Date.now()));
-    }
-
-    // Called by the page after any change to the marks.
-    function changed() {
-      const now = readMarks();
-      let touched = false;
-      for (const q of new Set([...Object.keys(seen), ...Object.keys(now)])) {
-        if ((seen[q] ?? null) === (now[q] ?? null)) continue;
-        if (sync.on && sync.owner) {
-          sync.unsent[toId.get(q)] = now[q] ?? null;
-          touched = true;
-        }
-      }
-      seen = { ...now };
-      persist();
-      if (touched) schedule();
-    }
-
-    async function whoIs() {
-      try {
-        const response = await fetch(`${SIGN_IN}/me`, {
-          credentials: 'include',
-          cache: 'no-store',
-          signal: AbortSignal.timeout(PATIENCE),
-        });
-        if (response.status === 401 || response.status === 403) return null;
-        if (!response.ok) return undefined;
-        const answer = await response.json();
-        if (answer?.signedIn === false) return null;
-        if (answer?.signedIn === true && typeof answer.id === 'string' && answer.id) {
-          return { id: answer.id, username: typeof answer.username === 'string' ? answer.username : null };
-        }
-      } catch {}
-      return undefined;
+    function whoIs() {
+      return fetch(`${SIGN_IN}/me`, {
+        credentials: 'include',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(PATIENCE),
+      })
+        .then(async (response) => {
+          if (response.status === 401 || response.status === 403) return null;
+          if (!response.ok) return undefined;
+          const answer = await response.json();
+          if (answer?.signedIn === false) return null;
+          if (answer?.signedIn === true && typeof answer.id === 'string' && answer.id) {
+            return { id: answer.id, username: typeof answer.username === 'string' ? answer.username : null };
+          }
+          return undefined;
+        })
+        .catch(() => undefined);
     }
 
     async function ticket() {
@@ -169,12 +195,11 @@
       }
     }
 
-    /** The saved marks for the signed-in account, as {generation, counts}; null when they cannot be trusted. */
+    /** The account's saved copy as {generation, ids} (counts by question id); null when it cannot be trusted. */
     async function fetchMarks() {
       const token = await ticket();
       const got = token ? await call('GET', undefined, token) : null;
       const body = got?.json;
-      const counts = {};
       if (
         got?.status !== 200 ||
         !body ||
@@ -187,240 +212,304 @@
         note = 'later';
         return null;
       }
+      const ids = {};
       for (const [id, count] of Object.entries(body.marks)) {
         if (!isCount(count)) {
           note = 'later';
           return null;
         }
-        if (toQ.has(id)) counts[toQ.get(id)] = count;
+        if (toQ.has(id)) ids[id] = count;
       }
-      return { generation: body.generation, counts };
+      return { generation: body.generation, ids };
     }
 
-    const forSend = (counts) => Object.fromEntries(Object.entries(counts).map(([q, c]) => [toId.get(q), c]));
+    // The page's status line, drawn again after every step that changes it.
+    const failed = () => {
+      note = 'later';
+      paint();
+    };
 
-    // Sends what has changed, in batches. Anything refused stops saving or waits, and never sends for another account.
-    async function flush() {
-      if (busy || !sync.on || !me || sync.owner !== me.id || Date.now() < holdUntil || !navigator.onLine) return;
-      if (!Object.keys(sync.unsent).length) return;
-      busy = true;
-      try {
-        const token = await ticket();
-        if (!token) {
-          note = 'later';
-          return;
-        }
-        for (const ids of chunks(Object.keys(sync.unsent))) {
-          const marks = Object.fromEntries(ids.map((id) => [id, sync.unsent[id]]));
-          const got = await call('POST', { account: me.id, generation: sync.generation, marks }, token);
-          if (got.status === 200 && typeof got.json?.generation === 'string') {
-            for (const id of ids) if (sync.unsent[id] === marks[id]) delete sync.unsent[id];
-            sync.generation = got.json.generation;
-            note = 'saved';
-            persist();
-            continue;
-          }
-          if (got.status === 409) {
-            stopSaving(got.json?.error === 'account' ? 'account' : 'moved');
-            return;
-          }
-          note = 'later';
-          return;
-        }
-      } finally {
-        busy = false;
+    function schedule(delay = WAIT) {
+      clearTimeout(timer);
+      timer = setTimeout(() => flush(), delay);
+    }
+
+    // Called by the page after any change to the marks. Changes are not remembered here: they are the difference
+    // between this browser's marks and the account's copy, which the next send works out.
+    function changed() {
+      const s = load();
+      if (me && s.on && s.owner === me.id && Object.keys(pending(s)).length) {
+        if (!navigator.onLine) note = 'later';
+        else if (note === 'saved') note = '';
+        schedule(WAIT);
+      }
+      paint();
+    }
+
+    function flush(retry = true) {
+      return exclusive(() => sendTask(retry)).catch(failed);
+    }
+
+    // Sends what this browser has that the account's copy does not, one batch at a time. Each step reads the record
+    // again, so a stop, a hold, a switch of account or a change in another tab is seen before the next send.
+    async function sendTask(retry) {
+      let s = load();
+      if (!me || !s.on || s.owner !== me.id) return;
+      if (s.holdUntil > Date.now()) return schedule(s.holdUntil - Date.now());
+      if (!Object.keys(pending(s)).length && s.generation !== null) {
+        note = 'saved';
+        return paint();
+      }
+      if (!navigator.onLine) {
+        note = 'later';
         paint();
+        return schedule(RETRY);
       }
-    }
-
-    function* chunks(list) {
-      for (let k = 0; k < list.length; k += BATCH) yield list.slice(k, k + BATCH);
+      const token = await ticket();
+      if (!token) {
+        note = 'later';
+        paint();
+        return schedule(RETRY);
+      }
+      for (;;) {
+        s = load();
+        if (!me || !s.on || s.owner !== me.id) return;
+        const todo = pending(s);
+        const ids = Object.keys(todo).slice(0, BATCH);
+        if (!ids.length && s.generation !== null) {
+          note = 'saved';
+          return paint();
+        }
+        const marks = Object.fromEntries(ids.map((id) => [id, todo[id]]));
+        const got = await call('POST', { account: me.id, generation: s.generation, marks }, token);
+        if (got.status === 200 && typeof got.json?.generation === 'string') {
+          edit((r) => {
+            if (!r.on || r.owner !== me.id) return r;
+            for (const id of ids) {
+              if (marks[id] === null) delete r.server[id];
+              else r.server[id] = marks[id];
+            }
+            r.generation = got.json.generation;
+            return r;
+          });
+          note = 'saved';
+          paint();
+          continue;
+        }
+        if (got.status === 409 && got.json?.error === 'generation') {
+          // Another device changed the copy, or another tab has just sent. Only a change elsewhere stops saving.
+          const now = load();
+          if (now.on && now.owner === me.id && now.generation !== s.generation) continue;
+          return stopSaving('moved');
+        }
+        if (got.status === 409) {
+          // The score service saw another account. Nothing is sent, and the record keeps what it had.
+          note = 'account';
+          paint();
+          if (retry) setTimeout(() => reconcile(false), 0);
+          return;
+        }
+        note = 'later';
+        paint();
+        return schedule(RETRY);
+      }
     }
 
     function stopSaving(reason) {
-      sync = { ...sync, on: false, generation: null, unsent: {} };
+      edit((r) => ({ ...r, on: false, generation: null, server: {}, holdUntil: 0 }));
       note = reason;
-      persist();
       paint();
     }
 
-    // Turns saving on for the signed-in account. It takes the marks on this browser that belong to nobody, and keeps
-    // the higher count where both copies have a question.
-    async function keep() {
-      if (!me || busy || (sync.owner !== null && sync.owner !== me.id)) return;
-      if (!persist()) {
-        note = 'nosave';
-        return;
+    // Brings in changes made on another device, then sends this browser's own.
+    async function syncTask(retry) {
+      const s = load();
+      if (!me || !s.on || s.owner !== me.id) return;
+      const got = await fetchMarks();
+      if (!got) return paint();
+      const r = load();
+      if (!me || !r.on || r.owner !== me.id) return;
+      if (got.generation !== r.generation) return stopSaving('moved');
+      const local = idsNow();
+      const todo = pending(r, local);
+      // What the account's copy holds now: our own unsent marks keep the value the copy had, the rest follow the copy.
+      const server = {};
+      for (const id of new Set([...Object.keys(r.server), ...Object.keys(got.ids)])) {
+        if (id in todo) {
+          if (id in r.server) server[id] = r.server[id];
+        } else if (id in got.ids) server[id] = got.ids[id];
       }
-      busy = true;
-      focusNote = true;
-      try {
-        const got = await fetchMarks();
-        if (!got) return;
-        const local = readMarks();
-        const parked = { ...sync.parked };
-        delete parked[''];
-        if (got.generation === null) {
-          const made = await call('POST', { account: me.id, generation: null, marks: forSend(local) }, await ticket());
-          if (made.status !== 200 || typeof made.json?.generation !== 'string') {
-            note = 'later';
-            return;
-          }
-          sync = { owner: me.id, parked, on: true, generation: made.json.generation, unsent: {} };
-          note = 'saved';
-          persist();
-          return;
-        }
-        const merged = { ...local };
-        for (const q of Object.keys(got.counts)) merged[q] = Math.max(merged[q] ?? -1, got.counts[q]);
-        const unsent = {};
-        for (const q of Object.keys(merged)) {
-          if (merged[q] !== got.counts[q]) unsent[toId.get(q)] = merged[q];
-        }
-        sync = { owner: me.id, parked, on: true, generation: got.generation, unsent };
-        show(merged);
-        note = 'saved';
-        persist();
-      } finally {
-        busy = false;
-        paint();
+      const next = readMarks();
+      for (const id of new Set([...Object.keys(local), ...Object.keys(got.ids)])) {
+        if (id in todo) continue;
+        const q = toQ.get(id);
+        if (got.ids[id] === undefined) delete next[q];
+        else next[q] = got.ids[id];
       }
-      await flush();
-    }
-
-    /** Stops saving here. Both copies stay. */
-    function stopHere() {
-      if (!sync.owner) return;
-      stopSaving('stopped');
+      edit((x) => ({ ...x, server }));
+      if (!same(next, readMarks())) showMarks(next);
       paint();
-    }
-
-    /** Deletes the saved copy. Nothing on this browser changes unless the account's copy is deleted. */
-    async function removeSaved() {
-      if (!me || sync.owner !== me.id || busy) return;
-      busy = true;
-      confirming = false;
-      focusNote = true;
-      try {
-        const token = await ticket();
-        const got = token ? await call('DELETE', { account: me.id }, token) : null;
-        if (got?.status !== 204) {
-          note = 'delete-failed';
-          return;
-        }
-        sync = { ...blank(), owner: null, parked: sync.parked };
-        show({});
-        note = 'deleted';
-      } finally {
-        busy = false;
-        paint();
-      }
-    }
-
-    /** Brings in the saved copy, for changes made on another device. Changes not yet sent keep their values. */
-    async function pull() {
-      if (busy || !sync.on || !me || sync.owner !== me.id) return;
-      busy = true;
-      try {
-        const got = await fetchMarks();
-        if (!got) return;
-        if (got.generation !== sync.generation) {
-          stopSaving('moved');
-          return;
-        }
-        const next = { ...readMarks() };
-        for (const i of items) {
-          if (sync.unsent[i.id] !== undefined) continue;
-          if (got.counts[i.q] === undefined) delete next[i.q];
-          else next[i.q] = got.counts[i.q];
-        }
-        if (!same(next, readMarks())) show(next);
-      } finally {
-        busy = false;
-      }
+      return sendTask(retry);
     }
 
     /** Moves marks when a different account signs in here. The first account's record is set aside, untouched. */
     function switchTo(id) {
-      const own = sync.parked[id];
-      if (!own && sync.owner === null) return;
-      const nobody = sync.parked[''];
-      sync.parked[sync.owner ?? ''] = { on: sync.on, generation: sync.generation, unsent: sync.unsent, counts: readMarks() };
+      const s = load();
+      const own = s.parked[id];
+      if (!own && s.owner === null) return;
+      const parked = {
+        ...s.parked,
+        [s.owner ?? '']: { on: s.on, generation: s.generation, server: s.server, counts: readMarks() },
+      };
       if (own) {
-        delete sync.parked[id];
-        sync = {
-          owner: id,
-          parked: sync.parked,
-          on: own.on === true,
-          generation: own.generation ?? null,
-          unsent: own.unsent ?? {},
-        };
-        show(own.counts ?? {});
+        delete parked[id];
+        write({ owner: id, parked, on: own.on, generation: own.generation, server: own.server, holdUntil: 0, undo: null });
+        showMarks(own.counts, { fresh: true });
       } else {
-        delete sync.parked[''];
-        sync = { owner: null, parked: sync.parked, ...blank() };
-        show(nobody?.counts ?? {});
+        const nobody = parked[''];
+        delete parked[''];
+        write({ ...blankRecord(), parked });
+        showMarks(nobody?.counts ?? {}, { fresh: true });
       }
-      persist();
     }
 
-    async function reconcile() {
+    async function reconcile(retry = true) {
       const found = await whoIs();
-      if (found === undefined) {
-        paint();
+      if (found === undefined) return paint();
+      me = found;
+      if (me && me.id !== load().owner) switchTo(me.id);
+      paint();
+      if (me && load().on) await exclusive(() => syncTask(retry)).catch(failed);
+    }
+
+    // Turns saving on for the signed-in account. It takes the marks on this browser, and keeps the higher count where
+    // the account's copy and this browser both have a question.
+    function keep() {
+      if (!me) return;
+      if (!write(load())) {
+        note = 'nosave';
+        return paint();
+      }
+      exclusive(() => keepTask()).catch(failed);
+    }
+
+    async function keepTask() {
+      const got = await fetchMarks();
+      if (!got) return paint();
+      const r = load();
+      if (!me || (r.owner !== null && r.owner !== me.id)) return paint();
+      const local = readMarks();
+      const merged = { ...local };
+      for (const [id, count] of Object.entries(got.ids)) {
+        const q = toQ.get(id);
+        merged[q] = Math.max(merged[q] ?? -1, count);
+      }
+      edit((x) => ({
+        ...x,
+        owner: me.id,
+        on: true,
+        generation: got.generation,
+        server: got.generation === null ? {} : got.ids,
+      }));
+      if (!same(merged, local)) showMarks(merged);
+      await sendTask(true);
+    }
+
+    function stopHere() {
+      if (!me || load().owner !== me.id) return;
+      stopSaving('stopped');
+    }
+
+    // Deletes the account's copy. 'both' also clears this browser's marks; 'account' keeps them, and stops saving.
+    async function removeTask(scope) {
+      if (!me) return;
+      const token = await ticket();
+      const got = token ? await call('DELETE', { account: me.id }, token) : null;
+      if (got?.status !== 204) {
+        note = 'delete-failed';
         return;
       }
-      me = found;
-      if (me && me.id !== sync.owner) switchTo(me.id);
-      paint();
-      if (me && sync.on) {
-        await pull();
-        await flush();
+      const owned = load().owner === me.id;
+      if (scope === 'both' && owned) {
+        edit((r) => ({ ...blankRecord(), parked: r.parked }));
+        showMarks({}, { fresh: true });
+        note = 'deleted';
+        return;
       }
+      if (owned) edit((r) => ({ ...r, on: false, generation: null, server: {}, holdUntil: 0 }));
+      note = 'deleted-account';
     }
 
-    // A progress link is held for a minute, so it can be undone before it is sent.
-    const checkpoint = () => ({ counts: readMarks(), unsent: { ...sync.unsent } });
-    function restore(before) {
-      holdUntil = 0;
-      sync.unsent = before.unsent;
-      show(before.counts);
-      persist();
+    function removeSaved(scope) {
+      if (!me) return;
+      confirming = null;
+      focusNote = true;
+      exclusive(() => removeTask(scope))
+        .catch(failed)
+        .finally(paint);
+    }
+
+    // A progress link is held for a minute before anything is sent, so it can be undone. The hold and the undo are
+    // in the record, so every tab and every reload sees them.
+    const checkpoint = () => ({ owner: load().owner, counts: readMarks() });
+
+    function hold(before) {
+      const until = Date.now() + HOLD;
+      edit((r) => ({ ...r, holdUntil: until, undo: { until, owner: before.owner, counts: before.counts } }));
+      schedule(WAIT);
+      return until;
+    }
+
+    function pendingUndo() {
+      const r = load();
+      return r.undo && r.undo.until > Date.now() && r.undo.owner === r.owner ? r.undo : null;
+    }
+
+    function restore() {
+      const r = load();
+      const u = r.undo;
+      if (!u || u.until <= Date.now() || u.owner !== r.owner) return false;
+      edit((x) => ({ ...x, undo: null, holdUntil: 0 }));
+      showMarks(u.counts);
       paint();
+      return true;
     }
-    function hold() {
-      holdUntil = Date.now() + HOLD;
-      schedule();
-    }
+
+    const keeping = () => load().on;
 
     function paint(focusSelector) {
-      if (me === undefined) {
-        root.replaceChildren();
-        return;
-      }
-      const mine = me !== null && sync.owner === me.id;
-      const keeping = Boolean(sync.owner && sync.on);
+      if (framedHere || me === undefined) return root.replaceChildren();
+      const s = load();
+      const mine = me !== null && s.owner === me.id;
+      if (confirming === 'both' && !(mine && s.on)) confirming = null;
+      if (confirming === 'account' && mine && s.on) confirming = null;
+      if (me === null) confirming = null;
+      const keepingHere = s.on && s.owner !== null;
       const nodes = [];
-      if (me !== null || keeping) nodes.push(el('h3', { textContent: 'Your account (optional)' }));
+      if (me !== null || keepingHere) nodes.push(el('h3', { textContent: 'Your account (optional)' }));
       nodes.push(el('p', { role: 'status', tabIndex: -1, textContent: NOTES[note] ?? '' }));
+      const confirmation = (scope) => [
+        el('p', {
+          textContent:
+            scope === 'both'
+              ? 'This deletes your saved progress from your account and from this browser. It cannot be undone.'
+              : 'This deletes your saved progress from your account. The marks on this browser stay here. It cannot be undone.',
+        }),
+        el('div', { className: 'row' }, button('Yes, delete', 'delete', 'main'), button('Keep it', 'cancel')),
+      ];
       if (me === null) {
-        if (keeping) {
+        if (keepingHere) {
           nodes.push(
             el('p', {
-              textContent: 'You are signed out. Your progress stays on this browser until you sign in to this account.',
+              textContent:
+                'You are signed out. Answers you give now stay on this browser and are not sent until you sign in again.',
             }),
           );
         }
-      } else if (mine && sync.on) {
+      } else if (mine && s.on) {
         nodes.push(el('p', { textContent: 'Your marks follow you to other browsers.' }));
-        if (confirming) {
-          nodes.push(
-            el('p', {
-              textContent: 'This deletes your saved progress from your account and from this browser. It cannot be undone.',
-            }),
-            el('div', { className: 'row' }, button('Yes, delete', 'delete', 'main'), button('Keep it', 'cancel')),
-          );
-        } else {
+        if (confirming) nodes.push(...confirmation(confirming));
+        else
           nodes.push(
             el('p', {
               className: 'soft',
@@ -430,13 +519,17 @@
               'div',
               { className: 'row' },
               button('Stop saving on this browser', 'stop'),
-              button('Delete from my account', 'ask'),
+              button('Delete from my account and this browser', 'ask-both'),
             ),
           );
-        }
+      } else if (confirming) {
+        nodes.push(...confirmation(confirming));
       } else {
         nodes.push(
-          el('p', { textContent: 'Optional. Keep your progress with your account, so it follows you to other browsers.' }),
+          el('p', {
+            textContent:
+              'Keep your progress with your account, so it follows you to other browsers. This also adds the marks already on this browser.',
+          }),
           el(
             'p',
             { className: 'soft' },
@@ -445,6 +538,8 @@
             '.',
           ),
           el('div', { className: 'row' }, button('Keep progress with your account', 'keep', 'main')),
+          el('p', { className: 'soft', textContent: 'Deleting from your account keeps the marks on this browser.' }),
+          el('div', { className: 'row' }, button('Delete from my account', 'ask-account')),
         );
       }
       root.replaceChildren(...nodes);
@@ -460,28 +555,46 @@
       const act = made.dataset.act;
       if (act === 'keep') keep();
       else if (act === 'stop') stopHere();
-      else if (act === 'ask') {
-        confirming = true;
+      else if (act === 'ask-both' || act === 'ask-account') {
+        confirming = act === 'ask-both' ? 'both' : 'account';
         paint('[data-act=delete]');
       } else if (act === 'cancel') {
-        confirming = false;
+        confirming = null;
         focusNote = true;
         paint();
-      } else if (act === 'delete') removeSaved();
+      } else if (act === 'delete') removeSaved(confirming ?? 'account');
     });
+
+    // Another tab changed the record: draw it again, and send anything this tab can.
+    function refresh() {
+      paint();
+      if (me) schedule(WAIT);
+    }
 
     async function start() {
       paint();
-      addEventListener('online', reconcile);
+      addEventListener('online', () => reconcile());
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) reconcile();
+      });
+      addEventListener('storage', (e) => {
+        if (e.key === KEY) refresh();
       });
       await reconcile();
     }
 
-    return { start, changed, checkpoint, restore, hold, reconcile };
+    return { start, changed, checkpoint, hold, pendingUndo, restore, keeping, reconcile };
+  }
+
+  // Forgets this browser's record. Nothing is written by this page afterwards.
+  function forget() {
+    gone = true;
+    try {
+      localStorage.removeItem(KEY);
+    } catch {}
   }
 
   globalThis.createSavedProgress = createSavedProgress;
   globalThis.SAVED_PROGRESS_KEY = KEY;
+  globalThis.forgetSavedProgress = forget;
 })();

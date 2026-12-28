@@ -6,13 +6,15 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
 import { after } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { chromium, webkit } from 'playwright';
 import { SCORE, SIGN_IN } from './fake-service.mjs';
 
 const BASE = '/life-in-the-uk/';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
 const SHARED = ['/design-system.css', '/theme.js', '/account.js', '/favicon.svg'];
-const { SITE_FILES, BROWSER = 'chrome', SHOTS } = process.env;
+const { SITE_FILES, SITE_DIR, BROWSER = 'chrome', SHOTS } = process.env;
+const SITE = SITE_DIR ?? fileURLToPath(new URL('../site/', import.meta.url));
 
 const shared = new Map(
   await Promise.all(
@@ -32,7 +34,7 @@ const server = createServer((request, response) => {
   if (path.startsWith(BASE)) {
     name = path.slice(BASE.length) || 'index.html';
     if (['index.html', 'study.css', 'study.js', 'saved-progress.js', 'data.js'].includes(name)) {
-      body = readFileSync(new URL(`../site/${name}`, import.meta.url));
+      body = readFileSync(join(SITE, name));
     }
   }
   response.writeHead(body ? 200 : 404, { 'content-type': TYPES[extname(name)] ?? 'text/plain' });

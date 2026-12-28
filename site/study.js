@@ -72,7 +72,9 @@
     }
     return out;
   };
-  const showCounts = (c) => {
+  // Shows counts from the saved progress. `fresh` is for another person's marks on this browser: the last person's
+  // round, answers and search history go too.
+  const showCounts = (c, { fresh = false } = {}) => {
     for (const i of all) {
       const n = c[i.q];
       if (n == null) {
@@ -83,7 +85,17 @@
         state.hits[i.q] = n;
       }
     }
+    if (fresh) {
+      state.round = null;
+      state.ask = {};
+      state.recent = [];
+      state.shownWrong = {};
+      state.back = null;
+      state.card = null;
+      pick();
+    }
     state.last = null;
+    save();
     draw();
   };
   const shown = { learn: false, round: false };
@@ -523,9 +535,21 @@ ${
   });
   saved.start();
   draw();
-  // Another tab changed the saved marks or the account: reload, so this tab cannot write back old values.
+  // Another tab changed the marks: reload, so this tab cannot write back old values. A change to the saved-progress
+  // record alone is drawn again by saved-progress.js. A page restored from the back-forward cache is reloaded.
+  const marksOf = (text) => {
+    try {
+      const v = JSON.parse(text);
+      return JSON.stringify([v?.marks, v?.hits]);
+    } catch {
+      return null;
+    }
+  };
   addEventListener('storage', (e) => {
-    if (e.key === storeName || e.key === globalThis.SAVED_PROGRESS_KEY) location.reload();
+    if (e.key === storeName && marksOf(e.newValue) !== JSON.stringify([state.marks, state.hits])) location.reload();
+  });
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) location.reload();
   });
 
   // A progress link carries the marks to another browser. It holds, for each question seen, its id and how many right
@@ -559,7 +583,7 @@ ${
     incoming = readLink(location.hash);
     const known = incoming ? [...incoming.values()].filter((count) => count === NEEDED).length : 0;
     $('incoming-text').textContent = incoming?.size
-      ? `This link holds progress on ${incoming.size} question${incoming.size === 1 ? '' : 's'}, ${known} of them known. Add it to what is saved in this browser? Where both have a question, the higher count stays. Adding cannot be undone.`
+      ? `This link holds progress on ${incoming.size} question${incoming.size === 1 ? '' : 's'}, ${known} of them known. Add it to the progress on this browser? Where both have a question, the higher count stays. You can undo it for a minute.`
       : 'This progress link is damaged or incomplete, so nothing was added. Copy the whole link and try again.';
     $('incoming-add').hidden = !incoming?.size;
     $('incoming-no').textContent = incoming?.size ? 'No, leave it' : 'Close';
@@ -572,9 +596,23 @@ ${
     $('incoming').hidden = true;
   }
   $('incoming-no').addEventListener('click', closeLink);
-  let beforeLink = null;
+  // The box that offers to undo a link. Its time limit is kept in the saved-progress record, so a reload shows it again.
+  let addedTimer = 0;
+  function showAdded(until) {
+    $('added-text').textContent = saved.keeping()
+      ? 'Progress from the link is added to this browser. It is not sent to your account for a minute.'
+      : 'Progress from the link is added to this browser.';
+    $('added').hidden = false;
+    clearTimeout(addedTimer);
+    addedTimer = setTimeout(
+      () => {
+        $('added').hidden = true;
+      },
+      Math.max(0, until - Date.now()),
+    );
+  }
   $('incoming-add').addEventListener('click', () => {
-    beforeLink = saved.checkpoint();
+    const before = saved.checkpoint();
     for (const [q, count] of incoming) {
       if (!state.marks[q] || count > hits(q)) setMark(q, count === NEEDED ? 'yes' : 'no', count);
     }
@@ -582,21 +620,18 @@ ${
     closeLink();
     draw();
     // Held for a minute before anything is sent, so this can be undone.
-    saved.hold();
-    $('added').hidden = false;
-    setTimeout(() => {
-      $('added').hidden = true;
-      beforeLink = null;
-    }, 60000);
+    showAdded(saved.hold(before));
     $('added-undo').focus();
   });
   $('added-undo').addEventListener('click', () => {
-    if (beforeLink) saved.restore(beforeLink);
-    beforeLink = null;
+    clearTimeout(addedTimer);
+    saved.restore();
     $('added').hidden = true;
     draw();
     $('progress').focus();
   });
+  const undoing = saved.pendingUndo();
+  if (undoing) showAdded(undoing.until);
   addEventListener('hashchange', offerLink);
 
   $('make-link').addEventListener('click', async () => {
@@ -631,9 +666,10 @@ ${
       askAgain(true);
       return;
     }
+    // Nothing in this page writes again once the record is forgotten, so no send can bring the marks back.
+    globalThis.forgetSavedProgress();
     try {
       localStorage.removeItem(storeName);
-      localStorage.removeItem(globalThis.SAVED_PROGRESS_KEY);
     } catch {}
     location.reload();
   });

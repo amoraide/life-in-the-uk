@@ -76,7 +76,7 @@ for (const [label, prepare, width] of cases) {
     await scrollTo();
     await shoot(page, `panel-${tag}-saved-on`);
 
-    await button(page, 'Delete from my account').tap();
+    await button(page, 'Delete from my account and this browser').tap();
     assert.deepEqual(await panelProblems(page), [], 'delete confirmation');
     await scrollTo();
     await shoot(page, `panel-${tag}-delete-confirm`);
