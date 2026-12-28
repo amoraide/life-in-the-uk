@@ -1,38 +1,35 @@
 # life-in-the-uk
 
-An unofficial study page for the Life in the UK Test, at https://amoraide.dev/life-in-the-uk/. It has a story to read,
-multiple choice, flashcards and 24-question rounds. It is a static page. Progress stays in the visitor's browser. A signed-in visitor can choose to keep it with their account
-too; until they press that button, nothing is sent to the study progress service.
+**The study page has moved to https://lituk.amoraide.dev/.**
+
+This repo now publishes only a small page at the old address, https://amoraide.dev/life-in-the-uk/, which sends
+visitors to the new one. The study page's code and content are in this repo's history, up to commit `f662d3c`.
+
+## What the old address does
+
+- It reads the marks this browser kept for the old address and opens the new page with them after `#`, which is never
+  sent to a server. The new page asks before adding them. The old marks are not changed or deleted.
+- A progress link made for the old address still works. If this browser also has marks of its own, both go in one link,
+  and the higher count of each question stays.
+- The same marks are offered three times. After that a visit goes to the plain address. The count is kept in
+  `localStorage` as `life-uk-moved-1`; removing it brings the offer back.
+- Without marks, or if they cannot be read, it goes to the plain address. Without JavaScript there is a plain link.
+
+It must stay a page. A redirect made by the server would stop the script, and the marks would not be carried over.
+Keep it published for at least a year from the move.
 
 ## Folders
 
-- `content`: the questions, the story that explains them, and the options for multiple choice.
-- `tools`: `build.py` checks the content and writes `site/data.js`. `guessability.py` looks for options that give the answer away.
-- `site`: what gets published. `data.js` is generated, so change `content` and build again. `saved-progress.js` is the
-  optional saved progress: it asks sign-in who is signed in (`/me`) on every load, and asks for a ticket (`/ticket`) and calls the study progress
-  service (`/study/marks`) only once a signed-in visitor has pressed "Keep progress with your account". Its design is in `~/docs/life-in-the-uk/optional-sync-plan.md`.
-- `test`: tests of the build, and of the page in a real browser.
-
-The colors, settings and account link come from the main site while the page loads (`/design-system.css`, `/theme.js`,
-`/account.js`), so a change there reaches this page without publishing it again.
-
-The menu and footer links are built into `site/index.html`. Once the page has loaded, `site/load-bar.js` asks the main site
-for `/shared/bar.js`, which replaces them if they have changed. If that file is missing, broken or slow, the built-in links
-stay. The tests use a stand-in for it. `BAR_FILE=path` tests the real one too.
+- `site`: what gets published.
+- `test`: tests of the script and of the page in a real browser. `fixtures` holds every question with its id, and the
+  study page's script as it was, to check that it reads the links.
 
 ## Commands
 
     npm ci --ignore-scripts
-    npm run build
     npm run lint
     npm test
 
-The browser tests use Chrome and get the shared files from the live site. `SITE_FILES=folder` takes them from a copy of the
-main site instead, `BROWSER=webkit` uses Safari's engine, and `SHOTS=folder` saves pictures.
-
-The chapter and topic pickers show each chapter's `short:` name, because a longer one is cut off on a phone.
-
-To change a question: edit `content/questions.txt`. Its id comes from its wording, so the build names every place that
-still has the old id. `python3 tools/build.py ids "Topic name"` lists the ids.
+The browser tests use Chrome. `BROWSER=webkit` uses Safari's engine, and `SHOTS=folder` saves pictures.
 
 A push to `main` publishes the `site` folder once every check passes.

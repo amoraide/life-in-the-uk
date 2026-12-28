@@ -23,8 +23,6 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
-      # The published data must match the questions and story it is made from.
-      - run: python3 tools/build.py --check
       - run: npm run lint
       - run: npm test
       # Only what is committed gets published: fail if a test tool wrote into the site.
