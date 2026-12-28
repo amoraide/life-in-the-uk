@@ -273,7 +273,8 @@
     // again, so a stop, a hold, a switch of account or a change in another tab is seen before the next send.
     async function sendTask(retry) {
       let s = load();
-      if (!me || !s.on || s.owner !== me.id) return;
+      // A record that is on without a generation sends nothing: only the turn-on, which makes the copy, may do that.
+      if (!me || !s.on || s.owner !== me.id || s.generation === null) return;
       // The account this send is for. If another account signs in while it waits, its results are not written for that one.
       const who = me.id;
       const shown = (text) => {
@@ -294,7 +295,7 @@
       for (;;) {
         // Read again before every batch: a link held while this loop was sending must not go out with it.
         s = load();
-        if (!me || me.id !== who || !s.on || s.owner !== who) return;
+        if (!me || me.id !== who || !s.on || s.owner !== who || s.generation === null) return;
         if (s.holdUntil > Date.now()) return schedule(s.holdUntil - Date.now());
         const todo = pending(s);
         const ids = Object.keys(todo).slice(0, BATCH);
@@ -443,10 +444,24 @@
     };
 
     async function keepTask(who) {
-      const got = await fetchMarks('keep-later');
+      let got = await fetchMarks('keep-later');
       if (!got) return paint();
       const r = load();
       if (!me || me.id !== who || (r.owner !== null && r.owner !== who)) return paint();
+      if (got.generation === null) {
+        // Nothing is saved for this account yet. An empty copy is made first, and saving is turned on only once it
+        // exists. The marks on this browser follow in sendTask, so a link's hold still applies to them.
+        const token = await ticket();
+        const made = token ? await call('POST', { account: who, generation: null, marks: {} }, token) : null;
+        if (made?.status !== 200 || typeof made.json?.generation !== 'string') {
+          note = 'keep-later';
+          return paint();
+        }
+        // Checked again: the account may have changed while the copy was made.
+        const now = load();
+        if (!me || me.id !== who || (now.owner !== null && now.owner !== who)) return paint();
+        got = { generation: made.json.generation, ids: {} };
+      }
       const local = readMarks();
       const merged = { ...local };
       for (const [id, count] of Object.entries(got.ids)) {

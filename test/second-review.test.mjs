@@ -758,3 +758,166 @@ test('a keep waiting for the sign-in ticket does not turn saving on for someone 
   assert.notEqual((await record(page)).on, true, 'saving was turned on for the second account');
   await page.close();
 });
+
+// Makes the first request that creates a copy (an empty upload with no generation) fail with 503, or lose its reply
+// after the server has made the copy ('lost').
+function creation(fake, how) {
+  const real = fake.handle.bind(fake);
+  const seen = { creates: 0 };
+  fake.handle = async (route, origin) => {
+    const request = route.request();
+    const body = request.method() === 'POST' && request.url().startsWith(SCORE) ? JSON.parse(request.postData() ?? '{}') : null;
+    if (body?.generation === null && !seen.done) {
+      seen.done = true;
+      const cors = { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true', vary: 'Origin' };
+      if (how === 'lost') {
+        // The server makes the copy, then its reply is lost: the browser only sees a 503 from its side.
+        await real({ request: () => request, fulfill: () => {}, abort: () => {} }, origin);
+      } else {
+        fake.calls.push({
+          host: 'score',
+          method: 'POST',
+          path: new URL(request.url()).pathname,
+          body: request.postData() ?? null,
+        });
+      }
+      return route.fulfill({ status: 503, headers: { ...cors, 'content-type': 'application/json' }, json: { error: 'down' } });
+    }
+    return real(route, origin);
+  };
+  return seen;
+}
+const creates = (fake) =>
+  fake.scoreCalls().filter((call) => call.method === 'POST' && JSON.parse(call.body ?? '{}').generation === null);
+
+test('a turn-on whose copy cannot be made stays off, keeps the marks here, and says to try again', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-x');
+  const page = await open({}, { fake });
+  await learn(page);
+  const id = await answer(page, true);
+  creation(fake, '503');
+  await button(page, KEEP).tap();
+  await until(async () => (await status(page)) === 'Not saved yet. Try again when you are connected.', 'the try-again line');
+  assert.equal((await record(page)).on, false, 'saving was turned on without a copy');
+  assert.equal(fake.account('acc-x').generation, null, 'a copy was made');
+  assert.ok((await counts(page))[id] !== undefined, 'the mark on this browser was lost');
+  await page.close();
+});
+
+test('a copy made for one browser is not remade by another browser after it is deleted', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-y');
+  const x = await open({}, { fake });
+  await learn(x);
+  await answer(x, true);
+  creation(fake, '503');
+  await button(x, KEEP).tap();
+  await until(async () => (await status(x)) === 'Not saved yet. Try again when you are connected.', 'browser X failed');
+  // Browser Y turns saving on, then deletes the account's copy.
+  const y = await open({}, { fake });
+  await keepAndWait(y);
+  await button(y, 'Delete from my account and this browser').tap();
+  await button(y, 'Yes, delete').tap();
+  await until(() => fake.account('acc-y').generation === null, 'the copy was deleted');
+  // Browser X wakes, and reloads: it must not make a copy on its own.
+  await wake(x);
+  await x.reload();
+  await sleep(2500);
+  assert.equal(fake.account('acc-y').generation, null, 'browser X made a copy without the button being pressed again');
+  assert.equal(creates(fake).length, 2, 'only the copy Y made, and the failed one, were requested');
+  assert.equal((await record(x)).on, false, 'saving came back on in browser X');
+  await x.close();
+  await y.close();
+});
+
+test('a lost reply to the copy request does not make a second copy when the button is pressed again', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-l');
+  const page = await open({}, { fake });
+  await learn(page);
+  const id = await answer(page, true);
+  creation(fake, 'lost');
+  await button(page, KEEP).tap();
+  await until(async () => (await status(page)) === 'Not saved yet. Try again when you are connected.', 'the try-again line');
+  const copy = fake.account('acc-l').generation;
+  assert.notEqual(copy, null, 'the server made no copy');
+  assert.equal((await record(page)).on, false, 'saving was turned on after a lost reply');
+  await keepAndWait(page);
+  assert.equal(fake.account('acc-l').generation, copy, 'a second copy replaced the first');
+  assert.equal(creates(fake).length, 1, 'the copy was requested twice');
+  await until(async () => fake.saved('acc-l')[id] === (await counts(page))[id], 'the mark reached the account');
+  await page.close();
+});
+
+test('a visitor with no marks yet gets a copy when saving is turned on', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-n');
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  assert.notEqual(fake.account('acc-n').generation, null, 'no copy was made');
+  assert.equal((await record(page)).on, true, 'saving is not on');
+  await page.close();
+});
+
+test('a record that is on without a copy uploads nothing by itself', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-r');
+  const page = await open({}, { fake });
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'life-uk-sync-1',
+      JSON.stringify({ owner: 'acc-r', on: true, generation: null, server: {}, parked: {}, holdUntil: 0, undo: null }),
+    ),
+  );
+  await page.reload();
+  await learn(page);
+  await answer(page, true);
+  await sleep(2500);
+  assert.equal(creates(fake).length, 0, 'the record uploaded a copy by itself');
+  assert.equal(fake.account('acc-r').generation, null, 'a copy exists');
+  await page.close();
+});
+
+test('a turn-on with a progress link held sends no link marks while the hold lasts', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-h');
+  const page = await open({}, { fake });
+  await addLink(page, two.id, 4);
+  await button(page, KEEP).tap();
+  await until(async () => (await record(page))?.on === true, 'saving is on');
+  await sleep(2500);
+  assert.notEqual(fake.account('acc-h').generation, null, 'no copy was made');
+  assert.equal(fake.saved('acc-h')[two.id], undefined, 'the held link mark was sent');
+  assert.deepEqual(
+    creates(fake).map((call) => JSON.parse(call.body).marks),
+    [{}],
+    'the copy was not made empty',
+  );
+  await page.close();
+});
+
+test('a turn-on waiting for its copy does not turn saving on for someone who signs in after it', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-a');
+  const page = await open({}, { fake });
+  await learn(page);
+  await answer(page, true);
+  const hold = gate(
+    fake,
+    (request) =>
+      request.method() === 'POST' &&
+      request.url().startsWith(SCORE) &&
+      JSON.parse(request.postData() ?? '{}').generation === null,
+  );
+  await button(page, KEEP).tap();
+  await until(() => hold.seen.held, 'the copy is being made');
+  fake.signIn('acc-b');
+  await wake(page);
+  await sleep(300);
+  hold.release();
+  await sleep(2000);
+  assert.deepEqual(fake.saved('acc-b'), {}, 'the second account received marks from this device');
+  assert.notEqual((await record(page)).on, true, 'saving was turned on for the second account');
+  await page.close();
+});
