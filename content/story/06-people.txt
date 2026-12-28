@@ -1,5 +1,5 @@
 # The people of the UK
-short: People
+short: People and faith
 topic: People, places and religion
 when: The four nations today
 

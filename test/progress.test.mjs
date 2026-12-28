@@ -18,7 +18,7 @@ test('a progress link carries marks to another browser and keeps the higher coun
   await to.goto(link);
   assert.match(await to.textContent('#incoming-text'), /^This link holds progress on 3 questions, 1 of them known/);
   assert.equal((await saved(to)).marks[one.q], undefined, 'nothing is added before it is agreed');
-  assert.match(await to.textContent('#incoming-text'), /Adding cannot be undone\./);
+  assert.match(await to.textContent('#incoming-text'), /You can undo it for a minute\./);
   await shoot(to, 'progress-link');
   await button(to, 'Add it').tap();
   const { marks, hits } = await saved(to);
@@ -66,11 +66,11 @@ test('a full link stays short enough to send', async () => {
 test('deleting progress takes two taps', async () => {
   const p = await open();
   await keep(p, { marks: { [one.q]: 'yes' }, hits: { [one.q]: 5 } });
-  await button(p, 'Delete my progress').tap();
+  await button(p, 'Delete from this browser').tap();
   await p.locator('#make-link').focus();
-  assert.equal(await p.textContent('#reset'), 'Delete my progress', 'the first tap is forgotten');
+  assert.equal(await p.textContent('#reset'), 'Delete from this browser', 'the first tap is forgotten');
   assert.equal(await progress(p), '1 of 477 known, 0 still learning');
   await p.locator('#reset').tap();
-  await Promise.all([p.waitForEvent('load'), button(p, 'Tap again to delete it all').tap()]);
+  await Promise.all([p.waitForEvent('load'), button(p, 'Tap again to delete from this browser').tap()]);
   assert.equal(await progress(p), '0 of 477 known, 0 still learning');
 });

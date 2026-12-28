@@ -98,9 +98,17 @@
 }
 
 /* Less padding, so a name still fits at 320px with extra large text and a wide font. */
-.study :is(#chapter, #topic) {
+.study :is(#chapter, #topic, #show) {
   padding-right: 36px;
   padding-left: 0.6rem;
+}
+
+/* These pickers sit inside a card, so the smallest screens leave them less room. The arrow takes the last 28px. */
+@media (max-width: 352px) {
+  .study :is(#show, #topic) {
+    padding-right: 30px;
+    padding-left: 0.4rem;
+  }
 }
 
 .study .pickers {
@@ -161,6 +169,29 @@
 
 .study .row .grow {
   flex: 1 1 9.5rem;
+}
+
+/* The account section under the progress controls: its own heading, a rule above it, and no extra space inside. */
+.study .saved {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.study .saved h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.study .saved p,
+.study .saved .row {
+  margin: 0;
+}
+
+.study .saved [role="status"]:empty {
+  display: none;
 }
 
 /* The card with a question */

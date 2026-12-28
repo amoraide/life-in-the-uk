@@ -1,5 +1,5 @@
 # Music, theatre, art and books
-short: Arts
+short: Arts and culture
 topic: Arts and culture
 when: Anglo-Saxon times to today
 

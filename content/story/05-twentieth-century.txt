@@ -1,5 +1,5 @@
 # Two world wars, the welfare state and modern Britain
-short: Since 1901
+short: Modern Britain
 topic: The 20th century and after
 when: 1901 to today
 

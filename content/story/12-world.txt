@@ -1,5 +1,5 @@
 # The UK and the world
-short: World
+short: UK in the world
 topic: The UK and the world
 when: Four international groups
 
