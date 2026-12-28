@@ -65,8 +65,8 @@ const stuckLocks = () => {
   Object.defineProperty(navigator, 'locks', {
     configurable: true,
     value: {
-      request: (_name, _options) =>
-        new Promise((_resolve, _reject) => {
+      request: (_name, options) =>
+        new Promise((_resolve, reject) => {
           if (typeof options === 'function') return;
           options.signal?.addEventListener('abort', () =>
             reject(new DOMException('The lock request was aborted.', 'AbortError')),
