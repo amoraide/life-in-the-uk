@@ -69,7 +69,10 @@
     try {
       localStorage.setItem(storeName, JSON.stringify(state));
     } catch {
+      // Not stored, so nothing unrecorded is sent: saving is turned off here.
       $('blocked').hidden = false;
+      saved?.storageFailed();
+      return;
     }
     saved?.changed();
   };
@@ -104,6 +107,8 @@
       state.card = null;
       state.find = '';
       $('find').value = '';
+      $('link').value = '';
+      $('link-box').hidden = true;
       pick();
     }
     state.last = null;

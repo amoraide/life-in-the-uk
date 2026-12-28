@@ -9,8 +9,8 @@ too; until they press that button, nothing is sent to the score service.
 - `content`: the questions, the story that explains them, and the options for multiple choice.
 - `tools`: `build.py` checks the content and writes `site/data.js`. `guessability.py` looks for options that give the answer away.
 - `site`: what gets published. `data.js` is generated, so change `content` and build again. `saved-progress.js` is the
-  optional saved progress: it talks to sign-in (`/me`, `/ticket`) and the score service (`/study/marks`) only after a
-  signed-in visitor presses "Keep progress with your account". Its design is in `~/docs/life-in-the-uk/optional-sync-plan.md`.
+  optional saved progress: it asks sign-in who is signed in (`/me`) on every load, and asks for a ticket (`/ticket`) and calls the score
+  service (`/study/marks`) only once a signed-in visitor has pressed "Keep progress with your account". Its design is in `~/docs/life-in-the-uk/optional-sync-plan.md`.
 - `test`: tests of the build, and of the page in a real browser.
 
 The bar, colors and settings come from the main site while the page loads (`/design-system.css`, `/theme.js`,

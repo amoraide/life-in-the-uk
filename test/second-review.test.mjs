@@ -347,17 +347,39 @@ test('the account delete confirmation is not shown under "Saving is off"', async
   await page.close();
 });
 
-test('"Not saved yet" is followed by "Your marks follow you to other browsers."', async () => {
+const addLink = async (page, id, count) => {
+  await page.evaluate((hash) => {
+    location.hash = hash;
+  }, `#progress=${id}${count}`);
+  await button(page, 'Add it').tap();
+};
+
+test('"Not saved yet" says the marks are kept on this browser', async () => {
   const fake = new Fake();
   fake.signIn('acc-w');
-  const page = await open({}, { fake, prepare: (context) => context.addInitScript(stuckLocks) });
-  await button(page, KEEP).tap();
-  await until(async () => (await status(page)).startsWith('Not saved yet'), 'the wait ends', 200);
-  assert.equal(await status(page), 'Not saved yet. Your marks follow you to other browsers.');
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  // The next score answer is the send of this mark; it is refused, so the page shows the note with saving on.
+  fake.refuse.push({ status: 503, json: { error: 'down' } });
+  await learn(page);
+  await answer(page, true);
+  await until(async () => (await status(page)).startsWith('Not saved yet'), 'the send fails');
+  assert.equal(await status(page), 'Not saved yet. Your marks are kept on this browser.');
   await page.close();
 });
 
-test('the account delete confirmation under "Saving is off" starts with "Saving is off."', async () => {
+test('a keep that cannot reach the account says "Try again when you are connected."', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-kl');
+  const page = await open({}, { fake });
+  fake.refuse.push({ status: 503, json: { error: 'down' } });
+  await button(page, KEEP).tap();
+  await until(async () => (await status(page)).startsWith('Not saved yet'), 'the keep fails');
+  assert.equal(await status(page), 'Not saved yet. Try again when you are connected.');
+  await page.close();
+});
+
+test('the account delete confirmation under saving off has no "Saving is off." line', async () => {
   const fake = new Fake();
   fake.signIn('acc-x');
   const page = await open({}, { fake });
@@ -367,8 +389,255 @@ test('the account delete confirmation under "Saving is off" starts with "Saving 
   await button(page, 'Delete from my account').tap();
   await until(async () => (await button(page, 'Yes, delete').count()) === 1, 'confirmation');
   const text = await panel(page);
-  const line = text.indexOf('Saving is off.');
-  assert.ok(line >= 0, 'the confirmation has no "Saving is off." line');
-  assert.ok(line < text.indexOf('This deletes your saved progress from your account.'), 'the line is not above the confirmation');
+  assert.ok(text.includes('This deletes your saved progress from your account.'), 'the confirmation is missing');
+  assert.ok(!text.includes('Saving is off.'), 'the confirmation has a "Saving is off." line');
+  await page.close();
+});
+
+test('the keep paragraph under saving off says it adds the marks on this page now', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-k');
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  await button(page, 'Stop saving on this browser').tap();
+  await until(async () => (await status(page)).startsWith('Saving is off'), 'stopped');
+  assert.ok(
+    (await panel(page)).includes(
+      'This also adds the marks on this page now, including any made while signed out or with saving off.',
+    ),
+    'the keep paragraph has the old wording',
+  );
+  await page.close();
+});
+
+test('no write to this browser after "Delete from this browser"', async () => {
+  const page = await open({});
+  await learn(page);
+  // Two taps, as the button asks; then an answer is clicked in the same step, before the page reloads. The option is
+  // one that is still open: an answered question has disabled options, and a click on them does nothing.
+  const result = await page.evaluate(() => {
+    const reset = document.querySelector('#reset');
+    reset.click();
+    reset.click();
+    const option = document.querySelector('#learn .option:not(.unsure):not([disabled])');
+    option?.click();
+    return { found: option !== null, stored: localStorage.getItem('life-uk-study-1') };
+  });
+  assert.ok(result.found, 'no open option to click: the test would prove nothing');
+  assert.equal(result.stored, null, 'the page wrote progress after it was deleted');
+  await page.close();
+});
+
+test('an account change during "Keep progress" uploads nothing to either account', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-a');
+  const page = await open({}, { fake });
+  await learn(page);
+  await answer(page, true);
+  const hold = gate(fake, (request) => request.method() === 'GET' && request.url().startsWith(SCORE));
+  await button(page, KEEP).tap();
+  await until(() => hold.seen.held, 'the keep is waiting for the account copy');
+  fake.signIn('acc-b');
+  await wake(page);
+  await sleep(300);
+  hold.release();
+  await sleep(2000);
+  assert.deepEqual(fake.saved('acc-a'), {}, 'the first account received marks from this device');
+  assert.deepEqual(fake.saved('acc-b'), {}, 'the second account received marks from this device');
+  await page.close();
+});
+
+test('a study answer this browser cannot store turns saving off, and nothing unrecorded is sent', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-s');
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  await page.evaluate(() => {
+    const real = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'life-uk-study-1') throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');
+      return real.call(this, key, value);
+    };
+  });
+  await learn(page);
+  const id = await answer(page, true);
+  await until(async () => (await status(page)).startsWith('Saving is off, because'), 'saving is turned off');
+  assert.equal(
+    await status(page),
+    'Saving is off, because this browser could not store your answers. Your account keeps the copy it had.',
+  );
+  await sleep(1500);
+  assert.equal(fake.saved('acc-s')[id], undefined, 'a mark the browser could not store was sent');
+  assert.equal((await record(page)).on, false, 'saving is still on');
+  // A reload drops the override: the account's copy and this browser agree that the mark is not there.
+  await page.reload();
+  await sleep(1000);
+  assert.equal(fake.saved('acc-s')[id], undefined, 'the account copy changed after a reload');
+  assert.equal((await counts(page))[id], undefined, 'the page shows a mark the browser does not keep');
+  await page.close();
+});
+
+test('an undo of a link added before saving is turned on still works', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-u');
+  const page = await open({}, { fake });
+  await addLink(page, two.id, 4);
+  await button(page, KEEP).tap();
+  await until(async () => (await record(page))?.on === true, 'saving is on');
+  await button(page, 'Undo adding it').tap();
+  await sleep(2500);
+  assert.equal((await counts(page))[two.id], undefined, 'the link marks are still here');
+  assert.equal(fake.saved('acc-u')[two.id], undefined, 'the link marks were sent');
+  await page.close();
+});
+
+test('an undo after saving is turned on does not delete a mark the account had before the link', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-v');
+  fake.account('acc-v').generation = 'gen-v';
+  fake.account('acc-v').marks.set(two.id, 2);
+  const page = await open({}, { fake });
+  await addLink(page, two.id, 4);
+  await button(page, KEEP).tap();
+  await until(async () => (await record(page))?.on === true, 'saving is on');
+  await button(page, 'Undo adding it').tap();
+  await sleep(2500);
+  assert.equal(fake.saved('acc-v')[two.id], 4, 'the mark the account had before the link was deleted or lowered');
+  assert.equal((await counts(page))[two.id], 4, 'the page lost the account’s mark');
+  await page.close();
+});
+
+test('a second link, or the same link again, keeps the first undo', async () => {
+  const page = await open({});
+  await addLink(page, two.id, 4);
+  await addLink(page, one.id, 3);
+  await addLink(page, two.id, 4);
+  await button(page, 'Undo adding it').tap();
+  const after = await counts(page);
+  assert.equal(after[two.id], undefined, 'the first link’s mark stayed');
+  assert.equal(after[one.id], undefined, 'the second link’s mark stayed');
+  await page.close();
+});
+
+test('a send waiting when another account signs in does not write into that account’s record', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-b3');
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  fake.signIn('acc-a3');
+  await wake(page);
+  await sleep(300);
+  await keepAndWait(page);
+  const hold = gate(fake, (request) => request.method() === 'POST' && request.url().startsWith(SCORE));
+  await learn(page);
+  await answer(page, true);
+  await until(() => hold.seen.held, 'the send is waiting');
+  fake.signIn('acc-b3');
+  await wake(page);
+  await sleep(300);
+  hold.release();
+  await sleep(3000);
+  const rec = await record(page);
+  assert.equal(rec.owner, 'acc-b3');
+  assert.equal(rec.on, true, 'saving was switched off for the account that signed in');
+  assert.equal(rec.generation, fake.account('acc-b3').generation, 'the other account’s generation was written here');
+  await page.close();
+});
+
+test('marks set aside for nobody are kept when another set is set aside after them', async () => {
+  const fake = new Fake();
+  const page = await open({}, { fake });
+  await page.evaluate((one) => {
+    localStorage.setItem(
+      'life-uk-sync-1',
+      JSON.stringify({
+        owner: null,
+        on: false,
+        generation: null,
+        server: {},
+        parked: {
+          '': { on: false, generation: null, server: {}, counts: { [one]: 3 } },
+          'acc-q': { on: false, generation: null, server: {}, counts: {} },
+        },
+        holdUntil: 0,
+        undo: null,
+      }),
+    );
+  }, one.q);
+  await learn(page);
+  await answer(page, true);
+  fake.signIn('acc-q');
+  await wake(page);
+  await sleep(1000);
+  fake.signOut();
+  await wake(page);
+  await sleep(500);
+  fake.signIn('acc-c');
+  await wake(page);
+  await sleep(1000);
+  assert.equal((await counts(page))[one.id], 3, 'the marks set aside for nobody were lost');
+  await page.close();
+});
+
+test('the progress link is hidden when another person signs in', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-l1');
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  await button(page, 'Copy a progress link').tap();
+  await until(async () => (await page.inputValue('#link')).includes('#progress='), 'the link is shown');
+  fake.signIn('acc-l2');
+  await wake(page);
+  await until(async () => (await page.isVisible('#link-box')) === false, 'the link box is hidden');
+  assert.equal(await page.inputValue('#link'), '', 'the previous person’s link is still in the box');
+  await page.close();
+});
+
+test('a hold a little ahead of this clock still holds sending', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-h');
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  await setRecord(page, { holdUntil: Date.now() + 90000 });
+  await learn(page);
+  const id = await answer(page, true);
+  await sleep(2500);
+  assert.equal(fake.saved('acc-h')[id], undefined, 'a send went out during its hold');
+  await page.close();
+});
+
+test('a send whose lock times out is tried again later', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-rt');
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  await page.evaluate(() => {
+    globalThis.realLocks = navigator.locks;
+  });
+  await page.evaluate(stuckLocks);
+  await learn(page);
+  const id = await answer(page, true);
+  await until(async () => (await status(page)).startsWith('Not saved yet'), 'the lock wait ends', 200);
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'locks', { configurable: true, value: globalThis.realLocks });
+  });
+  await until(() => fake.saved('acc-rt')[id] !== undefined, 'the retry sent the mark', 600);
+  await page.close();
+});
+
+test('a delete that cannot get its lock ends with "Could not delete" and changes nothing', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-d');
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  const before = await counts(page);
+  fake.account('acc-d').marks.set(two.id, 1);
+  const serverBefore = JSON.stringify(fake.saved('acc-d'));
+  await page.evaluate(stuckLocks);
+  await button(page, 'Delete from my account and this browser').tap();
+  await button(page, 'Yes, delete').tap();
+  await until(async () => (await status(page)).startsWith('Could not delete'), 'the lock wait ends', 200);
+  assert.deepEqual(await counts(page), before, 'local marks changed');
+  assert.equal(JSON.stringify(fake.saved('acc-d')), serverBefore, 'the account copy changed');
   await page.close();
 });

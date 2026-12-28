@@ -33,7 +33,7 @@
   };
 
   const NOTES = {
-    later: 'Not saved yet. Your marks follow you to other browsers.',
+    later: 'Not saved yet. Your marks are kept on this browser.',
     saved: 'Saved to your account.',
     stopped: 'Saving is off on this browser. Your progress stays here and in your account.',
     moved:
@@ -44,6 +44,8 @@
     'delete-failed':
       'Could not delete your saved progress. Nothing on this browser was deleted. Try again when you are connected.',
     nosave: 'This browser will not keep anything, so saving cannot be turned on.',
+    'keep-later': 'Not saved yet. Try again when you are connected.',
+    storage: 'Saving is off, because this browser could not store your answers. Your account keeps the copy it had.',
   };
 
   const blankRecord = () => ({ owner: null, on: false, generation: null, server: {}, parked: {}, holdUntil: 0, undo: null });
@@ -52,9 +54,9 @@
   const isStep = (step) => Array.isArray(step) && step.length === 2 && step.every((c) => c === null || isCount(c));
   const stepsOf = (o) =>
     Object.fromEntries(Object.entries(plain(o)).filter(([q, step]) => typeof q === 'string' && isStep(step)));
-  // A time is only believed when it is at most one hold away: a clock that moved back, or edited storage, cannot
-  // keep sending paused for days.
-  const soon = (time) => Number.isFinite(time) && time - Date.now() <= HOLD;
+  // A time is only believed when it is at most two holds away: a clock that moved back a little keeps a hold or an
+  // undo, and a clock that moved back, or edited storage, cannot keep sending paused for days.
+  const soon = (time) => Number.isFinite(time) && time - Date.now() <= 2 * HOLD;
 
   // Reads the record, and drops anything that is not the shape this file writes.
   function load() {
@@ -209,7 +211,7 @@
     }
 
     /** The account's saved copy as {generation, ids} (counts by question id); null when it cannot be trusted. */
-    async function fetchMarks() {
+    async function fetchMarks(failNote = 'later') {
       const token = await ticket();
       const got = token ? await call('GET', undefined, token) : null;
       const body = got?.json;
@@ -222,13 +224,13 @@
         typeof body.marks !== 'object' ||
         Array.isArray(body.marks)
       ) {
-        note = 'later';
+        note = failNote;
         return null;
       }
       const ids = {};
       for (const [id, count] of Object.entries(body.marks)) {
         if (!isCount(count)) {
-          note = 'later';
+          note = failNote;
           return null;
         }
         if (toQ.has(id)) ids[id] = count;
@@ -260,7 +262,11 @@
     }
 
     function flush(retry = true) {
-      return exclusive(() => sendTask(retry)).catch(failed);
+      // A task dropped for its lock is tried again, as a failed send is.
+      return exclusive(() => sendTask(retry)).catch(() => {
+        failed();
+        schedule(RETRY);
+      });
     }
 
     // Sends what this browser has that the account's copy does not, one batch at a time. Each step reads the record
@@ -268,38 +274,36 @@
     async function sendTask(retry) {
       let s = load();
       if (!me || !s.on || s.owner !== me.id) return;
-      if (s.holdUntil > Date.now()) return schedule(s.holdUntil - Date.now());
-      if (!Object.keys(pending(s)).length && s.generation !== null) {
-        note = 'saved';
-        return paint();
-      }
-      if (!navigator.onLine) {
-        note = 'later';
+      // The account this send is for. If another account signs in while it waits, its results are not written for that one.
+      const who = me.id;
+      const shown = (text) => {
+        if (me?.id === who) note = text;
         paint();
+      };
+      if (s.holdUntil > Date.now()) return schedule(s.holdUntil - Date.now());
+      if (!Object.keys(pending(s)).length && s.generation !== null) return shown('saved');
+      if (!navigator.onLine) {
+        shown('later');
         return schedule(RETRY);
       }
       const token = await ticket();
       if (!token) {
-        note = 'later';
-        paint();
+        shown('later');
         return schedule(RETRY);
       }
       for (;;) {
         // Read again before every batch: a link held while this loop was sending must not go out with it.
         s = load();
-        if (!me || !s.on || s.owner !== me.id) return;
+        if (!me || me.id !== who || !s.on || s.owner !== who) return;
         if (s.holdUntil > Date.now()) return schedule(s.holdUntil - Date.now());
         const todo = pending(s);
         const ids = Object.keys(todo).slice(0, BATCH);
-        if (!ids.length && s.generation !== null) {
-          note = 'saved';
-          return paint();
-        }
+        if (!ids.length && s.generation !== null) return shown('saved');
         const marks = Object.fromEntries(ids.map((id) => [id, todo[id]]));
-        const got = await call('POST', { account: me.id, generation: s.generation, marks }, token);
+        const got = await call('POST', { account: who, generation: s.generation, marks }, token);
         if (got.status === 200 && typeof got.json?.generation === 'string') {
           edit((r) => {
-            if (!r.on || r.owner !== me.id) return r;
+            if (!r.on || r.owner !== who) return r;
             for (const id of ids) {
               if (marks[id] === null) delete r.server[id];
               else r.server[id] = marks[id];
@@ -307,25 +311,23 @@
             r.generation = got.json.generation;
             return r;
           });
-          note = 'saved';
-          paint();
+          shown('saved');
           continue;
         }
         if (got.status === 409 && got.json?.error === 'generation') {
           // Another device changed the copy, or another tab has just sent. Only a change elsewhere stops saving.
           const now = load();
-          if (now.on && now.owner === me.id && now.generation !== s.generation) continue;
+          if (now.owner !== who) return;
+          if (now.on && now.generation !== s.generation) continue;
           return stopSaving('moved');
         }
         if (got.status === 409) {
           // The score service saw another account. Nothing is sent, and the record keeps what it had.
-          note = 'account';
-          paint();
+          shown('account');
           if (retry) setTimeout(() => reconcile(false), 0);
           return;
         }
-        note = 'later';
-        paint();
+        shown('later');
         return schedule(RETRY);
       }
     }
@@ -375,8 +377,14 @@
       if (!own && s.owner === null) return true;
       const parked = { ...s.parked };
       // Nobody's marks are set aside only when there are some: an empty set must not replace marks set aside earlier.
-      if (s.owner !== null || Object.keys(readMarks()).length)
-        parked[s.owner ?? ''] = { on: s.on, generation: s.generation, server: s.server, counts: readMarks() };
+      if (s.owner !== null || Object.keys(readMarks()).length) {
+        const key = s.owner ?? '';
+        const counts = readMarks();
+        // Marks set aside for nobody are merged with these, keeping the higher count, so an earlier set is not lost.
+        if (key === '' && parked[''])
+          for (const [q, c] of Object.entries(parked[''].counts)) counts[q] = Math.max(counts[q] ?? -1, c);
+        parked[key] = { on: s.on, generation: s.generation, server: s.server, counts };
+      }
       if (own) {
         delete parked[id];
         if (!write({ owner: id, parked, on: own.on, generation: own.generation, server: own.server, holdUntil: 0, undo: null }))
@@ -418,8 +426,11 @@
       exclusive(() => keepTask(who)).catch(failed);
     }
 
+    // Drops the questions the account already holds: an undo must not take away a mark the account had before the link.
+    const unheld = (changes, ids) => Object.fromEntries(Object.entries(changes).filter(([q]) => !(toId.get(q) in ids)));
+
     async function keepTask(who) {
-      const got = await fetchMarks();
+      const got = await fetchMarks('keep-later');
       if (!got) return paint();
       const r = load();
       if (!me || me.id !== who || (r.owner !== null && r.owner !== who)) return paint();
@@ -435,6 +446,8 @@
         on: true,
         generation: got.generation,
         server: got.generation === null ? {} : got.ids,
+        // A link added before this browser was turned on is undone the same way: only what the account did not already hold.
+        undo: x.undo && x.undo.owner === null ? { ...x.undo, owner: who, changes: unheld(x.undo.changes, got.ids) } : x.undo,
       }));
       if (!same(merged, local)) showMarks(merged);
       await sendTask(true);
@@ -491,16 +504,20 @@
 
     // Holds the marks changed since `before`, and keeps only what the link changed: question to [before, after].
     // Marks that arrive later are not part of the undo.
+    // A second link, or the same one again, while an undo is still open: the undo keeps the oldest value of each question.
     function hold(before) {
       const until = Date.now() + HOLD;
       const now = readMarks();
-      const changes = {};
-      for (const q of new Set([...Object.keys(before.counts), ...Object.keys(now)])) {
-        const was = before.counts[q] ?? null;
-        const is = now[q] ?? null;
-        if (was !== is) changes[q] = [was, is];
-      }
-      edit((r) => ({ ...r, holdUntil: until, undo: { until, owner: before.owner, changes } }));
+      edit((r) => {
+        const prior = r.undo && r.undo.until > Date.now() && r.undo.owner === before.owner ? r.undo.changes : {};
+        const changes = {};
+        for (const q of new Set([...Object.keys(before.counts), ...Object.keys(now), ...Object.keys(prior)])) {
+          const was = q in prior ? prior[q][0] : (before.counts[q] ?? null);
+          const is = now[q] ?? null;
+          if (was !== is) changes[q] = [was, is];
+        }
+        return { ...r, holdUntil: until, undo: { until, owner: before.owner, changes } };
+      });
       schedule(WAIT);
       return until;
     }
@@ -525,6 +542,11 @@
       showMarks(next);
       paint();
       return true;
+    }
+
+    // This browser could not store a study answer: saving is turned off, so nothing unrecorded is sent.
+    function storageFailed() {
+      if (load().on) stopSaving('storage');
     }
 
     const keeping = () => load().on;
@@ -575,12 +597,12 @@
             ),
           );
       } else if (confirming) {
-        nodes.push(el('p', { className: 'soft', textContent: 'Saving is off.' }), ...confirmation(confirming));
+        nodes.push(...confirmation(confirming));
       } else {
         nodes.push(
           el('p', {
             textContent:
-              'Keep your progress with your account, so it follows you to other browsers. This also adds the marks already on this browser.',
+              'Keep your progress with your account, so it follows you to other browsers. This also adds the marks on this page now, including any made while signed out or with saving off.',
           }),
           el(
             'p',
@@ -638,7 +660,7 @@
       await reconcile();
     }
 
-    return { start, changed, checkpoint, hold, pendingUndo, restore, keeping, reconcile };
+    return { start, changed, checkpoint, hold, pendingUndo, restore, keeping, reconcile, storageFailed };
   }
 
   // Forgets this browser's record. Nothing is written by this page afterwards.
