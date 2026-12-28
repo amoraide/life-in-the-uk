@@ -302,7 +302,7 @@
         const marks = Object.fromEntries(ids.map((id) => [id, todo[id]]));
         const got = await call('POST', { account: who, generation: s.generation, marks }, token);
         if (got.status === 200 && typeof got.json?.generation === 'string') {
-          edit((r) => {
+          const after = edit((r) => {
             if (!r.on || r.owner !== who) return r;
             for (const id of ids) {
               if (marks[id] === null) delete r.server[id];
@@ -311,7 +311,9 @@
             r.generation = got.json.generation;
             return r;
           });
-          shown('saved');
+          // "Saved" only while saving is still on here: a stop during the send is not hidden behind it.
+          if (after.on && after.owner === who) shown('saved');
+          else paint();
           continue;
         }
         if (got.status === 409 && got.json?.error === 'generation') {
@@ -405,7 +407,7 @@
       const before = me;
       me = found;
       // Another account, or nobody: what was shown for the last one, a line or a confirmation, does not carry over.
-      if (before?.id !== me?.id) {
+      if (before !== undefined && before?.id !== me?.id) {
         note = '';
         confirming = null;
       }
@@ -426,8 +428,19 @@
       exclusive(() => keepTask(who)).catch(failed);
     }
 
-    // Drops the questions the account already holds: an undo must not take away a mark the account had before the link.
-    const unheld = (changes, ids) => Object.fromEntries(Object.entries(changes).filter(([q]) => !(toId.get(q) in ids)));
+    // For each question the account holds, an undo goes back to the account's own count, and never takes it away or
+    // raises it: each end of the change is at least the account's count (null counts as lowest).
+    const floorAt = (changes, ids) => {
+      const top = (a, b) => (a === null ? b : b === null ? a : Math.max(a, b));
+      const out = {};
+      for (const [q, [was, is]] of Object.entries(changes)) {
+        const held = ids[toId.get(q)] ?? null;
+        const w = top(was, held);
+        const i = top(is, held);
+        if (w !== i) out[q] = [w, i];
+      }
+      return out;
+    };
 
     async function keepTask(who) {
       const got = await fetchMarks('keep-later');
@@ -446,8 +459,8 @@
         on: true,
         generation: got.generation,
         server: got.generation === null ? {} : got.ids,
-        // A link added before this browser was turned on is undone the same way: only what the account did not already hold.
-        undo: x.undo && x.undo.owner === null ? { ...x.undo, owner: who, changes: unheld(x.undo.changes, got.ids) } : x.undo,
+        // A link added before this browser was turned on is undone the same way, down to the account's own counts.
+        undo: x.undo && x.undo.owner === null ? { ...x.undo, owner: who, changes: floorAt(x.undo.changes, got.ids) } : x.undo,
       }));
       if (!same(merged, local)) showMarks(merged);
       await sendTask(true);
@@ -512,7 +525,9 @@
         const prior = r.undo && r.undo.until > Date.now() && r.undo.owner === before.owner ? r.undo.changes : {};
         const changes = {};
         for (const q of new Set([...Object.keys(before.counts), ...Object.keys(now), ...Object.keys(prior)])) {
-          const was = q in prior ? prior[q][0] : (before.counts[q] ?? null);
+          // The first link's "was" is kept only while the question still has the count that link set. An answer given
+          // between the two links is not taken away by the undo.
+          const was = q in prior && (before.counts[q] ?? null) === prior[q][1] ? prior[q][0] : (before.counts[q] ?? null);
           const is = now[q] ?? null;
           if (was !== is) changes[q] = [was, is];
         }

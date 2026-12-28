@@ -491,7 +491,7 @@ test('an undo of a link added before saving is turned on still works', async () 
   await page.close();
 });
 
-test('an undo after saving is turned on does not delete a mark the account had before the link', async () => {
+test('an undo after saving is turned on goes back to the account’s own mark, not the link’s', async () => {
   const fake = new Fake();
   fake.signIn('acc-v');
   fake.account('acc-v').generation = 'gen-v';
@@ -502,8 +502,8 @@ test('an undo after saving is turned on does not delete a mark the account had b
   await until(async () => (await record(page))?.on === true, 'saving is on');
   await button(page, 'Undo adding it').tap();
   await sleep(2500);
-  assert.equal(fake.saved('acc-v')[two.id], 4, 'the mark the account had before the link was deleted or lowered');
-  assert.equal((await counts(page))[two.id], 4, 'the page lost the account’s mark');
+  assert.equal(fake.saved('acc-v')[two.id], 2, 'the undo did not go back to the account’s own mark');
+  assert.equal((await counts(page))[two.id], 2, 'the page does not show the account’s own mark after the undo');
   await page.close();
 });
 
@@ -639,5 +639,122 @@ test('a delete that cannot get its lock ends with "Could not delete" and changes
   await until(async () => (await status(page)).startsWith('Could not delete'), 'the lock wait ends', 200);
   assert.deepEqual(await counts(page), before, 'local marks changed');
   assert.equal(JSON.stringify(fake.saved('acc-d')), serverBefore, 'the account copy changed');
+  await page.close();
+});
+
+test('an undo never lowers the account’s higher mark to a link’s lower count', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-w');
+  fake.account('acc-w').generation = 'gen-w';
+  fake.account('acc-w').marks.set(two.id, 4);
+  const page = await open({}, { fake });
+  await addLink(page, two.id, 2);
+  await button(page, KEEP).tap();
+  await until(async () => (await record(page))?.on === true, 'saving is on');
+  await button(page, 'Undo adding it').tap();
+  await sleep(2500);
+  assert.equal(fake.saved('acc-w')[two.id], 4, 'the undo lowered the account’s mark');
+  assert.equal((await counts(page))[two.id], 4, 'the page does not show the account’s higher mark');
+  await page.close();
+});
+
+test('a merged undo keeps an answer given between the two links', async () => {
+  const page = await open({});
+  await addLink(page, two.id, 4);
+  await learn(page);
+  // Answer right on the question the first link set, so its count goes from 4 to 5.
+  let id = await answer(page, true);
+  for (let tries = 0; id !== two.id && tries < 60; tries++) id = await answer(page, true);
+  assert.equal(id, two.id, 'the question the link set did not come up');
+  assert.equal((await counts(page))[two.id], 5, 'the answer did not raise the mark to 5');
+  await addLink(page, one.id, 3);
+  await button(page, 'Undo adding it').tap();
+  const after = await counts(page);
+  assert.equal(after[one.id], undefined, 'the second link’s mark stayed');
+  assert.equal(after[two.id], 5, 'the undo of the second link took away the answer given between the links');
+  await page.close();
+});
+
+test('a storage failure noted while sign-in is still answering stays on the page', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-f');
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  // Every sign-in answer is held until release(), so the page's own answers come before any sign-in answer.
+  let reached = false;
+  let release;
+  const released = new Promise((resolve) => {
+    release = resolve;
+  });
+  const real = fake.handle.bind(fake);
+  fake.handle = async (route, origin) => {
+    if (route.request().url().startsWith(`${SIGN_IN}/me`)) {
+      reached = true;
+      await released;
+    }
+    return real(route, origin);
+  };
+  await page.reload();
+  await until(() => reached, 'the page is waiting for sign-in');
+  await page.evaluate(() => {
+    const real = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'life-uk-study-1') throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');
+      return real.call(this, key, value);
+    };
+  });
+  await learn(page);
+  await answer(page, true);
+  // The storage stop has happened before sign-in answers: the page says so, and saving is off in the record.
+  await until(
+    async () => !(await page.evaluate(() => document.getElementById('blocked').hidden)),
+    'the page says it cannot store',
+  );
+  assert.equal((await record(page)).on, false, 'saving was not turned off before sign-in answered');
+  release();
+  await until(async () => (await status(page)).startsWith('Saving is off, because'), 'saving is turned off');
+  assert.equal(
+    await status(page),
+    'Saving is off, because this browser could not store your answers. Your account keeps the copy it had.',
+  );
+  assert.equal((await record(page)).on, false, 'saving is still on');
+  await page.close();
+});
+
+test('a send that finishes after saving was stopped does not say "Saved"', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-q');
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  const hold = gate(fake, (request) => request.method() === 'POST' && request.url().startsWith(SCORE));
+  await learn(page);
+  await answer(page, true);
+  await until(() => hold.seen.held, 'the send is waiting');
+  await button(page, 'Stop saving on this browser').tap();
+  hold.release();
+  await sleep(2000);
+  assert.equal(await status(page), 'Saving is off on this browser. Your progress stays here and in your account.');
+  assert.equal((await record(page)).on, false, 'saving is still on');
+  await page.close();
+});
+
+test('a keep waiting for the sign-in ticket does not turn saving on for someone who signs in after it', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-a');
+  const page = await open({}, { fake });
+  await learn(page);
+  await answer(page, true);
+  const hold = gate(fake, (request) => request.method() === 'POST' && request.url() === `${SIGN_IN}/ticket`);
+  await button(page, KEEP).tap();
+  await until(() => hold.seen.held, 'the keep is waiting for a ticket');
+  fake.signIn('acc-b');
+  await wake(page);
+  await sleep(300);
+  hold.release();
+  await sleep(2000);
+  const posts = fake.scoreCalls().filter((call) => call.method === 'POST');
+  assert.deepEqual(posts, [], 'marks were sent after the account changed');
+  assert.deepEqual(fake.saved('acc-b'), {}, 'the second account received marks from this device');
+  assert.notEqual((await record(page)).on, true, 'saving was turned on for the second account');
   await page.close();
 });
