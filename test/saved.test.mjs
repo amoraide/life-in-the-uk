@@ -112,6 +112,8 @@ test('two people on one browser never mix: the first account is set aside, not m
 
   fake.signIn('acc-e');
   await page.reload();
+  // Wait until the switch is recorded, so the check below runs after the page has set the first person aside.
+  await until(async () => (await syncRecord(page))?.parked?.['acc-d'], 'first person set aside');
   assert.equal((await counts(page))[id], undefined, 'second person does not see the first person’s marks');
   assert.ok(await button(page, KEEP).isVisible());
   const record = await syncRecord(page);
@@ -163,6 +165,7 @@ test('server refusals: each one keeps the marks on the device and says what happ
     await learn(page);
     const id = await answer(page, true);
     await until(async () => text.test(await status(page)), `${code} message`);
+    if (code === 503) await shoot(page, 'saved-error');
     assert.equal((await counts(page))[id], 1, `${code}: mark kept on the device`);
     await page.close();
   }
@@ -249,5 +252,21 @@ test('a progress link can be undone before it is sent', async () => {
   assert.equal((await counts(page))[one.id], undefined);
   await new Promise((resolve) => setTimeout(resolve, 2500));
   assert.equal(fake.saved('acc-l')[one.id], undefined, 'never sent');
+  await page.close();
+});
+
+test('stop saving on this browser: marks stay here and in the account, nothing more is sent', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-m');
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  await button(page, 'Stop saving on this browser').tap();
+  await until(async () => /Saving is off on this browser/.test(await status(page)), 'stopped message');
+  await shoot(page, 'saved-stopped');
+  await learn(page);
+  const id = await answer(page, true);
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+  assert.equal(fake.saved('acc-m')[id], undefined, 'nothing sent after stopping');
+  assert.equal((await counts(page))[id], 1, 'marks stay on this browser');
   await page.close();
 });

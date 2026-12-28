@@ -76,7 +76,13 @@ export async function open(options = {}, { address = url, prepare, fake } = {}) 
   // The fake service refuses on purpose (409, 401, 413, 429, 503); the browser logs each one as a failed resource.
   page.on('console', (message) => {
     const text = message.text();
-    if (message.type() === 'error' && !(fake && /Failed to load resource.*status of (401|409|413|429|503)/.test(text)))
+    // In a screenshot run, WebKit logs the style Playwright adds to take the picture; the page itself adds none.
+    const shotStyle = SHOTS && /Refused to apply a stylesheet/.test(text);
+    if (
+      message.type() === 'error' &&
+      !shotStyle &&
+      !(fake && /Failed to load resource.*status of (401|409|413|429|503)/.test(text))
+    )
       errors.push(text);
   });
   await page.goto(address);
@@ -86,7 +92,8 @@ export async function open(options = {}, { address = url, prepare, fake } = {}) 
 export async function shoot(page, name) {
   if (!SHOTS) return;
   mkdirSync(SHOTS, { recursive: true });
-  await page.screenshot({ path: join(SHOTS, `${name}.png`) });
+  // caret: 'initial' stops Playwright from adding a style element, which the page’s CSP refuses.
+  await page.screenshot({ path: join(SHOTS, `${name}.png`), caret: 'initial' });
 }
 
 const source = readFileSync(new URL('../site/data.js', import.meta.url), 'utf8');
