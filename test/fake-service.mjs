@@ -3,7 +3,7 @@
 import { randomUUID } from 'node:crypto';
 
 export const SIGN_IN = 'https://auth.amoraide.dev';
-export const SCORE = 'https://score.amoraide.dev';
+export const SCORE = 'https://scores.amoraide.dev';
 const PAGE = 'http://127.0.0.1';
 const MAX_BODY = 32 * 1024;
 

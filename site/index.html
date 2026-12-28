@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://auth.amoraide.dev https://score.amoraide.dev; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://auth.amoraide.dev https://scores.amoraide.dev; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Life in the UK study</title>
@@ -87,13 +87,14 @@
     <section>
       <h2>Your progress</h2>
       <p id="blocked" hidden><b>This browser is not letting the page save anything, so your progress lasts only until you close it.</b></p>
-      <p>Your marks, your current round and where you were are saved in this browser, so you can carry on next time. Nothing is sent anywhere unless you keep progress with your account, below. Then only the marks for each question go to your account, and nothing else. Delete my progress removes what is on this browser. Safari can delete it if you stay away for a week. A progress link is a backup, and takes your marks to another phone or computer; anyone you give it to can see them.</p>
-      <div id="saved" class="saved"></div>
-      <div class="row"><button type="button" id="make-link">Copy a progress link</button><button type="button" id="reset">Delete my progress</button></div>
+      <p>Your marks are saved in this browser, so you can carry on next time. Safari can delete them if you stay away for a week.</p>
+      <div class="row"><button type="button" id="make-link">Copy a progress link</button><button type="button" id="reset">Delete from this browser</button></div>
+      <p class="soft">A progress link copies your marks to another phone or computer. Anyone with the link can see them.</p>
       <div id="link-box" hidden>
         <label for="link">Your progress link<input id="link" type="text" readonly></label>
         <p class="soft" id="link-done" role="status"></p>
       </div>
+      <div id="saved" class="saved"></div>
     </section>
 
     <section>

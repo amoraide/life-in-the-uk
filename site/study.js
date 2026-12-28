@@ -619,7 +619,7 @@ ${
   let sure = false;
   const askAgain = (on) => {
     sure = on;
-    $('reset').textContent = on ? 'Tap again to delete it all' : 'Delete my progress';
+    $('reset').textContent = on ? 'Tap again to delete from this browser' : 'Delete from this browser';
   };
   for (const event of ['click', 'focusin']) {
     document.addEventListener(event, (e) => {

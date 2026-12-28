@@ -5,7 +5,7 @@
 (() => {
   const SIGN_IN = 'https://auth.amoraide.dev';
   // The score service's public address. It must match the connect-src entry in the page's Content-Security-Policy.
-  const SCORE = 'https://score.amoraide.dev';
+  const SCORE = 'https://scores.amoraide.dev';
   const PRIVACY = 'https://auth.amoraide.dev/privacy';
   const KEY = 'life-uk-sync-1';
   const WAIT = 1500;
@@ -399,40 +399,38 @@
         return;
       }
       const mine = me !== null && sync.owner === me.id;
-      const nodes = [el('p', { role: 'status', tabIndex: -1, textContent: NOTES[note] ?? '' })];
-      if (sync.owner && sync.on) {
-        nodes.push(
-          el('p', {
-            className: 'soft',
-            textContent: 'Deleting progress on this browser leaves your saved copy in your account.',
-          }),
-        );
-      }
+      const keeping = Boolean(sync.owner && sync.on);
+      const nodes = [];
+      if (me !== null || keeping) nodes.push(el('h3', { textContent: 'Your account (optional)' }));
+      nodes.push(el('p', { role: 'status', tabIndex: -1, textContent: NOTES[note] ?? '' }));
       if (me === null) {
-        if (sync.owner && sync.on) {
+        if (keeping) {
           nodes.push(
             el('p', {
-              textContent:
-                'You are signed out. Your progress stays on this browser, and changes wait to be saved when you sign in to this account.',
+              textContent: 'You are signed out. Your progress stays on this browser until you sign in to this account.',
             }),
           );
         }
       } else if (mine && sync.on) {
-        nodes.push(el('p', { textContent: 'Your progress is saved to your account, so it follows you to other browsers.' }));
+        nodes.push(el('p', { textContent: 'Your marks follow you to other browsers.' }));
         if (confirming) {
           nodes.push(
             el('p', {
-              textContent: 'Delete your saved progress from your account and from this browser? This cannot be undone.',
+              textContent: 'This deletes your saved progress from your account and from this browser. It cannot be undone.',
             }),
-            el('div', { className: 'row' }, button('Delete it', 'delete', 'main'), button('Keep it', 'cancel')),
+            el('div', { className: 'row' }, button('Yes, delete', 'delete', 'main'), button('Keep it', 'cancel')),
           );
         } else {
           nodes.push(
+            el('p', {
+              className: 'soft',
+              textContent: 'Stop saving keeps both copies. Delete from this browser leaves your account copy.',
+            }),
             el(
               'div',
               { className: 'row' },
               button('Stop saving on this browser', 'stop'),
-              button('Delete my saved progress', 'ask'),
+              button('Delete from my account', 'ask'),
             ),
           );
         }
@@ -441,10 +439,10 @@
           el('p', { textContent: 'Optional. Keep your progress with your account, so it follows you to other browsers.' }),
           el(
             'p',
-            {},
-            'If you do, the page saves, for each question you have answered, the question and how many right answers you have, from 0 to 5, linked to your account. Nothing else is saved: no answers, rounds, searches or times. Nothing is sent until you press the button. Read the ',
+            { className: 'soft' },
+            'For each question you answer, this saves the question and how many right answers you have, from 0 to 5, linked to your account. Nothing else: no answers, rounds, searches or times. Nothing is sent until you press the button. Read the ',
             el('a', { href: PRIVACY, textContent: 'privacy page' }),
-            ' for how it is kept.',
+            '.',
           ),
           el('div', { className: 'row' }, button('Keep progress with your account', 'keep', 'main')),
         );

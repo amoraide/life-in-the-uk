@@ -18,6 +18,7 @@ const until = async (check, what = 'condition') => {
   }
   assert.fail(`timed out waiting for ${what}`);
 };
+const showPanel = (page) => page.locator('#saved').evaluate((node) => node.scrollIntoView({ block: 'start' }));
 const status = (page) => page.textContent('#saved [role=status]');
 const learn = async (page) => button(page, 'Learn').tap();
 // Answers one question on the Learn tab and returns its id, so the test checks the question that was answered.
@@ -51,11 +52,9 @@ test('signed in without opting in: nothing is sent, and the keep button explains
   await answer(page, true);
   await new Promise((resolve) => setTimeout(resolve, 2000));
   assert.equal(fake.scoreCalls().length, 0);
-  assert.match(
-    await page.textContent('#saved'),
-    /the question and how many right answers you have, from 0 to 5, linked to your account/,
-  );
+  assert.match(await page.textContent('#saved'), /how many right answers you have, from 0 to 5, linked to your account/);
   assert.ok(await button(page, KEEP).isVisible());
+  await showPanel(page);
   await shoot(page, 'saved-before-opt-in');
   await page.close();
 });
@@ -75,6 +74,7 @@ test('first turn-on keeps the higher count, and upgrades marks saved before this
   await keepAndWait(page);
   assert.deepEqual(await counts(page), { [one.id]: 5, [two.id]: 4, [three.id]: 3, [four.id]: 2 });
   assert.deepEqual(fake.saved('acc-b'), { [one.id]: 5, [two.id]: 4, [three.id]: 3, [four.id]: 2 });
+  await showPanel(page);
   await shoot(page, 'saved-on');
   await page.close();
 });
@@ -165,7 +165,10 @@ test('server refusals: each one keeps the marks on the device and says what happ
     await learn(page);
     const id = await answer(page, true);
     await until(async () => text.test(await status(page)), `${code} message`);
-    if (code === 503) await shoot(page, 'saved-error');
+    if (code === 503) {
+      await showPanel(page);
+      await shoot(page, 'saved-error');
+    }
     assert.equal((await counts(page))[id], 1, `${code}: mark kept on the device`);
     await page.close();
   }
@@ -195,8 +198,8 @@ test('delete on one device: the old device is refused, and asks again instead of
 
   const device = await open({}, { fake });
   await keepAndWait(device);
-  await button(device, 'Delete my saved progress').tap();
-  await button(device, 'Delete it').tap();
+  await button(device, 'Delete from my account').tap();
+  await button(device, 'Yes, delete').tap();
   await until(async () => (await status(device)).startsWith('Your saved progress was deleted'), 'deleted');
   assert.deepEqual(fake.saved('acc-i'), {});
 
@@ -219,8 +222,8 @@ test('a failed delete deletes nothing on this browser', async () => {
   const id = await answer(page, true);
   await until(async () => fake.saved('acc-j')[id] === 1, 'sent');
   fake.refuse.push({ status: 503, json: { error: 'down' } });
-  await button(page, 'Delete my saved progress').tap();
-  await button(page, 'Delete it').tap();
+  await button(page, 'Delete from my account').tap();
+  await button(page, 'Yes, delete').tap();
   await until(async () => /Could not delete your saved progress/.test(await status(page)), 'failure shown');
   assert.equal((await counts(page))[id], 1, 'marks are still here');
   assert.equal(fake.saved('acc-j')[id], 1, 'the saved copy is still there');
@@ -262,6 +265,7 @@ test('stop saving on this browser: marks stay here and in the account, nothing m
   await keepAndWait(page);
   await button(page, 'Stop saving on this browser').tap();
   await until(async () => /Saving is off on this browser/.test(await status(page)), 'stopped message');
+  await showPanel(page);
   await shoot(page, 'saved-stopped');
   await learn(page);
   const id = await answer(page, true);

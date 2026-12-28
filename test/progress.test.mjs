@@ -66,11 +66,11 @@ test('a full link stays short enough to send', async () => {
 test('deleting progress takes two taps', async () => {
   const p = await open();
   await keep(p, { marks: { [one.q]: 'yes' }, hits: { [one.q]: 5 } });
-  await button(p, 'Delete my progress').tap();
+  await button(p, 'Delete from this browser').tap();
   await p.locator('#make-link').focus();
-  assert.equal(await p.textContent('#reset'), 'Delete my progress', 'the first tap is forgotten');
+  assert.equal(await p.textContent('#reset'), 'Delete from this browser', 'the first tap is forgotten');
   assert.equal(await progress(p), '1 of 477 known, 0 still learning');
   await p.locator('#reset').tap();
-  await Promise.all([p.waitForEvent('load'), button(p, 'Tap again to delete it all').tap()]);
+  await Promise.all([p.waitForEvent('load'), button(p, 'Tap again to delete from this browser').tap()]);
   assert.equal(await progress(p), '0 of 477 known, 0 still learning');
 });
