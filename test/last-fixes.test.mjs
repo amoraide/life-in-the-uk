@@ -3,7 +3,7 @@
 // request leaves saving off, keeps the marks here, and lets Keep work again.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Fake, SCORE } from './fake-service.mjs';
+import { Fake, PROGRESS } from './fake-service.mjs';
 import { all, button, open, reply, saved, url } from './open.mjs';
 
 const KEEP = 'Keep progress with your account';
@@ -28,7 +28,7 @@ const keepAndWait = async (page) => {
   await button(page, KEEP).tap();
   await until(async () => (await status(page)).startsWith('Saved'), 'saved to account');
 };
-const isPost = (request) => request.method() === 'POST' && new URL(request.url()).origin === SCORE;
+const isPost = (request) => request.method() === 'POST' && new URL(request.url()).origin === PROGRESS;
 
 test('undo after Keep does not delete a mark another device saved to the account', async () => {
   const fake = new Fake();

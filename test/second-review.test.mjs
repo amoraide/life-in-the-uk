@@ -4,7 +4,7 @@
 // search, the framed page, and the panel text.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Fake, SCORE, SIGN_IN } from './fake-service.mjs';
+import { Fake, PROGRESS, SIGN_IN } from './fake-service.mjs';
 import { all, button, open, reply, saved, url } from './open.mjs';
 
 const [one, two] = all;
@@ -101,7 +101,7 @@ test('a link added while a send is already running is held too', async () => {
   fake.signIn('acc-r');
   const page = await open({}, { fake });
   await keepAndWait(page);
-  const hold = gate(fake, (request) => request.method() === 'POST' && request.url().startsWith(SCORE));
+  const hold = gate(fake, (request) => request.method() === 'POST' && request.url().startsWith(PROGRESS));
   await learn(page);
   await answer(page, true);
   await until(() => hold.seen.held, 'a send is in flight');
@@ -359,7 +359,7 @@ test('"Not saved yet" says the marks are kept on this browser', async () => {
   fake.signIn('acc-w');
   const page = await open({}, { fake });
   await keepAndWait(page);
-  // The next score answer is the send of this mark; it is refused, so the page shows the note with saving on.
+  // The next progress-service answer is the send of this mark; it is refused, so the page shows the note with saving on.
   fake.refuse.push({ status: 503, json: { error: 'down' } });
   await learn(page);
   await answer(page, true);
@@ -434,7 +434,7 @@ test('an account change during "Keep progress" uploads nothing to either account
   const page = await open({}, { fake });
   await learn(page);
   await answer(page, true);
-  const hold = gate(fake, (request) => request.method() === 'GET' && request.url().startsWith(SCORE));
+  const hold = gate(fake, (request) => request.method() === 'GET' && request.url().startsWith(PROGRESS));
   await button(page, KEEP).tap();
   await until(() => hold.seen.held, 'the keep is waiting for the account copy');
   fake.signIn('acc-b');
@@ -528,7 +528,7 @@ test('a send waiting when another account signs in does not write into that acco
   await wake(page);
   await sleep(300);
   await keepAndWait(page);
-  const hold = gate(fake, (request) => request.method() === 'POST' && request.url().startsWith(SCORE));
+  const hold = gate(fake, (request) => request.method() === 'POST' && request.url().startsWith(PROGRESS));
   await learn(page);
   await answer(page, true);
   await until(() => hold.seen.held, 'the send is waiting');
@@ -726,7 +726,7 @@ test('a send that finishes after saving was stopped does not say "Saved"', async
   fake.signIn('acc-q');
   const page = await open({}, { fake });
   await keepAndWait(page);
-  const hold = gate(fake, (request) => request.method() === 'POST' && request.url().startsWith(SCORE));
+  const hold = gate(fake, (request) => request.method() === 'POST' && request.url().startsWith(PROGRESS));
   await learn(page);
   await answer(page, true);
   await until(() => hold.seen.held, 'the send is waiting');
@@ -752,7 +752,7 @@ test('a keep waiting for the sign-in ticket does not turn saving on for someone 
   await sleep(300);
   hold.release();
   await sleep(2000);
-  const posts = fake.scoreCalls().filter((call) => call.method === 'POST');
+  const posts = fake.progressCalls().filter((call) => call.method === 'POST');
   assert.deepEqual(posts, [], 'marks were sent after the account changed');
   assert.deepEqual(fake.saved('acc-b'), {}, 'the second account received marks from this device');
   assert.notEqual((await record(page)).on, true, 'saving was turned on for the second account');
@@ -766,7 +766,8 @@ function creation(fake, how) {
   const seen = { creates: 0 };
   fake.handle = async (route, origin) => {
     const request = route.request();
-    const body = request.method() === 'POST' && request.url().startsWith(SCORE) ? JSON.parse(request.postData() ?? '{}') : null;
+    const body =
+      request.method() === 'POST' && request.url().startsWith(PROGRESS) ? JSON.parse(request.postData() ?? '{}') : null;
     if (body?.generation === null && !seen.done) {
       seen.done = true;
       const cors = { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true', vary: 'Origin' };
@@ -775,7 +776,7 @@ function creation(fake, how) {
         await real({ request: () => request, fulfill: () => {}, abort: () => {} }, origin);
       } else {
         fake.calls.push({
-          host: 'score',
+          host: 'progress',
           method: 'POST',
           path: new URL(request.url()).pathname,
           body: request.postData() ?? null,
@@ -788,7 +789,7 @@ function creation(fake, how) {
   return seen;
 }
 const creates = (fake) =>
-  fake.scoreCalls().filter((call) => call.method === 'POST' && JSON.parse(call.body ?? '{}').generation === null);
+  fake.progressCalls().filter((call) => call.method === 'POST' && JSON.parse(call.body ?? '{}').generation === null);
 
 test('a turn-on whose copy cannot be made stays off, keeps the marks here, and says to try again', async () => {
   const fake = new Fake();
@@ -907,7 +908,7 @@ test('a turn-on waiting for its copy does not turn saving on for someone who sig
     fake,
     (request) =>
       request.method() === 'POST' &&
-      request.url().startsWith(SCORE) &&
+      request.url().startsWith(PROGRESS) &&
       JSON.parse(request.postData() ?? '{}').generation === null,
   );
   await button(page, KEEP).tap();

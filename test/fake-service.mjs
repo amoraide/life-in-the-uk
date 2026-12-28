@@ -1,9 +1,9 @@
-// A fake sign-in and a fake score service for the study page's saved progress. They follow the contract in
+// A fake sign-in and a fake study progress service for the study page's saved progress. They follow the contract in
 // ~/docs/life-in-the-uk/optional-sync-plan.md, and can be told to refuse the next call with a given status.
 import { randomUUID } from 'node:crypto';
 
 export const SIGN_IN = 'https://auth.amoraide.dev';
-export const SCORE = 'https://scores.amoraide.dev';
+export const PROGRESS = 'https://lituk-service.amoraide.dev';
 const PAGE = 'http://127.0.0.1';
 const MAX_BODY = 32 * 1024;
 
@@ -11,7 +11,8 @@ export class Fake {
   constructor() {
     this.user = null; // {id, username} for the signed-in person, or null
     this.accounts = new Map(); // account id -> {generation, marks: Map(question id -> count)}
-    this.refuse = []; // next score answers to give instead: {status, json?}
+    this.refuse = []; // next progress-service answers to give instead: {status, json?}
+    this.down = null; // while set, every progress-service call gets this: {status, json} or {abort: true}
     this.calls = []; // every call that reached the fakes: {host, method, path, body}
     this.origin = PAGE;
   }
@@ -29,20 +30,20 @@ export class Fake {
     return this.accounts.get(id);
   }
 
-  /** Marks the score service holds for an account, as an object of question id to count. */
+  /** Marks the study progress service holds for an account, as an object of question id to count. */
   saved(id) {
     return Object.fromEntries(this.account(id).marks);
   }
 
-  scoreCalls() {
-    return this.calls.filter((call) => call.host === 'score');
+  progressCalls() {
+    return this.calls.filter((call) => call.host === 'progress');
   }
 
   /** Answers one request to a fake host. `origin` is the page's origin, which the answers must allow. */
   async handle(route, origin) {
     const request = route.request();
     const url = new URL(request.url());
-    const host = url.origin === SIGN_IN ? 'sign-in' : url.origin === SCORE ? 'score' : null;
+    const host = url.origin === SIGN_IN ? 'sign-in' : url.origin === PROGRESS ? 'progress' : null;
     const cors = {
       'access-control-allow-origin': origin,
       'access-control-allow-credentials': 'true',
@@ -68,8 +69,9 @@ export class Fake {
       if (!this.user) return route.fulfill({ status: 401, headers: cors, json: { error: 'signed-out' } });
       return route.fulfill({ status: 200, headers: cors, json: { ticket: `ticket:${this.user.id}`, seconds: 300 } });
     }
-    if (host === 'score' && url.pathname === '/study/marks') {
-      const answer = this.#score(request, raw);
+    if (host === 'progress' && url.pathname === '/study/marks') {
+      const answer = this.#progress(request, raw);
+      if (answer.abort) return route.abort('connectionrefused');
       return route.fulfill({
         status: answer.status,
         headers: answer.status === 204 ? cors : { ...cors, 'content-type': 'application/json' },
@@ -79,7 +81,8 @@ export class Fake {
     return route.fulfill({ status: 404, headers: cors, json: { error: 'not-found' } });
   }
 
-  #score(request, raw) {
+  #progress(request, raw) {
+    if (this.down) return this.down;
     if (this.refuse.length) return this.refuse.shift();
     const match = /^Bearer ticket:(.+)$/.exec(request.headers().authorization ?? '');
     if (!match) return { status: 401, json: { error: 'ticket' } };

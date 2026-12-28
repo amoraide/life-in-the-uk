@@ -1,4 +1,4 @@
-// Optional saved progress, against a fake sign-in and a fake score service (fake-service.mjs).
+// Optional saved progress, against a fake sign-in and a fake study progress service (fake-service.mjs).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Fake } from './fake-service.mjs';
@@ -39,7 +39,7 @@ test('signed out: nothing is sent, and no keep button is shown', async () => {
   await learn(page);
   await answer(page, true);
   await new Promise((resolve) => setTimeout(resolve, 2000));
-  assert.equal(fake.scoreCalls().length, 0);
+  assert.equal(fake.progressCalls().length, 0);
   assert.ok(!(await button(page, KEEP).isVisible()));
   await page.close();
 });
@@ -51,7 +51,7 @@ test('signed in without opting in: nothing is sent, and the keep button explains
   await learn(page);
   await answer(page, true);
   await new Promise((resolve) => setTimeout(resolve, 2000));
-  assert.equal(fake.scoreCalls().length, 0);
+  assert.equal(fake.progressCalls().length, 0);
   assert.match(await page.textContent('#saved'), /how many right answers you have, from 0 to 5, linked to your account/);
   assert.ok(await button(page, KEEP).isVisible());
   await showPanel(page);
@@ -138,7 +138,7 @@ test('sign-out keeps marks on the device; changes made signed out are sent when 
   const id = await answer(page, true);
   await new Promise((resolve) => setTimeout(resolve, 2500));
   assert.equal(
-    fake.scoreCalls().filter((c) => c.method === 'POST' && c.body?.includes(id)).length,
+    fake.progressCalls().filter((c) => c.method === 'POST' && c.body?.includes(id)).length,
     0,
     'nothing sent while signed out',
   );
@@ -174,7 +174,7 @@ test('server refusals: each one keeps the marks on the device and says what happ
   }
 });
 
-test('a malformed answer from the score service changes nothing on the device', async () => {
+test('a malformed answer from the study progress service changes nothing on the device', async () => {
   const fake = new Fake();
   fake.signIn('acc-h');
   fake.account('acc-h').generation = 'gen-h';
@@ -272,5 +272,68 @@ test('stop saving on this browser: marks stay here and in the account, nothing m
   await new Promise((resolve) => setTimeout(resolve, 2000));
   assert.equal(fake.saved('acc-m')[id], undefined, 'nothing sent after stopping');
   assert.equal((await counts(page))[id], 1, 'marks stay on this browser');
+  await page.close();
+});
+
+// An outage of the progress service: nothing about it may turn saving off or lose an unsent mark.
+const OUTAGES = {
+  'a 404': { status: 404, json: { error: 'not-found' } },
+  'a 503 with a JSON error': { status: 503, json: { error: 'down' } },
+  'a network failure': { abort: true },
+};
+
+// Turns saving on, takes the service down, and answers two questions. Then the page asks for the account's copy
+// again while the service is still down, as it does when the connection returns.
+const unsentDuringOutage = async (fake, id, outage) => {
+  fake.signIn(id);
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  const { generation } = fake.account(id);
+  fake.down = outage;
+  await learn(page);
+  const marks = [await answer(page, true)];
+  await button(page, 'Next question').tap();
+  marks.push(await answer(page, true));
+  await until(async () => (await status(page)).startsWith('Not saved yet'), 'says not saved yet');
+  const asked = () => fake.progressCalls().filter((c) => c.method === 'GET').length;
+  const before = asked();
+  await page.evaluate(() => dispatchEvent(new Event('online')));
+  await until(async () => asked() > before, 'asked while down');
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  assert.equal((await syncRecord(page)).on, true, 'saving is still on');
+  assert.equal((await syncRecord(page)).generation, generation);
+  assert.match(await status(page), /^Not saved yet/);
+  assert.deepEqual(fake.saved(id), {}, 'nothing reached the account');
+  return { page, generation, marks };
+};
+
+const recover = async (fake, page) => {
+  fake.down = null;
+  await page.evaluate(() => dispatchEvent(new Event('online')));
+};
+
+for (const [name, outage] of Object.entries(OUTAGES)) {
+  test(`${name}: saving stays on, and everything unsent is sent when the service is back`, async () => {
+    const fake = new Fake();
+    const { page, generation, marks } = await unsentDuringOutage(fake, 'acc-down', outage);
+    await recover(fake, page);
+    await until(async () => (await status(page)).startsWith('Saved'), 'saved after recovery');
+    assert.deepEqual(fake.saved('acc-down'), Object.fromEntries(marks.map((id) => [id, 1])));
+    assert.equal(fake.account('acc-down').generation, generation);
+    assert.equal((await syncRecord(page)).on, true);
+    await page.close();
+  });
+}
+
+test('a service that comes back with no copy (generation null) stops saving, and the marks stay here', async () => {
+  const fake = new Fake();
+  const { page, marks } = await unsentDuringOutage(fake, 'acc-gone', OUTAGES['a 503 with a JSON error']);
+  fake.account('acc-gone').generation = null;
+  await recover(fake, page);
+  await until(async () => (await status(page)).startsWith('Saving stopped'), 'saving stopped');
+  assert.equal((await syncRecord(page)).on, false);
+  assert.deepEqual(fake.saved('acc-gone'), {}, 'nothing was sent');
+  const here = await counts(page);
+  for (const id of marks) assert.equal(here[id], 1, 'the mark is still in this browser');
   await page.close();
 });

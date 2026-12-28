@@ -3,7 +3,7 @@
 // button adds this browser's marks again.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Fake, SCORE } from './fake-service.mjs';
+import { Fake, PROGRESS } from './fake-service.mjs';
 import { button, open, reply } from './open.mjs';
 
 const KEEP = 'Keep progress with your account';
@@ -86,7 +86,7 @@ test('"Stop saving" pressed while a load is running says saving is off, not that
   const real = fake.handle.bind(fake);
   fake.handle = async (route, origin) => {
     // Holds the account read that the page makes when it loads, and no other request.
-    if (!held && route.request().method() === 'GET' && route.request().url().startsWith(SCORE)) {
+    if (!held && route.request().method() === 'GET' && route.request().url().startsWith(PROGRESS)) {
       held = true;
       await gate;
     }
