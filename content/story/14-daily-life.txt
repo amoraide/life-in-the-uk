@@ -1,5 +1,5 @@
 # Tax, driving and community life
-short: Daily life
+short: Tax and driving
 topic: Taxes, driving and taking part
 when: Everyday life in the UK
 

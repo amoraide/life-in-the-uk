@@ -1,5 +1,5 @@
 # What the UK stands for, and what it is made of
-short: Values
+short: British values
 topic: Values and becoming a resident
 when: The basics
 
