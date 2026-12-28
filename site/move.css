@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light dark;
+  color: light-dark(#1a1a1a, #ececec);
+  background: light-dark(#fff, #121212);
+}
+
+body {
+  margin: 0 auto;
+  max-width: 34rem;
+  padding: 1.5rem;
+  font:
+    1.0625rem / 1.6 system-ui,
+    sans-serif;
+}
+
+/* The browser's own link color is hard to read on its dark background. */
+a {
+  color: light-dark(#0645ad, #9cc2ff);
+}
+
+:focus-visible {
+  outline: 3px solid light-dark(#0645ad, #9cc2ff);
+  outline-offset: 2px;
+}

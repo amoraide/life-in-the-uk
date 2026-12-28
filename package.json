@@ -3,8 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "python3 tools/build.py",
-    "test": "python3 -I test/test_build.py && node --test \"test/*.test.mjs\"",
+    "test": "node --test \"test/*.test.mjs\"",
     "lint": "biome check ."
   },
   "devDependencies": {

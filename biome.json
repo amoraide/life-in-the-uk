@@ -1,6 +1,6 @@
 {
   "files": {
-    "includes": ["**", "!content", "!site/data.js", "!node_modules", "!graphify-out"]
+    "includes": ["**", "!node_modules", "!graphify-out"]
   },
   "formatter": {
     "indentStyle": "space",
