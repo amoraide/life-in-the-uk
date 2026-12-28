@@ -9,7 +9,7 @@ import { extname, join } from 'node:path';
 import { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium, webkit } from 'playwright';
-import { SCORE, SIGN_IN } from './fake-service.mjs';
+import { PROGRESS, SIGN_IN } from './fake-service.mjs';
 
 const BASE = '/life-in-the-uk/';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
@@ -64,7 +64,7 @@ export async function open(options = {}, { address = url, prepare, fake } = {}) 
     (to) => !to.href.startsWith(new URL('/', url).href),
     (route) => {
       const to = route.request().url();
-      if (fake && (to.startsWith(`${SIGN_IN}/`) || to.startsWith(`${SCORE}/`) || to === SIGN_IN || to === SCORE)) {
+      if (fake && (to.startsWith(`${SIGN_IN}/`) || to.startsWith(`${PROGRESS}/`) || to === SIGN_IN || to === PROGRESS)) {
         return fake.handle(route, new URL(url).origin);
       }
       if (to === 'https://auth.amoraide.dev/me') {
@@ -81,11 +81,14 @@ export async function open(options = {}, { address = url, prepare, fake } = {}) 
   // The fake service refuses on purpose (409, 401, 413, 429, 503); the browser logs each one as a failed resource.
   page.on('console', (message) => {
     const text = message.text();
+    // A test that takes the fake progress service down expects those calls to fail.
+    const down = fake?.down && message.location().url.startsWith(`${PROGRESS}/`) && /^Failed to load resource/.test(text);
     // In a screenshot run, WebKit logs the style Playwright adds to take the picture; the page itself adds none.
     const shotStyle = SHOTS && /Refused to apply a stylesheet/.test(text);
     if (
       message.type() === 'error' &&
       !shotStyle &&
+      !down &&
       !(fake && /Failed to load resource.*status of (401|409|413|429|503)/.test(text))
     )
       errors.push(text);

@@ -2,7 +2,7 @@
 // saving off, a link held across tabs and reloads, answers while saving is turned on, and the framed page.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Fake, SCORE } from './fake-service.mjs';
+import { Fake, PROGRESS } from './fake-service.mjs';
 import { all, button, open, reply, saved, url } from './open.mjs';
 
 const [one, two] = all;
@@ -27,8 +27,8 @@ const counts = async (page) => {
   const { marks, hits } = await saved(page);
   return Object.fromEntries(all.filter((i) => marks[i.q]).map((i) => [i.id, marks[i.q] === 'yes' ? 5 : hits[i.q]]));
 };
-// Sends to the score service only. The sign-in ticket is also a POST, so it is not counted.
-const posts = (fake) => fake.calls.filter((call) => call.host === 'score' && call.method === 'POST').length;
+// Sends to the study progress service only. The sign-in ticket is also a POST, so it is not counted.
+const posts = (fake) => fake.calls.filter((call) => call.host === 'progress' && call.method === 'POST').length;
 const keepAndWait = async (page) => {
   await button(page, KEEP).tap();
   await until(async () => (await status(page)).startsWith('Saved'), 'saved to account');
@@ -173,8 +173,8 @@ test('answers given while saving is being turned on are sent too', async () => {
   let held = false;
   const real = fake.handle.bind(fake);
   fake.handle = async (route, origin) => {
-    // Holds the first send to the score service only (not the sign-in ticket before it).
-    if (!held && route.request().method() === 'POST' && route.request().url().startsWith(SCORE)) {
+    // Holds the first send to the study progress service only (not the sign-in ticket before it).
+    if (!held && route.request().method() === 'POST' && route.request().url().startsWith(PROGRESS)) {
       held = true;
       await gate;
     }

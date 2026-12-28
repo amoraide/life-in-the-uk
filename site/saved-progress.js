@@ -1,12 +1,12 @@
-// Optional saved progress for the study page. Nothing goes to the score service until a signed-in person presses
+// Optional saved progress for the study page. Nothing goes to the study progress service until a signed-in person presses
 // "Keep progress with your account". Marks are kept apart per account, and from marks that belong to nobody, in this
 // browser. The study page keeps the marks on screen. This file keeps one record in localStorage: who the marks belong
 // to, the saved-copy generation, what the account's copy is known to hold, and a link hold with its undo. Every tab and
 // every reload reads that record, and each step re-reads it after waiting, so no tab writes back an older copy.
 (() => {
   const SIGN_IN = 'https://auth.amoraide.dev';
-  // The score service's public address. It must match the connect-src entry in the page's Content-Security-Policy.
-  const SCORE = 'https://scores.amoraide.dev';
+  // The study progress service's public address. It must match the connect-src entry in the page's Content-Security-Policy.
+  const PROGRESS = 'https://lituk-service.amoraide.dev';
   const PRIVACY = 'https://auth.amoraide.dev/privacy';
   const KEY = 'life-uk-sync-1';
   const LOCK = 'life-uk-sync-1';
@@ -190,12 +190,12 @@
       }
     }
 
-    /** Calls the score service. Returns {status, json}; status 0 when it could not be reached. */
+    /** Calls the study progress service. Returns {status, json}; status 0 when it could not be reached. */
     async function call(method, body, token) {
       const headers = { authorization: `Bearer ${token}` };
       if (body !== undefined) headers['content-type'] = 'application/json';
       try {
-        const response = await fetch(`${SCORE}/study/marks`, {
+        const response = await fetch(`${PROGRESS}/study/marks`, {
           method,
           headers,
           body: body === undefined ? undefined : JSON.stringify(body),
@@ -325,7 +325,7 @@
           return stopSaving('moved');
         }
         if (got.status === 409) {
-          // The score service saw another account. Nothing is sent, and the record keeps what it had.
+          // The study progress service saw another account. Nothing is sent, and the record keeps what it had.
           shown('account');
           if (retry) setTimeout(() => reconcile(false), 0);
           return;
