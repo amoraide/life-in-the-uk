@@ -55,7 +55,17 @@
     state.back = null;
   // Saved progress (saved-progress.js) is started before the first draw. Until then nothing is sent.
   let saved = null;
+  // Set when "Delete from this browser" is used: nothing on this page writes the marks again, even a load still running.
+  let forgotten = false;
+  // True when the marks could not be read at load, though saved progress may be on: see saved-progress.js.
+  let storeLost = false;
+  try {
+    storeLost = JSON.parse(localStorage.getItem(storeName)) === null;
+  } catch {
+    storeLost = true;
+  }
   const save = () => {
+    if (forgotten) return;
     try {
       localStorage.setItem(storeName, JSON.stringify(state));
     } catch {
@@ -92,6 +102,8 @@
       state.shownWrong = {};
       state.back = null;
       state.card = null;
+      state.find = '';
+      $('find').value = '';
       pick();
     }
     state.last = null;
@@ -532,6 +544,7 @@ ${
     readMarks: counts,
     showMarks: showCounts,
     root: $('saved'),
+    storeLost,
   });
   saved.start();
   draw();
@@ -661,12 +674,17 @@ ${
       if (e.target !== $('reset')) askAgain(false);
     });
   }
+  // Inside another page's frame, this button is not drawn and does nothing: a page cannot be tricked into deleting.
+  const framedHere = window.top !== window;
+  if (framedHere) $('reset').hidden = true;
   $('reset').addEventListener('click', () => {
+    if (framedHere) return;
     if (!sure) {
       askAgain(true);
       return;
     }
     // Nothing in this page writes again once the record is forgotten, so no send can bring the marks back.
+    forgotten = true;
     globalThis.forgetSavedProgress();
     try {
       localStorage.removeItem(storeName);

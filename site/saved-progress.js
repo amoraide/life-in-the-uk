@@ -15,6 +15,7 @@
   const HOLD = 60000;
   const BATCH = 100;
   const PATIENCE = 8000;
+  const LOCK_WAIT = 10000; // longest wait for another tab's task before the page says it is not saved yet
 
   const isCount = (c) => Number.isInteger(c) && c >= 0 && c <= 5;
   const plain = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
@@ -47,6 +48,14 @@
 
   const blankRecord = () => ({ owner: null, on: false, generation: null, server: {}, parked: {}, holdUntil: 0, undo: null });
 
+  // Changes a question's count from one step to another: a pair of counts, null when the mark is absent.
+  const isStep = (step) => Array.isArray(step) && step.length === 2 && step.every((c) => c === null || isCount(c));
+  const stepsOf = (o) =>
+    Object.fromEntries(Object.entries(plain(o)).filter(([q, step]) => typeof q === 'string' && isStep(step)));
+  // A time is only believed when it is at most one hold away: a clock that moved back, or edited storage, cannot
+  // keep sending paused for days.
+  const soon = (time) => Number.isFinite(time) && time - Date.now() <= HOLD;
+
   // Reads the record, and drops anything that is not the shape this file writes.
   function load() {
     let value = null;
@@ -72,12 +81,12 @@
       generation: typeof v.generation === 'string' ? v.generation : null,
       server: countsOf(v.server),
       parked,
-      holdUntil: Number.isFinite(v.holdUntil) ? v.holdUntil : 0,
-      undo: Number.isFinite(undo.until)
+      holdUntil: soon(v.holdUntil) ? v.holdUntil : 0,
+      undo: soon(undo.until)
         ? {
             until: undo.until,
             owner: typeof undo.owner === 'string' ? undo.owner : null,
-            counts: countsOf(undo.counts),
+            changes: stepsOf(undo.changes),
           }
         : null,
     };
@@ -87,8 +96,9 @@
   let queue = Promise.resolve();
 
   // One task at a time: across tabs when the browser has Web Locks, and within this tab when it does not.
+  // A task that waits longer than LOCK_WAIT for the lock is dropped and rejected, so the page can say so.
   function exclusive(task) {
-    if (navigator.locks?.request) return navigator.locks.request(LOCK, task);
+    if (navigator.locks?.request) return navigator.locks.request(LOCK, { signal: AbortSignal.timeout(LOCK_WAIT) }, task);
     const run = queue.then(task, task);
     queue = run.catch(() => {});
     return run;
@@ -113,7 +123,8 @@
   }
 
   /** Marks counts by question text, and the page's own functions for reading and showing them. */
-  function createSavedProgress({ items, readMarks, showMarks, root }) {
+  // storeLost: the page's own marks could not be read at load, so the record's copy cannot be trusted to show what is missing.
+  function createSavedProgress({ items, readMarks, showMarks, root, storeLost = false }) {
     const toQ = new Map(items.map((i) => [i.id, i.q]));
     const toId = new Map(items.map((i) => [i.q, i.id]));
     const framedHere = window.top !== window;
@@ -133,7 +144,9 @@
     // What this browser has that the account's copy does not: id to count, or null for a mark to remove.
     const pending = (s, local = idsNow()) => {
       const out = {};
+      // Only questions this page knows are compared: an id it does not know is not sent, and not deleted either.
       for (const id of new Set([...Object.keys(local), ...Object.keys(s.server)])) {
+        if (!toQ.has(id)) continue;
         const want = local[id] ?? null;
         if ((s.server[id] ?? null) !== want) out[id] = want;
       }
@@ -272,8 +285,10 @@
         return schedule(RETRY);
       }
       for (;;) {
+        // Read again before every batch: a link held while this loop was sending must not go out with it.
         s = load();
         if (!me || !s.on || s.owner !== me.id) return;
+        if (s.holdUntil > Date.now()) return schedule(s.holdUntil - Date.now());
         const todo = pending(s);
         const ids = Object.keys(todo).slice(0, BATCH);
         if (!ids.length && s.generation !== null) {
@@ -353,31 +368,40 @@
     }
 
     /** Moves marks when a different account signs in here. The first account's record is set aside, untouched. */
+    // Returns false, and changes nothing on the page, when the record cannot be written.
     function switchTo(id) {
       const s = load();
       const own = s.parked[id];
-      if (!own && s.owner === null) return;
-      const parked = {
-        ...s.parked,
-        [s.owner ?? '']: { on: s.on, generation: s.generation, server: s.server, counts: readMarks() },
-      };
+      if (!own && s.owner === null) return true;
+      const parked = { ...s.parked };
+      // Nobody's marks are set aside only when there are some: an empty set must not replace marks set aside earlier.
+      if (s.owner !== null || Object.keys(readMarks()).length)
+        parked[s.owner ?? ''] = { on: s.on, generation: s.generation, server: s.server, counts: readMarks() };
       if (own) {
         delete parked[id];
-        write({ owner: id, parked, on: own.on, generation: own.generation, server: own.server, holdUntil: 0, undo: null });
+        if (!write({ owner: id, parked, on: own.on, generation: own.generation, server: own.server, holdUntil: 0, undo: null }))
+          return false;
         showMarks(own.counts, { fresh: true });
       } else {
         const nobody = parked[''];
         delete parked[''];
-        write({ ...blankRecord(), parked });
+        if (!write({ ...blankRecord(), parked })) return false;
         showMarks(nobody?.counts ?? {}, { fresh: true });
       }
+      return true;
     }
 
     async function reconcile(retry = true) {
       const found = await whoIs();
       if (found === undefined) return paint();
+      const before = me;
       me = found;
-      if (me && me.id !== load().owner) switchTo(me.id);
+      // Another account, or nobody: what was shown for the last one, a line or a confirmation, does not carry over.
+      if (before?.id !== me?.id) {
+        note = '';
+        confirming = null;
+      }
+      if (me && me.id !== load().owner && !switchTo(me.id)) note = 'nosave';
       paint();
       if (me && load().on) await exclusive(() => syncTask(retry)).catch(failed);
     }
@@ -390,14 +414,15 @@
         note = 'nosave';
         return paint();
       }
-      exclusive(() => keepTask()).catch(failed);
+      const who = me.id; // the account the button was pressed for, even if another tab or account changes it first
+      exclusive(() => keepTask(who)).catch(failed);
     }
 
-    async function keepTask() {
+    async function keepTask(who) {
       const got = await fetchMarks();
       if (!got) return paint();
       const r = load();
-      if (!me || (r.owner !== null && r.owner !== me.id)) return paint();
+      if (!me || me.id !== who || (r.owner !== null && r.owner !== who)) return paint();
       const local = readMarks();
       const merged = { ...local };
       for (const [id, count] of Object.entries(got.ids)) {
@@ -421,15 +446,23 @@
     }
 
     // Deletes the account's copy. 'both' also clears this browser's marks; 'account' keeps them, and stops saving.
-    async function removeTask(scope) {
-      if (!me) return;
+    async function removeTask(scope, who) {
+      if (!me || me.id !== who) {
+        note = 'delete-failed';
+        return;
+      }
       const token = await ticket();
-      const got = token ? await call('DELETE', { account: me.id }, token) : null;
+      // Checked again after the wait: the account may have changed while the ticket was fetched.
+      if (!me || me.id !== who) {
+        note = 'delete-failed';
+        return;
+      }
+      const got = token ? await call('DELETE', { account: who }, token) : null;
       if (got?.status !== 204) {
         note = 'delete-failed';
         return;
       }
-      const owned = load().owner === me.id;
+      const owned = load().owner === who;
       if (scope === 'both' && owned) {
         edit((r) => ({ ...blankRecord(), parked: r.parked }));
         showMarks({}, { fresh: true });
@@ -442,10 +475,13 @@
 
     function removeSaved(scope) {
       if (!me) return;
+      const who = me.id;
       confirming = null;
       focusNote = true;
-      exclusive(() => removeTask(scope))
-        .catch(failed)
+      exclusive(() => removeTask(scope, who))
+        .catch(() => {
+          note = 'delete-failed';
+        })
         .finally(paint);
     }
 
@@ -453,9 +489,18 @@
     // in the record, so every tab and every reload sees them.
     const checkpoint = () => ({ owner: load().owner, counts: readMarks() });
 
+    // Holds the marks changed since `before`, and keeps only what the link changed: question to [before, after].
+    // Marks that arrive later are not part of the undo.
     function hold(before) {
       const until = Date.now() + HOLD;
-      edit((r) => ({ ...r, holdUntil: until, undo: { until, owner: before.owner, counts: before.counts } }));
+      const now = readMarks();
+      const changes = {};
+      for (const q of new Set([...Object.keys(before.counts), ...Object.keys(now)])) {
+        const was = before.counts[q] ?? null;
+        const is = now[q] ?? null;
+        if (was !== is) changes[q] = [was, is];
+      }
+      edit((r) => ({ ...r, holdUntil: until, undo: { until, owner: before.owner, changes } }));
       schedule(WAIT);
       return until;
     }
@@ -465,12 +510,19 @@
       return r.undo && r.undo.until > Date.now() && r.undo.owner === r.owner ? r.undo : null;
     }
 
+    // Puts back only the questions that still hold the count the link set. Others changed since, and keep their count.
     function restore() {
       const r = load();
       const u = r.undo;
       if (!u || u.until <= Date.now() || u.owner !== r.owner) return false;
+      const next = readMarks();
+      for (const [q, [was, is]] of Object.entries(u.changes)) {
+        if ((next[q] ?? null) !== is) continue;
+        if (was === null) delete next[q];
+        else next[q] = was;
+      }
       edit((x) => ({ ...x, undo: null, holdUntil: 0 }));
-      showMarks(u.counts);
+      showMarks(next);
       paint();
       return true;
     }
@@ -487,7 +539,8 @@
       const keepingHere = s.on && s.owner !== null;
       const nodes = [];
       if (me !== null || keepingHere) nodes.push(el('h3', { textContent: 'Your account (optional)' }));
-      nodes.push(el('p', { role: 'status', tabIndex: -1, textContent: NOTES[note] ?? '' }));
+      // While a delete is asked for, the status line is left empty: it would sit above the confirmation.
+      nodes.push(el('p', { role: 'status', tabIndex: -1, textContent: confirming ? '' : (NOTES[note] ?? '') }));
       const confirmation = (scope) => [
         el('p', {
           textContent:
@@ -507,13 +560,12 @@
           );
         }
       } else if (mine && s.on) {
-        nodes.push(el('p', { textContent: 'Your marks follow you to other browsers.' }));
         if (confirming) nodes.push(...confirmation(confirming));
         else
           nodes.push(
             el('p', {
               className: 'soft',
-              textContent: 'Stop saving keeps both copies. Delete from this browser leaves your account copy.',
+              textContent: 'Stop saving keeps both copies.',
             }),
             el(
               'div',
@@ -572,6 +624,9 @@
     }
 
     async function start() {
+      // With the page's marks unreadable, the record's copy is no guide: nothing is sent as a delete. The account's copy
+      // is read instead, and it brings the marks back.
+      if (storeLost && load().on) edit((r) => ({ ...r, server: {} }));
       paint();
       addEventListener('online', () => reconcile());
       document.addEventListener('visibilitychange', () => {
