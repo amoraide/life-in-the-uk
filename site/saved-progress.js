@@ -33,7 +33,7 @@
   };
 
   const NOTES = {
-    later: 'Not saved yet. Your marks are kept here and will be sent once you are signed in and connected.',
+    later: 'Not saved yet. Your marks follow you to other browsers.',
     saved: 'Saved to your account.',
     stopped: 'Saving is off on this browser. Your progress stays here and in your account.',
     moved:
@@ -575,7 +575,7 @@
             ),
           );
       } else if (confirming) {
-        nodes.push(...confirmation(confirming));
+        nodes.push(el('p', { className: 'soft', textContent: 'Saving is off.' }), ...confirmation(confirming));
       } else {
         nodes.push(
           el('p', {

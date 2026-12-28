@@ -346,3 +346,29 @@ test('the account delete confirmation is not shown under "Saving is off"', async
   assert.equal(await button(page, 'Yes, delete').count(), 1);
   await page.close();
 });
+
+test('"Not saved yet" is followed by "Your marks follow you to other browsers."', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-w');
+  const page = await open({}, { fake, prepare: (context) => context.addInitScript(stuckLocks) });
+  await button(page, KEEP).tap();
+  await until(async () => (await status(page)).startsWith('Not saved yet'), 'the wait ends', 200);
+  assert.equal(await status(page), 'Not saved yet. Your marks follow you to other browsers.');
+  await page.close();
+});
+
+test('the account delete confirmation under "Saving is off" starts with "Saving is off."', async () => {
+  const fake = new Fake();
+  fake.signIn('acc-x');
+  const page = await open({}, { fake });
+  await keepAndWait(page);
+  await button(page, 'Stop saving on this browser').tap();
+  await until(async () => (await status(page)).startsWith('Saving is off'), 'stopped');
+  await button(page, 'Delete from my account').tap();
+  await until(async () => (await button(page, 'Yes, delete').count()) === 1, 'confirmation');
+  const text = await panel(page);
+  const line = text.indexOf('Saving is off.');
+  assert.ok(line >= 0, 'the confirmation has no "Saving is off." line');
+  assert.ok(line < text.indexOf('This deletes your saved progress from your account.'), 'the line is not above the confirmation');
+  await page.close();
+});
