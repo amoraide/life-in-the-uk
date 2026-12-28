@@ -13,9 +13,12 @@ too; until they press that button, nothing is sent to the score service.
   service (`/study/marks`) only once a signed-in visitor has pressed "Keep progress with your account". Its design is in `~/docs/life-in-the-uk/optional-sync-plan.md`.
 - `test`: tests of the build, and of the page in a real browser.
 
-The bar, colors and settings come from the main site while the page loads (`/design-system.css`, `/theme.js`,
-`/account.js`), so a change there reaches this page without publishing it again. The menu and footer links are written in
-`site/index.html`.
+The colors, settings and account link come from the main site while the page loads (`/design-system.css`, `/theme.js`,
+`/account.js`), so a change there reaches this page without publishing it again.
+
+The menu and footer links are built into `site/index.html`. Once the page has loaded, `site/load-bar.js` asks the main site
+for `/shared/bar.js`, which replaces them if they have changed. If that file is missing, broken or slow, the built-in links
+stay. The tests use a stand-in for it. `BAR_FILE=path` tests the real one too.
 
 ## Commands
 

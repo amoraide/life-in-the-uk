@@ -21,29 +21,32 @@
   <script src="data.js" defer></script>
   <script src="saved-progress.js" defer></script>
   <script src="study.js" defer></script>
+  <script src="load-bar.js" defer></script>
 </head>
 <body>
+  <!-- The built-in menu and footer links. They match the main site's, and load-bar.js replaces them when
+       those change. -->
   <header>
     <nav aria-label="Main">
-      <a class="name" href="/">Angelo<span> Romualdo</span></a>
-      <a href="/">Home</a>
-      <a href="/about.html">About</a>
+      <a class="name" href="https://amoraide.dev/">Angelo<span> Romualdo</span></a>
+      <a href="https://amoraide.dev/">Home</a>
+      <a href="https://amoraide.dev/about.html">About</a>
       <button type="button" popovertarget="menu" aria-current="true">Projects</button>
       <div class="menu" id="menu" popover>
         <p id="menu-recipes">Recipes</p>
         <ul aria-labelledby="menu-recipes">
-          <li><a href="/recipes-details.html">Project details</a></li>
+          <li><a href="https://amoraide.dev/recipes-details.html">Project details</a></li>
           <li><a href="https://recipes.amoraide.dev/">Open recipes</a></li>
         </ul>
         <p id="menu-swarm-503">Swarm 503</p>
         <ul aria-labelledby="menu-swarm-503">
-          <li><a href="/swarm-503-details.html">Project details</a></li>
-          <li><a href="/swarm-503-leaderboards.html">Leaderboards</a></li>
+          <li><a href="https://amoraide.dev/swarm-503-details.html">Project details</a></li>
+          <li><a href="https://amoraide.dev/swarm-503-leaderboards.html">Leaderboards</a></li>
           <li><a href="https://game.amoraide.dev/">Play</a></li>
         </ul>
         <p id="menu-life-in-the-uk">Life in the UK</p>
         <ul aria-labelledby="menu-life-in-the-uk">
-          <li><a href="/life-in-the-uk/" aria-current="page">Study</a></li>
+          <li><a href="https://amoraide.dev/life-in-the-uk/" aria-current="page">Open Life in the UK</a></li>
         </ul>
       </div>
     </nav>
@@ -131,6 +134,12 @@
       <li><a href="https://amoraide.dev/swarm-503-leaderboards.html">Leaderboards</a></li>
       <li><a href="https://game.amoraide.dev/">Play</a></li>
       <li><a href="https://github.com/amoraide/swarm-503" target="_blank" rel="noopener">Source</a></li>
+    </ul>
+  </div>
+  <div>
+    <p id="footer-life-in-the-uk">Life in the UK</p>
+    <ul aria-labelledby="footer-life-in-the-uk">
+      <li><a href="https://amoraide.dev/life-in-the-uk/">Open Life in the UK</a></li>
     </ul>
   </div>
   <div>
