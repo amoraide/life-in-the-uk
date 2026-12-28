@@ -1,4 +1,5 @@
 # Sports and sporting heroes
+short: Sport
 topic: Sport
 when: The 1800s to 2012
 

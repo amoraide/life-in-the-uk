@@ -24,6 +24,8 @@ The bar, colors and settings come from the main site while the page loads (`/des
 The browser tests use Chrome and get the shared files from the live site. `SITE_FILES=folder` takes them from a copy of the
 main site instead, `BROWSER=webkit` uses Safari's engine, and `SHOTS=folder` saves pictures.
 
+The chapter and topic pickers show each chapter's `short:` name, because a longer one is cut off on a phone.
+
 To change a question: edit `content/questions.txt`. Its id comes from its wording, so the build names every place that
 still has the old id. `python3 tools/build.py ids "Topic name"` lists the ids.
 

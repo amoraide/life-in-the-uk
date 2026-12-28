@@ -1,4 +1,5 @@
 # A year of festivals
+short: Festivals
 topic: Festivals and customs
 when: January to December
 

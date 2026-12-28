@@ -1,4 +1,5 @@
 # From the Norman Conquest to the Wars of the Roses
+short: Middle Ages
 topic: The Middle Ages, 1066 to 1485
 when: 1066 to 1485
 
