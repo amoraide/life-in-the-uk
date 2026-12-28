@@ -165,3 +165,31 @@ test('nothing extra shows, and controls have a normal size', async () => {
     assert.deepEqual(tall, [], `${tab} has controls that are too tall`);
   }
 });
+
+// A closed picker cannot wrap, so a name that is too long for it is cut off.
+for (const size of ['normal', 'extra-large']) {
+  test(`every chapter and topic name fits the closed picker on a phone, ${size} text`, async () => {
+    for (const width of [320, 375, 390]) {
+      const set = (value) => localStorage.setItem('text-size', value);
+      const p = await open({ viewport: { width, height: 844 } }, { prepare: (context) => context.addInitScript(set, size) });
+      for (const [tab, id] of [
+        ['read', 'chapter'],
+        ['learn', 'topic'],
+      ]) {
+        await p.tap(`#tab-${tab}`);
+        const cut = await p.evaluate((id) => {
+          const select = document.getElementById(id);
+          const style = getComputedStyle(select);
+          const room = select.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
+          const pen = document.createElement('canvas').getContext('2d');
+          pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          return [...select.options]
+            .map((o) => [o.text, Math.ceil(pen.measureText(o.text).width)])
+            .filter(([, wide]) => wide > room)
+            .map(([text, wide]) => `${text}: ${wide}px in ${Math.floor(room)}px`);
+        }, id);
+        assert.deepEqual(cut, [], `${id} cut off at ${width}px`);
+      }
+    }
+  });
+}

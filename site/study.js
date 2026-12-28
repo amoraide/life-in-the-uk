@@ -53,12 +53,67 @@
     )
   )
     state.back = null;
+  // Saved progress (saved-progress.js) is started before the first draw. Until then nothing is sent.
+  let saved = null;
+  // Set when "Delete from this browser" is used: nothing on this page writes the marks again, even a load still running.
+  let forgotten = false;
+  // True when the marks could not be read at load, though saved progress may be on: see saved-progress.js.
+  let storeLost = false;
+  try {
+    storeLost = JSON.parse(localStorage.getItem(storeName)) === null;
+  } catch {
+    storeLost = true;
+  }
   const save = () => {
+    if (forgotten) return;
     try {
       localStorage.setItem(storeName, JSON.stringify(state));
     } catch {
+      // Not stored, so nothing unrecorded is sent: saving is turned off here.
       $('blocked').hidden = false;
+      saved?.storageFailed();
+      return;
     }
+    saved?.changed();
+  };
+  // The marks on this page as counts by question text (0 to 4 started, 5 known), and back again.
+  const counts = () => {
+    const out = {};
+    for (const i of all) {
+      if (state.marks[i.q] === 'yes') out[i.q] = NEEDED;
+      else if (state.marks[i.q] === 'no') out[i.q] = Math.min(NEEDED - 1, Math.max(0, Math.floor(+state.hits[i.q]) || 0));
+    }
+    return out;
+  };
+  // Shows counts from the saved progress. `fresh` is for another person's marks on this browser: the last person's
+  // round, answers and search history go too.
+  const showCounts = (c, { fresh = false } = {}) => {
+    for (const i of all) {
+      const n = c[i.q];
+      if (n == null) {
+        delete state.marks[i.q];
+        delete state.hits[i.q];
+      } else {
+        state.marks[i.q] = n >= NEEDED ? 'yes' : 'no';
+        state.hits[i.q] = n;
+      }
+    }
+    if (fresh) {
+      state.round = null;
+      state.ask = {};
+      state.recent = [];
+      state.shownWrong = {};
+      state.back = null;
+      state.card = null;
+      state.find = '';
+      $('find').value = '';
+      $('link').value = '';
+      $('link-box').hidden = true;
+      pick();
+    }
+    state.last = null;
+    save();
+    draw();
   };
   const shown = { learn: false, round: false };
 
@@ -212,7 +267,7 @@
     const c = story[state.chapter],
       next = story[state.chapter + 1];
     const options = story
-      .map((s, k) => `<option value="${k}"${k === state.chapter ? ' selected' : ''}>${k + 1}. ${esc(s.title)}</option>`)
+      .map((s, k) => `<option value="${k}"${k === state.chapter ? ' selected' : ''}>${k + 1}. ${esc(s.short)}</option>`)
       .join('');
     const scenes = c.scenes
       .map((s, at) => {
@@ -235,8 +290,8 @@
         return `<div class="scene" data-scene="${at}"><p class="when">${esc(s.when)}</p><h3 tabindex="-1">${esc(s.title)}</h3>${text}${quiz}</div>`;
       })
       .join('');
-    $('read').innerHTML =
-      `<div class="card top"><label for="chapter">Chapter<select id="chapter">${options}</select></label><h2 class="q" tabindex="-1">${esc(c.title)}</h2><p class="soft">${esc(c.when)}. Highlighted words are answers to test questions.</p>${knownBox('known-read')}</div>
+    $('read').innerHTML = `<div class="pickers"><label for="chapter">Chapter<select id="chapter">${options}</select></label></div>
+<div class="card top"><h2 class="q" tabindex="-1">${esc(c.title)}</h2><p class="soft">${esc(c.when)}. Highlighted words are answers to test questions.</p>${knownBox('known-read')}</div>
 <div class="story">${scenes}<div class="row after"><button class="main grow" data-do="practise">Practise this chapter</button>${next ? `<button class="grow" data-do="next">Next: ${esc(next.title)}</button>` : ''}</div></div>${state.back ? '<div class="back"><button class="main" data-do="back">Back to the question</button></div>' : ''}`;
   }
 
@@ -244,7 +299,11 @@
     const pool = inTopic(),
       known = pool.filter((i) => state.marks[i.q] === 'yes').length;
     const i = byQuestion.get(state.card);
-    const options = topics.map((t) => `<option${t.topic === state.topic ? ' selected' : ''}>${esc(t.topic)}</option>`).join('');
+    // The picker shows the chapter's short name; a longer one is cut off on a phone.
+    const short = (topic) => story.find((c) => c.topic === topic).short;
+    const options = topics
+      .map((t) => `<option value="${esc(t.topic)}"${t.topic === state.topic ? ' selected' : ''}>${esc(short(t.topic))}</option>`)
+      .join('');
     const choose = state.how === 'choice',
       done = choose && i && asked('learn', i).chose != null;
     const buttons = !i
@@ -485,7 +544,31 @@ ${
   $('show').value = ['all', 'left', 'no', 'new', 'yes'].includes(state.show) ? state.show : 'all';
   if (!byQuestion.has(state.card) || !wanted(byQuestion.get(state.card))) pick();
   if (state.last && !byQuestion.has(state.last.q)) state.last = null;
+  saved = globalThis.createSavedProgress({
+    items: all.map((i) => ({ id: i.id, q: i.q })),
+    readMarks: counts,
+    showMarks: showCounts,
+    root: $('saved'),
+    storeLost,
+  });
+  saved.start();
   draw();
+  // Another tab changed the marks: reload, so this tab cannot write back old values. A change to the saved-progress
+  // record alone is drawn again by saved-progress.js. A page restored from the back-forward cache is reloaded.
+  const marksOf = (text) => {
+    try {
+      const v = JSON.parse(text);
+      return JSON.stringify([v?.marks, v?.hits]);
+    } catch {
+      return null;
+    }
+  };
+  addEventListener('storage', (e) => {
+    if (e.key === storeName && marksOf(e.newValue) !== JSON.stringify([state.marks, state.hits])) location.reload();
+  });
+  addEventListener('pageshow', (e) => {
+    if (e.persisted) location.reload();
+  });
 
   // A progress link carries the marks to another browser. It holds, for each question seen, its id and how many right
   // answers it has (5 is known). The part of an address after # is never sent to a server.
@@ -518,7 +601,7 @@ ${
     incoming = readLink(location.hash);
     const known = incoming ? [...incoming.values()].filter((count) => count === NEEDED).length : 0;
     $('incoming-text').textContent = incoming?.size
-      ? `This link holds progress on ${incoming.size} question${incoming.size === 1 ? '' : 's'}, ${known} of them known. Add it to what is saved in this browser? Where both have a question, the higher count stays. Adding cannot be undone.`
+      ? `This link holds progress on ${incoming.size} question${incoming.size === 1 ? '' : 's'}, ${known} of them known. Add it to the progress on this browser? Where both have a question, the higher count stays. You can undo it for a minute.`
       : 'This progress link is damaged or incomplete, so nothing was added. Copy the whole link and try again.';
     $('incoming-add').hidden = !incoming?.size;
     $('incoming-no').textContent = incoming?.size ? 'No, leave it' : 'Close';
@@ -531,15 +614,42 @@ ${
     $('incoming').hidden = true;
   }
   $('incoming-no').addEventListener('click', closeLink);
+  // The box that offers to undo a link. Its time limit is kept in the saved-progress record, so a reload shows it again.
+  let addedTimer = 0;
+  function showAdded(until) {
+    $('added-text').textContent = saved.keeping()
+      ? 'Progress from the link is added to this browser. It is not sent to your account for a minute.'
+      : 'Progress from the link is added to this browser.';
+    $('added').hidden = false;
+    clearTimeout(addedTimer);
+    addedTimer = setTimeout(
+      () => {
+        $('added').hidden = true;
+      },
+      Math.max(0, until - Date.now()),
+    );
+  }
   $('incoming-add').addEventListener('click', () => {
+    const before = saved.checkpoint();
     for (const [q, count] of incoming) {
       if (!state.marks[q] || count > hits(q)) setMark(q, count === NEEDED ? 'yes' : 'no', count);
     }
     state.last = null;
     closeLink();
     draw();
+    // Held for a minute before anything is sent, so this can be undone.
+    showAdded(saved.hold(before));
+    $('added-undo').focus();
+  });
+  $('added-undo').addEventListener('click', () => {
+    clearTimeout(addedTimer);
+    saved.restore();
+    $('added').hidden = true;
+    draw();
     $('progress').focus();
   });
+  const undoing = saved.pendingUndo();
+  if (undoing) showAdded(undoing.until);
   addEventListener('hashchange', offerLink);
 
   $('make-link').addEventListener('click', async () => {
@@ -562,18 +672,25 @@ ${
   let sure = false;
   const askAgain = (on) => {
     sure = on;
-    $('reset').textContent = on ? 'Tap again to delete it all' : 'Delete my progress';
+    $('reset').textContent = on ? 'Tap again to delete from this browser' : 'Delete from this browser';
   };
   for (const event of ['click', 'focusin']) {
     document.addEventListener(event, (e) => {
       if (e.target !== $('reset')) askAgain(false);
     });
   }
+  // Inside another page's frame, this button is not drawn and does nothing: a page cannot be tricked into deleting.
+  const framedHere = window.top !== window;
+  if (framedHere) $('reset').hidden = true;
   $('reset').addEventListener('click', () => {
+    if (framedHere) return;
     if (!sure) {
       askAgain(true);
       return;
     }
+    // Nothing in this page writes again once the record is forgotten, so no send can bring the marks back.
+    forgotten = true;
+    globalThis.forgetSavedProgress();
     try {
       localStorage.removeItem(storeName);
     } catch {}

@@ -117,13 +117,13 @@ def read_diagram(folder, value):
 
 
 def parse_chapter(text, name, topics, folder="."):
-    """Read one chapter: '# Title', 'topic:', 'when:', then '## When | Scene' and paragraphs.
+    """Read one chapter: '# Title', 'short:' (the picker's name for it), 'topic:', 'when:', then '## When | Scene' and paragraphs.
 
     A fact is written {words shown|question id}. Every question of the topic must appear.
     '- text' is a list item, '1. text' a numbered one, 'diagram: name | description' a picture.
     """
     index = question_index(topics)
-    chapter = {"title": "", "topic": "", "when": "", "scenes": []}
+    chapter = {"title": "", "short": "", "topic": "", "when": "", "scenes": []}
     used = set()
 
     def fail(line, message):
@@ -144,8 +144,8 @@ def parse_chapter(text, name, topics, folder="."):
             chapter["title"] = line[2:].strip()
         elif not chapter["scenes"]:
             key, colon, value = line.partition(":")
-            if key not in ("topic", "when") or not colon or not value.strip():
-                fail(number, "expected 'topic: ...' or 'when: ...' before the first scene")
+            if key not in ("short", "topic", "when") or not colon or not value.strip():
+                fail(number, "expected 'short: ...', 'topic: ...' or 'when: ...' before the first scene")
             chapter[key] = value.strip()
         elif line.startswith("diagram:"):
             diagram = read_diagram(folder, line.partition(":")[2])
@@ -171,7 +171,7 @@ def parse_chapter(text, name, topics, folder="."):
             if bullet:
                 parts = {"kind": "ul" if bullet[1] == "-" else "ol", "parts": parts}
             chapter["scenes"][-1]["paras"].append(parts)
-    for key in ("title", "topic", "when"):
+    for key in ("title", "short", "topic", "when"):
         if not chapter[key]:
             raise BuildError(f"{name}: no {key}")
     topic = next((t for t in topics if t["topic"] == chapter["topic"]), None)

@@ -1,4 +1,5 @@
 # Great Britain, the Industrial Revolution and the Empire
+short: Industrial age
 topic: A global power, 1707 to 1901
 when: 1707 to 1901
 

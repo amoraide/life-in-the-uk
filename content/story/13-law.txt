@@ -1,4 +1,5 @@
 # The law and your rights
+short: Law and rights
 topic: Law and your rights
 when: England, Wales, Scotland and Northern Ireland today
 
