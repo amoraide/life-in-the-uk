@@ -313,7 +313,7 @@
             return r;
           });
           // "Saved" only while saving is still on here: a stop during the send is not hidden behind it.
-          if (after.on && after.owner === who) shown('saved');
+          if (after.on && after.owner === who && !Object.keys(pending(after)).length) shown('saved');
           else paint();
           continue;
         }
@@ -475,7 +475,10 @@
         generation: got.generation,
         server: got.generation === null ? {} : got.ids,
         // A link added before this browser was turned on is undone the same way, down to the account's own counts.
-        undo: x.undo && x.undo.owner === null ? { ...x.undo, owner: who, changes: floorAt(x.undo.changes, got.ids) } : x.undo,
+        undo:
+          x.undo && (x.undo.owner === null || x.undo.owner === who)
+            ? { ...x.undo, owner: who, changes: floorAt(x.undo.changes, got.ids) }
+            : x.undo,
       }));
       if (!same(merged, local)) showMarks(merged);
       await sendTask(true);
